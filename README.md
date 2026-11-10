@@ -25,9 +25,42 @@ relative to the true camera position.*
 | Same recording, ten model variants | Error from 11 m to 220 m, median about 70 m. The tool's own 90% error region is 100–270 m. |
 | SW Florida eagle cam (unseen until the final test) | 771–1,107 m off with every method. Both aircraft pass nearly overhead, and the tool's evidence check rejected all of its own fits. |
 
-For comparison, the original [dopplertrack](https://github.com/mjshiggins/dopplertrack)
-publishes 43 m for Oyster Bay and, for the eagle cam, 1.7 km with two flyovers and
-592 m with five. Its code was not rerun here.
+**Compared with the video.** The video locates the Oyster Bay camera "spot on" and
+then confirms it in Street View, after fitting each Doppler curve by hand. It
+released no code and reports no error figure. This project does not beat that
+answer on accuracy. What it adds:
+
+| | The video | This project |
+|---|---|---|
+| Code | Not released | Open source, 341 tests |
+| Measuring each flyover | By hand | Automatic |
+| Recordings tested | 1 | 2 full recordings, plus 40 single-pass phone clips |
+| Error estimate | None | 50% and 90% region on every answer |
+| False-match check | None | Evidence check that accepts or rejects each fit |
+| Physics | Constant sound speed, positions only | Optional measured atmosphere and the aircraft's reported velocity |
+
+**Against an automated copy of the video's method** (its curve fit and brightness
+scoring, reimplemented here). Real audio unless marked synthetic:
+
+| Test | Video's method | This project |
+|---|---:|---:|
+| Oyster Bay, location error, original audio | 182 m | 27 m |
+| Same recording through a telephone line (8 kHz) | 178 m | 34 m |
+| Same recording as 64 kbit/s MP3 | 117 m | 23 m |
+| Same recording as 16 kbit/s Opus | 222 m | 69 m |
+| 40 phone clips, median error in distance to the plane | 66% | 33% |
+| 40 phone clips, median error in plane speed | 19.8% | 15.3% |
+| Synthetic, median error with ±15 s of audio per flyover | 44.3 m | 6.9 m |
+
+- **Unaided detection:** the new detector found both Oyster Bay flyovers in every
+  audio version. The video-method detector, run alone, missed at least one flyover
+  every time, so its location figures above were given the known flyover times.
+- **Phone-clip speed:** the new method had the smaller speed error on only 15 of the
+  40 clips, so that row is not a clear win.
+- **Short windows:** on the real Oyster Bay clip the new method holds up to ±30 s per
+  flyover (27–40 m) and fails at ±8 s (216–549 m).
+
+Details: [benchmark results](docs/results/benchmarks/).
 
 **Synthetic tests on seeds never used in development**
 
@@ -183,15 +216,14 @@ The real-recording studies need the audio and multi-GB flight archives. See
 
 ## Credits
 
-This is an independent reimplementation of the method shown in
-[colsto's video](https://www.youtube.com/watch?v=UytYrhYLOKI) and the original
-[dopplertrack](https://github.com/mjshiggins/dopplertrack) project. It is not a
-fork, and its file formats are not compatible with that project. The 43 m and
-592 m field results quoted there belong to that project.
+This is an independent implementation of the method shown in
+[colsto's video](https://www.youtube.com/watch?v=UytYrhYLOKI). The video released no
+code; nothing here is copied from it.
 
 - Flight data: [adsb.lol historical archive](https://github.com/adsblol/globe_history_2024),
   under the ODbL. Follow its terms when redistributing data.
 - Weather profiles: [Open-Meteo](https://open-meteo.com/). Geoid heights: NOAA GEOID18.
+- Phone recordings benchmark: P. Pathak, ["Aeroplane data full analysis and raw files"](https://zenodo.org/records/23424278), CC BY 4.0.
 - Aircraft type list: the OpenSky mirror of ICAO Doc 8643.
 - [readsb trace format](https://github.com/wiedehopf/readsb/blob/dev/README-json.md#trace-jsons)
 - [Terrarium elevation tiles](https://github.com/tilezen/joerd/blob/master/docs/formats.md)
