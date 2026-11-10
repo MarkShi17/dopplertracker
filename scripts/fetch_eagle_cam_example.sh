@@ -96,7 +96,7 @@ Path('data/eagle-cam/traces-source.json').write_text(json.dumps(
 PY
 fi
 
-echo '3/6 Copying published reference files from the original project.'
+echo '3/6 Copying published reference files (see THIRD_PARTY_NOTICES.md).'
 mkdir -p data/eagle-cam/published
 if [[ ! -s data/eagle-cam/published/provenance.json ]]; then
   ref_base="https://raw.githubusercontent.com/mjshiggins/dopplertrack/$ref_commit/docs/results"
@@ -120,7 +120,7 @@ Path('data/eagle-cam/published/provenance.json').write_text(json.dumps({
     'files': {n: {'git_blob_sha': b, 'path': f'docs/results/{n}'} for n, b in blobs.items()},
     'evaluation_truth': [26.702359, -81.847766],
     'evaluation_truth_note': 'Nest location published in the original README.',
-    'warning': 'These are published reference data from the original project, not outputs of this implementation.',
+    'warning': 'These are published reference data from an earlier implementation, not outputs of this implementation.',
 }, indent=2))
 PY
 fi

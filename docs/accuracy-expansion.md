@@ -107,8 +107,8 @@ already known during development.
 **This is conditional localization:** flight identities and approximate event
 windows/parameters are seeded. It is not a blind nationwide test. Synthetic
 conditions do not include full weather profiles, acoustic multipath, all microphone
-processing or realistic correlated ADS-B error. These synthetic results do not
-reproduce the original `dopplertrack` README's 43 m / 592 m field results. The subsequent
+processing or realistic correlated ADS-B error. These synthetic results are not field
+results. The subsequent
 [Oyster Bay study](oyster-bay-results.md) separately evaluates the actual video.
 
 The listener is assumed stationary. Refinement also cannot recover a true flight

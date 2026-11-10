@@ -3,11 +3,11 @@
 **The corrected spline/linear method reaches 39.6 m error on the actual recording,
 versus 102.4 m for our brightness refinement.** It also ranks the correct flight
 pair first when refining all 311 usable candidates from the published shortlist.
-The published implementation's result is 43.3 m; our 3.7 m advantage over that
+The result published by an earlier open-source implementation is 43.3 m; our 3.7 m advantage over that
 number is small and does not survive every height/sound-speed assumption.
 
 This is development evidence on one known example. It is **not a new blind regional
-search**, an independent reproduction of the other implementation, or a fully
+search**, an independent reproduction of that implementation, or a fully
 automatic audio-to-location benchmark.
 
 ![Real audio curves and estimated positions](results/oyster-bay/real-audio-comparison.png)
@@ -25,7 +25,7 @@ produced 13,077 segments. Geometric altitude is required; pressure altitude is n
 silently substituted. No aircraft-class filter was applied during extraction.
 
 Published event measurements, coarse candidates and baseline results come from
-[`mjshiggins/dopplertrack` at a16b7006](https://github.com/mjshiggins/dopplertrack/tree/a16b7006dfe38b4880919ca2652f402342686289).
+an earlier open-source implementation (MIT licence; see [third-party notices](../THIRD_PARTY_NOTICES.md)).
 The two windows are 2090–2200 and 3020–3130 seconds. The reference flight identities
 are `a1dfeb` / N22NY and `ace391` / N93CQ. Automatic event detection is not part of
 this comparison: our unconstrained second-window ideal fit can select a competing tone.
@@ -104,7 +104,7 @@ and 19 spline candidates, including several wrong locations. Accepted-only ranki
 does not change the correct pair's rank. This gate detects unsupported curves; it
 does **not** prove a location or supply a calibrated false-match probability.
 
-This experiment inherits the reference project's candidate generation and its
+This experiment inherits that implementation's candidate generation and its
 best point per flight pair. It cannot establish recall of our own regional search
 or account for discarded positions within those flight pairs. A fresh search may
 produce additional competitors. The 17 missing pairs also prevent a complete

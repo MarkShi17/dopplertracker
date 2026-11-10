@@ -286,8 +286,8 @@ preventing a short bright fragment from winning by dropping its missing portion.
   searches, 12-hour detection speed, and live terrain downloads have not been
   validated here. Resumable archive download and regional extraction have been
   exercised on the actual September 8 archive. Corridor pruning is implemented, but
-  this Python reference search is not performance-equivalent to the 19-minute run
-  quoted by the original project.
+  the original `search` is slow (about 0.3 s per grid point); use `search --fast` for
+  large regions.
 
 Use independent recordings with known answers and held-out flights before claiming
 field accuracy. Real ADS-B position/altitude errors can dominate the synthetic errors.

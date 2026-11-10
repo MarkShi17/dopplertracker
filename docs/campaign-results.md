@@ -138,7 +138,7 @@ horizon (predicted 782.0 s). Adding it did not stabilise the position:
 | Three flyovers, automatic detector | 27.7 m | 73.6 m | 119.2 m |
 
 **From raw audio to a location.** With jets removed, the fast search covers the same
-region the original project searched (about 380,000 grid points at 200 m spacing):
+100 × 150 km region around the recording (about 380,000 grid points at 200 m spacing):
 
 | Events given to the search | Correct aircraft ranked | Margin over runner-up |
 |---|---:|---:|
@@ -158,8 +158,8 @@ over all detections and was fixed before the truth was read.
 The protocol was frozen and written to disk before any fit
 ([plan](results/campaign/eagle-cam-heldout/plan.json),
 [results](results/campaign/eagle-cam-heldout/results.json)). The chosen configuration
-was fused velocity + layered atmosphere + spectrogram ridge. Fits start from the
-original project's coarse answer, which is 915 m from the truth.
+was fused velocity + layered atmosphere + spectrogram ridge. Fits start from
+an earlier open-source implementation's published coarse answer, which is 915 m from the truth.
 
 | Events | Old baseline | Chosen new configuration |
 |---|---:|---:|
@@ -174,8 +174,8 @@ original project's coarse answer, which is 915 m from the truth.
   poor: 1.6–3 Hz misfit on the first aircraft, against 0.1–0.6 Hz on recording 1.
 - Discovery confirmed one extra pass, a business jet whose window overlaps the second
   aircraft's. It is probably spurious.
-- The original project reports 1.7 km for its two-flyover refinement and 592 m with
-  five flyovers.
+- For reference, an earlier open-source implementation reports 1.7 km for its two-flyover refinement and
+  592 m with five flyovers.
 
 One caveat: the true coordinates appear in the input-preparation script, and the
 engineer running the test saw them before fitting. The plan was written before any

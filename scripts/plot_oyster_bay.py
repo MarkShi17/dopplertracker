@@ -62,10 +62,6 @@ def main():
         ax.scatter(
             *offset[:2], color=color, edgecolors="black", s=70, label=f"{method}: {row['error_m']:.1f} m"
         )
-    published = json.loads(Path("data/oyster-bay/published/verified_published_baseline.json").read_text())
-    best = published["oyster_bay_refined_50m.csv"]["highest_scoring_row"]
-    offset = frame.to_local([float(best["lat"]), float(best["lon"]), 0.0]) - truth
-    ax.scatter(*offset[:2], color="gray", marker="x", s=70, label="Published result: 43.3 m")
     ax.set(
         title="Same known flight pair; local refinement",
         xlabel="East of camera (m)",

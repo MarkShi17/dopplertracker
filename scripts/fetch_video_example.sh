@@ -46,7 +46,7 @@ from dopplertracker.data import extract_archive, save_tracks
 from dopplertracker.download import JoinedFiles, download_file
 from dopplertracker.geo import LocalFrame
 
-# Pin the original project's production archive; the preferred-release manifest
+# Pin the production archive used by the published reference results; the preferred-release manifest
 # currently selects a different staging receiver archive for this date.
 tag = 'v2026.09.08-planes-readsb-prod-0'
 base = f'https://github.com/adsblol/globe_history_2026/releases/download/{tag}'

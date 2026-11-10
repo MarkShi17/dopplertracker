@@ -10,7 +10,7 @@ tests, candidate rankings, caveats and reproduction commands.
 | Historical tracks | Verified 3.9 GB split archive, 13,077 regional segments |
 | Conditional brightness refinement | 102.4 m error |
 | Corrected spline/linear refinement | 39.6 m primary; 39.6–86.0 m across assumptions |
-| Published baseline | 43.3 m from saved results; original algorithm not rerun |
+| Earlier implementation's published result | 43.3 m from its saved results; not rerun here |
 | Published shortlist refinement | Correct pair first of 311 usable pairs with spline method |
 
 The shortlist contained 328 pairs; 17 lacked sufficient geometric-altitude data.

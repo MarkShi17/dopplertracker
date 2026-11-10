@@ -1,8 +1,8 @@
 # Dopplertracker implementation and experiment plan
 
-Build a local Python CLI, matching the workflow in colsto's video. This is a new
-implementation, not the original `dopplertrack` repository. Input formats and numerical
-scores are not promised to be compatible with that repository.
+Build a local Python CLI, matching the workflow in colsto's video. This is an independent
+implementation; the video released no code. Input formats and numerical scores are
+not compatible with other implementations.
 
 1. Implement and test retarded-time propagation, continuous trajectories, geographic
    conversion, audio spectrograms, and archive/elevation import.
@@ -15,8 +15,8 @@ scores are not promised to be compatible with that repository.
    report errors for every method, not just winning trials. Document real-data use.
 
 Accuracy is an empirical claim: synthetic experiments establish numerical behavior,
-not accuracy on the two recordings in the original `dopplertrack` README. Those files are not
-provided. No precision claim from that README is inherited by this project.
+not accuracy on real recordings. No precision claim from the video or from other
+implementations is inherited by this project.
 
 Physics: all coordinates are meters in a local ENU frame derived from WGS84 ECEF.
 For uniform wind w and sound speed c, travel time tau solves

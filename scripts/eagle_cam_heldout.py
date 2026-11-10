@@ -5,7 +5,7 @@ Three stages, each a separate run, in this order:
 
   prepare   freeze the protocol (outputs/eagle-cam/plan.json, with source hashes),
             then the preparation that involves no fitting: start candidate and
-            published events from the original project's tables, the two flights'
+            published events from the earlier implementation's tables, the two flights'
             tracks, the layered weather, and the automatic detector on the section
             with its event assignment (preparation.json).
   fit       every fit of the plan (fits.json, rewritten after each fit).  Atmosphere
@@ -58,7 +58,7 @@ CONSTANT_C = 343.0
 MATCH_SECONDS = 20.0
 DETECTOR_TOP = 15  # as scripts/compare_oyster_bay_autodetect.py and compare_oyster_bay_three.py
 PUBLISHED_HARMONICS = 2  # as data/oyster-bay/events.json and the detector's events
-# The original project's pair filters (dopplertrack pipeline.run_search defaults).
+# The earlier implementation's published pair filters (its search defaults).
 PAIR_TOL_S, V_TOL, D_TOL = 6.0, 0.35, (0.4, 2.5)
 EPOCH_TOL_S = 120.0  # implied recording start (t_heard1 - event 1 t_cpa) versus the stream's release time
 TRAJECTORIES = {
@@ -101,7 +101,7 @@ def dump(path, value):
 
 
 PROTOCOL = {
-    "validation": "Held-out real recording. Conditional refinement from the original project's top grid "
+    "validation": "Held-out real recording. Conditional refinement from the earlier implementation's top grid "
     "candidate and flight pair; not a blind search. Nothing is tuned on this recording. Truth "
     "(published/provenance.json evaluation_truth) is read only by the evaluate stage, after fits.json "
     "is complete.",
@@ -147,7 +147,7 @@ PROTOCOL = {
     "and the refit retried (as discovery.joint_refit). No confirmations: no refit (recorded).",
     "E1": "Horizontal error of every fit; inside 50 % / 90 % region; normalised error sqrt(e^T C^-1 e).",
     "E2": "F1 vs F2 per event set; for each factor the paired cells (other factors fixed) it improved.",
-    "E3": "Only then: the original project's top grid candidate, two-flyover and five-flyover refinements.",
+    "E3": "Only then: the earlier implementation's top grid candidate, two-flyover and five-flyover refinements.",
     "failures": "A failing fit is an outcome and is reported; bugs are fixed and the whole plan rerun.",
 }
 
@@ -720,7 +720,7 @@ def evaluation(args):
             "valid_pairs": len(valid),
             "median_change_m": float(np.median([p["to_m"] - p["from_m"] for p in valid])) if valid else None,
         }
-    # E3: the original project's numbers, read only now.
+    # E3: the earlier implementation's numbers, read only now.
     with (DATA / "published/swfl_search_best_per_pair.csv").open() as stream:
         search = list(csv.DictReader(stream))
     top = max(search, key=lambda r: float(r["score"]))
