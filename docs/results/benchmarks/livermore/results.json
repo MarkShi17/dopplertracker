@@ -1,0 +1,4114 @@
+{
+  "credit": {
+    "dataset": "Aeroplane data full analysis and raw files",
+    "author": "Praveen Pathak",
+    "record": "https://zenodo.org/records/23424278",
+    "doi_note": "Zenodo record 23424278",
+    "license": "CC BY 4.0"
+  },
+  "clip_seconds": {
+    "min": 40.5,
+    "median": 82.5,
+    "max": 181.0
+  },
+  "summary": {
+    "default-band": {
+      "video": {
+        "passes_fitted": 40,
+        "speed_abs_pct_error": {
+          "n": 40,
+          "median": 19.755966216239862,
+          "p90": 100.44228039272053
+        },
+        "slant_abs_pct_error": {
+          "n": 40,
+          "median": 66.24080891257582,
+          "p90": 465.046426185277
+        },
+        "fraction_with_z_ge_min_z": null
+      },
+      "new": {
+        "passes_fitted": 40,
+        "speed_abs_pct_error": {
+          "n": 40,
+          "median": 15.289682687739727,
+          "p90": 110.73671867010808
+        },
+        "slant_abs_pct_error": {
+          "n": 40,
+          "median": 33.017182010307025,
+          "p90": 256.89486696745314
+        },
+        "fraction_with_z_ge_min_z": 0.875
+      }
+    },
+    "wide-band": {
+      "video": {
+        "passes_fitted": 40,
+        "speed_abs_pct_error": {
+          "n": 40,
+          "median": 40.15517293393417,
+          "p90": 99.34737918427662
+        },
+        "slant_abs_pct_error": {
+          "n": 40,
+          "median": 96.84165996447493,
+          "p90": 480.842793822254
+        },
+        "fraction_with_z_ge_min_z": null
+      },
+      "new": {
+        "passes_fitted": 40,
+        "speed_abs_pct_error": {
+          "n": 40,
+          "median": 22.104338919921307,
+          "p90": 150.39043768753274
+        },
+        "slant_abs_pct_error": {
+          "n": 40,
+          "median": 33.53902260118492,
+          "p90": 334.7199666197838
+        },
+        "fraction_with_z_ge_min_z": 0.925
+      }
+    },
+    "wide-band-wide-f0": {
+      "video": {
+        "passes_fitted": 40,
+        "speed_abs_pct_error": {
+          "n": 40,
+          "median": 59.60526722911668,
+          "p90": 171.00964717648014
+        },
+        "slant_abs_pct_error": {
+          "n": 40,
+          "median": 100.76153220676832,
+          "p90": 526.3465593434204
+        },
+        "fraction_with_z_ge_min_z": null
+      },
+      "new": {
+        "passes_fitted": 40,
+        "speed_abs_pct_error": {
+          "n": 40,
+          "median": 15.895853061643328,
+          "p90": 154.8038482891508
+        },
+        "slant_abs_pct_error": {
+          "n": 40,
+          "median": 38.07209370665517,
+          "p90": 275.01896722862256
+        },
+        "fraction_with_z_ge_min_z": 0.925
+      }
+    }
+  },
+  "per_pass": [
+    {
+      "case": "N86LP_R01",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 81.80386444444444,
+        "slant_m": 1594.6312003275073,
+        "horizontal_m": 444.652185,
+        "height_m": 1531.382741
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.24722358299186453,
+            "error": null,
+            "speed_m_s": 82.93812473620858,
+            "slant_m": 1478.6350797202863,
+            "f0_hz": 121.21336164575024,
+            "cpa_s": 53.13218503366055,
+            "speed_error_pct": 1.3865607688185042,
+            "slant_error_pct": 7.274166000476948,
+            "z": null,
+            "score": 2.0113394766047765,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.188013791979756,
+            "error": null,
+            "speed_m_s": 84.55007558383157,
+            "slant_m": 1588.243461637786,
+            "f0_hz": 120.80640591192252,
+            "cpa_s": 53.49999990772355,
+            "speed_error_pct": 3.3570677351705873,
+            "slant_error_pct": 0.40057780685649597,
+            "z": 33.07554077108229,
+            "score": 1.2676092520527096,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.26232462498592213,
+            "error": null,
+            "speed_m_s": 82.93622262911337,
+            "slant_m": 1478.467427603163,
+            "f0_hz": 121.21318318413216,
+            "cpa_s": 53.13203420326787,
+            "speed_error_pct": 1.3842355643698845,
+            "slant_error_pct": 7.284679535963321,
+            "z": null,
+            "score": 2.0113441188680117,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.269839167012833,
+            "error": null,
+            "speed_m_s": 84.55007558383157,
+            "slant_m": 1588.243461637786,
+            "f0_hz": 120.80640591192252,
+            "cpa_s": 53.49999990772355,
+            "speed_error_pct": 3.3570677351705873,
+            "slant_error_pct": 0.40057780685649597,
+            "z": 33.07554077108229,
+            "score": 1.2676092520527096,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.26829608296975493,
+            "error": null,
+            "speed_m_s": 82.16875074556538,
+            "slant_m": 1400.391840686309,
+            "f0_hz": 121.23161916851737,
+            "cpa_s": 53.17468832660141,
+            "speed_error_pct": 0.44605020019407343,
+            "slant_error_pct": 12.180832759405757,
+            "z": null,
+            "score": 1.9787406748799437,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.282604666950647,
+            "error": null,
+            "speed_m_s": 84.55007558383157,
+            "slant_m": 1588.243461637786,
+            "f0_hz": 120.80640591192252,
+            "cpa_s": 53.49999990772355,
+            "speed_error_pct": 3.3570677351705873,
+            "slant_error_pct": 0.40057780685649597,
+            "z": 33.07554077108229,
+            "score": 1.2676092520527096,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N9393T_R02",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 80.88477388888889,
+        "slant_m": 3005.575188917319,
+        "horizontal_m": 1331.544776,
+        "height_m": 2694.526067
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2583865000051446,
+            "error": null,
+            "speed_m_s": 145.05537191030038,
+            "slant_m": 7446.931443872329,
+            "f0_hz": 135.66830734262544,
+            "cpa_s": 71.62395062628323,
+            "speed_error_pct": 79.33581926007781,
+            "slant_error_pct": 147.77059217589874,
+            "z": null,
+            "score": 0.8436714814071405,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.170095000008587,
+            "error": null,
+            "speed_m_s": 76.78482734495967,
+            "slant_m": 2610.7876260708686,
+            "f0_hz": 123.04451965499797,
+            "cpa_s": 85.99999998596644,
+            "speed_error_pct": 5.06887309787291,
+            "slant_error_pct": 13.135175067394083,
+            "z": 28.488515293965943,
+            "score": 0.6570180524516529,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.31549858400831,
+            "error": null,
+            "speed_m_s": 149.67137608814053,
+            "slant_m": 11155.106059116253,
+            "f0_hz": 241.21198367267826,
+            "cpa_s": 89.13574779460757,
+            "speed_error_pct": 85.0427081538777,
+            "slant_error_pct": 271.14713018158074,
+            "z": null,
+            "score": 0.7332253423722064,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.160260249977,
+            "error": null,
+            "speed_m_s": 169.233877598836,
+            "slant_m": 8077.902148113502,
+            "f0_hz": 142.95256728200982,
+            "cpa_s": 67.00000000093942,
+            "speed_error_pct": 109.22834974022668,
+            "slant_error_pct": 168.7639350331262,
+            "z": 33.187168857844675,
+            "score": 0.525451824124165,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2788374579977244,
+            "error": null,
+            "speed_m_s": 134.978927238832,
+            "slant_m": 9578.648300338376,
+            "f0_hz": 225.5312004524278,
+            "cpa_s": 101.20660848216806,
+            "speed_error_pct": 66.87804236709873,
+            "slant_error_pct": 218.69601318437944,
+            "z": null,
+            "score": 0.7590446245029275,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3271667920053005,
+            "error": null,
+            "speed_m_s": 169.233877598836,
+            "slant_m": 8077.902148113502,
+            "f0_hz": 142.95256728200982,
+            "cpa_s": 67.00000000093942,
+            "speed_error_pct": 109.22834974022668,
+            "slant_error_pct": 168.7639350331262,
+            "z": 33.187168857844675,
+            "score": 0.525451824124165,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N788BM_R03",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 86.13238138888889,
+        "slant_m": 1261.8677854999723,
+        "horizontal_m": 858.430129,
+        "height_m": 924.882707
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.23122074996354058,
+            "error": null,
+            "speed_m_s": 83.89263764142594,
+            "slant_m": 1316.0082944004348,
+            "f0_hz": 163.1171003173697,
+            "cpa_s": 40.16577074732261,
+            "speed_error_pct": 2.6003504272690185,
+            "slant_error_pct": 4.290505671242817,
+            "z": null,
+            "score": 1.6857753788661642,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0541504170396365,
+            "error": null,
+            "speed_m_s": 82.74637329030719,
+            "slant_m": 1268.2311685794539,
+            "f0_hz": 122.55931370072094,
+            "cpa_s": 39.49999999779907,
+            "speed_error_pct": 3.9311674006710957,
+            "slant_error_pct": 0.5042828696161905,
+            "z": 14.487291598812442,
+            "score": 0.7502040331520194,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2476824590121396,
+            "error": null,
+            "speed_m_s": 126.44557848008571,
+            "slant_m": 2715.1914337661647,
+            "f0_hz": 138.6270647368085,
+            "cpa_s": 49.363409504125286,
+            "speed_error_pct": 46.80376467147958,
+            "slant_error_pct": 115.17241861359999,
+            "z": null,
+            "score": 1.3875691891768254,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0086564170196652,
+            "error": null,
+            "speed_m_s": 82.74637329030719,
+            "slant_m": 1268.2311685794539,
+            "f0_hz": 122.55931370072094,
+            "cpa_s": 39.49999999779907,
+            "speed_error_pct": 3.9311674006710957,
+            "slant_error_pct": 0.5042828696161905,
+            "z": 14.487291598812442,
+            "score": 0.7502040331520194,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.23477816698141396,
+            "error": null,
+            "speed_m_s": 84.21525029047716,
+            "slant_m": 1331.3304704194643,
+            "f0_hz": 163.5416184221712,
+            "cpa_s": 39.59383868962551,
+            "speed_error_pct": 2.2257959985523406,
+            "slant_error_pct": 5.50475142623359,
+            "z": null,
+            "score": 1.684624343180552,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1228762500104494,
+            "error": null,
+            "speed_m_s": 82.74637329030719,
+            "slant_m": 1268.2311685794539,
+            "f0_hz": 122.55931370072094,
+            "cpa_s": 39.49999999779907,
+            "speed_error_pct": 3.9311674006710957,
+            "slant_error_pct": 0.5042828696161905,
+            "z": 14.487291598812442,
+            "score": 0.7502040331520194,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N784MB_R04",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 90.89918055555556,
+        "slant_m": 2264.4861816303032,
+        "horizontal_m": 993.814247,
+        "height_m": 2034.755737
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.24740929203107953,
+            "error": null,
+            "speed_m_s": 91.53178559641553,
+            "slant_m": 2245.3162273526013,
+            "f0_hz": 122.93786169860327,
+            "cpa_s": 43.47029634906622,
+            "speed_error_pct": 0.6959414122257539,
+            "slant_error_pct": 0.8465476377471466,
+            "z": null,
+            "score": 3.094657262040095,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.164699124987237,
+            "error": null,
+            "speed_m_s": 91.36289543932291,
+            "slant_m": 2247.321897744372,
+            "f0_hz": 122.91053446413565,
+            "cpa_s": 43.50000005448866,
+            "speed_error_pct": 0.5101419847057256,
+            "slant_error_pct": 0.7579769761974791,
+            "z": 42.41359794592686,
+            "score": 1.7538449637347648,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.26489724998828024,
+            "error": null,
+            "speed_m_s": 91.54387834211616,
+            "slant_m": 2246.6693767133675,
+            "f0_hz": 122.93572609184363,
+            "cpa_s": 43.47555497343864,
+            "speed_error_pct": 0.7092448827595027,
+            "slant_error_pct": 0.7867923885545055,
+            "z": null,
+            "score": 3.094634103904201,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.300961291010026,
+            "error": null,
+            "speed_m_s": 91.36289543932291,
+            "slant_m": 2247.321897744372,
+            "f0_hz": 122.91053446413565,
+            "cpa_s": 43.50000005448866,
+            "speed_error_pct": 0.5101419847057256,
+            "slant_error_pct": 0.7579769761974791,
+            "z": 42.41359794592686,
+            "score": 1.7538449637347648,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2680902919964865,
+            "error": null,
+            "speed_m_s": 91.81999406765986,
+            "slant_m": 2279.2197261874894,
+            "f0_hz": 163.8583524652587,
+            "cpa_s": 43.591155285803175,
+            "speed_error_pct": 1.013005294961402,
+            "slant_error_pct": 0.650635215913698,
+            "z": null,
+            "score": 2.5552975673427047,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3587507500196807,
+            "error": null,
+            "speed_m_s": 91.36289543932291,
+            "slant_m": 2247.321897744372,
+            "f0_hz": 122.91053446413565,
+            "cpa_s": 43.50000005448866,
+            "speed_error_pct": 0.5101419847057256,
+            "slant_error_pct": 0.7579769761974791,
+            "z": 42.41359794592686,
+            "score": 1.7538449637347648,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N413AK_R05",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 63.83834277777778,
+        "slant_m": 1332.4846832477099,
+        "horizontal_m": 304.409764,
+        "height_m": 1297.247134
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.26783004199387506,
+            "error": null,
+            "speed_m_s": 65.84281022009432,
+            "slant_m": 1389.9829545686248,
+            "f0_hz": 128.324994403206,
+            "cpa_s": 49.62596307459564,
+            "speed_error_pct": 3.139911462448391,
+            "slant_error_pct": 4.3151168672927955,
+            "z": null,
+            "score": 2.1268418679822423,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1052492919843644,
+            "error": null,
+            "speed_m_s": 106.92241922348609,
+            "slant_m": 1207.8649571778542,
+            "f0_hz": 214.02548124746906,
+            "cpa_s": 50.999999508717714,
+            "speed_error_pct": 67.48934037289253,
+            "slant_error_pct": 9.352432162005481,
+            "z": 24.208047602513428,
+            "score": 0.8872146348429651,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2986638330039568,
+            "error": null,
+            "speed_m_s": 61.736070965880785,
+            "slant_m": 1115.2496119948837,
+            "f0_hz": 256.1469920271769,
+            "cpa_s": 50.17664031643825,
+            "speed_error_pct": 3.2931177728329146,
+            "slant_error_pct": 16.303007005180113,
+            "z": null,
+            "score": 1.834948349167458,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.225586457992904,
+            "error": null,
+            "speed_m_s": 67.67501891192569,
+            "slant_m": 1541.2186122462292,
+            "f0_hz": 128.19526871887058,
+            "cpa_s": 49.500000563884925,
+            "speed_error_pct": 6.009987050421146,
+            "slant_error_pct": 15.66501526229668,
+            "z": 42.4822494169398,
+            "score": 1.5442991014114582,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2753846250125207,
+            "error": null,
+            "speed_m_s": 121.89326978077966,
+            "slant_m": 4561.22426618863,
+            "f0_hz": 136.95299104066362,
+            "cpa_s": 41.50258637219771,
+            "speed_error_pct": 90.94052958907774,
+            "slant_error_pct": 242.3096958286533,
+            "z": null,
+            "score": 1.5871745705841411,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3396766670048237,
+            "error": null,
+            "speed_m_s": 67.67501891192569,
+            "slant_m": 1541.2186122462292,
+            "f0_hz": 128.19526871887058,
+            "cpa_s": 49.500000563884925,
+            "speed_error_pct": 6.009987050421146,
+            "slant_error_pct": 15.66501526229668,
+            "z": 42.4822494169398,
+            "score": 1.5442991014114582,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N373DF_R06",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 91.56635472222221,
+        "slant_m": 940.9444128979621,
+        "horizontal_m": 203.05734,
+        "height_m": 918.773152
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.19484537502285093,
+            "error": null,
+            "speed_m_s": 86.09692938986048,
+            "slant_m": 11394.639498098932,
+            "f0_hz": 211.73735046216893,
+            "cpa_s": 12.728196421131315,
+            "speed_error_pct": 5.9731823429620095,
+            "slant_error_pct": 1110.9790272312916,
+            "z": null,
+            "score": 0.669409022591695,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.4267631249967963,
+            "error": null,
+            "speed_m_s": 117.77222176928777,
+            "slant_m": 6088.047407253294,
+            "f0_hz": 229.34437836665086,
+            "cpa_s": 42.00000108496406,
+            "speed_error_pct": 28.619537303373352,
+            "slant_error_pct": 547.014565770475,
+            "z": 6.3813559651323395,
+            "score": 0.10407124727415372,
+            "passes_min_z": false
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2467292919754982,
+            "error": null,
+            "speed_m_s": 127.71569718474152,
+            "slant_m": 461.39671899856177,
+            "f0_hz": 250.3356920919781,
+            "cpa_s": 27.476876046632206,
+            "speed_error_pct": 39.47884850519907,
+            "slant_error_pct": 50.964508352036255,
+            "z": null,
+            "score": 0.863150859887582,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.193885541986674,
+            "error": null,
+            "speed_m_s": 161.0344306897553,
+            "slant_m": 1997.164056058923,
+            "f0_hz": 294.93788984657255,
+            "cpa_s": 47.000003082180925,
+            "speed_error_pct": 75.8663770969949,
+            "slant_error_pct": 112.25101384129262,
+            "z": 8.811354128452388,
+            "score": 0.11076262779281172,
+            "passes_min_z": false
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.24294220795854926,
+            "error": null,
+            "speed_m_s": 142.48496851153874,
+            "slant_m": 1346.6871740142183,
+            "f0_hz": 254.33434862004526,
+            "cpa_s": 17.125493775740523,
+            "speed_error_pct": 55.6084316600616,
+            "slant_error_pct": 43.120800289002375,
+            "z": null,
+            "score": 0.8045177767078385,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2157381669967435,
+            "error": null,
+            "speed_m_s": 107.46947264429785,
+            "slant_m": 2375.929545351826,
+            "f0_hz": 390.64422801089984,
+            "cpa_s": 39.99999980623011,
+            "speed_error_pct": 17.367861776653335,
+            "slant_error_pct": 152.50477209746464,
+            "z": 5.812117595500269,
+            "score": 0.1492051584269743,
+            "passes_min_z": false
+          }
+        }
+      }
+    },
+    {
+      "case": "N814SR_R07",
+      "category": "V_varying_H_constant",
+      "truth": {
+        "speed_m_s": 90.2296575,
+        "slant_m": 1165.6769808444724,
+        "horizontal_m": 962.622111,
+        "height_m": 657.389911
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.23259412503102794,
+            "error": null,
+            "speed_m_s": 102.15269391235074,
+            "slant_m": 1328.0456031893818,
+            "f0_hz": 123.16663491797198,
+            "cpa_s": 37.39113149469783,
+            "speed_error_pct": 13.214099158417772,
+            "slant_error_pct": 13.929126594511786,
+            "z": null,
+            "score": 1.3740801291046785,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.8714314170065336,
+            "error": null,
+            "speed_m_s": 100.38728554432035,
+            "slant_m": 1239.1700033883926,
+            "f0_hz": 124.1686657204304,
+            "cpa_s": 36.99999995092172,
+            "speed_error_pct": 11.257526988086314,
+            "slant_error_pct": 6.304750265436172,
+            "z": 20.2711900388204,
+            "score": 0.38817633645374766,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.23067712498595938,
+            "error": null,
+            "speed_m_s": 98.57285282773182,
+            "slant_m": 1140.3410416598053,
+            "f0_hz": 123.8658727756117,
+            "cpa_s": 36.968095350336576,
+            "speed_error_pct": 9.246621963218491,
+            "slant_error_pct": 2.173495711162836,
+            "z": null,
+            "score": 1.4112788362199176,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1032694579917006,
+            "error": null,
+            "speed_m_s": 100.38728554432035,
+            "slant_m": 1239.1700033883926,
+            "f0_hz": 124.1686657204304,
+            "cpa_s": 36.99999995092172,
+            "speed_error_pct": 11.257526988086314,
+            "slant_error_pct": 6.304750265436172,
+            "z": 21.156841936269807,
+            "score": 0.38817633645374766,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.24148945801425725,
+            "error": null,
+            "speed_m_s": 98.80296550990919,
+            "slant_m": 1155.8174880169154,
+            "f0_hz": 123.83966924298971,
+            "cpa_s": 37.050939349147335,
+            "speed_error_pct": 9.501651948428579,
+            "slant_error_pct": 0.8458168934943122,
+            "z": null,
+            "score": 1.4065562208652238,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.886772750003729,
+            "error": null,
+            "speed_m_s": 100.38728554432035,
+            "slant_m": 1239.1700033883926,
+            "f0_hz": 124.1686657204304,
+            "cpa_s": 36.99999995092172,
+            "speed_error_pct": 11.257526988086314,
+            "slant_error_pct": 6.304750265436172,
+            "z": 21.156841936269807,
+            "score": 0.38817633645374766,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N2933A_R08",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 39.34231861111111,
+        "slant_m": 289.3044347783143,
+        "horizontal_m": 101.460146,
+        "height_m": 270.929686
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.21837566600879654,
+            "error": null,
+            "speed_m_s": 50.01542822313881,
+            "slant_m": 440.06285223618113,
+            "f0_hz": 164.9395554358935,
+            "cpa_s": 30.484918116871334,
+            "speed_error_pct": 27.12882714801,
+            "slant_error_pct": 52.110648622925076,
+            "z": null,
+            "score": 1.4321352844590876,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.900087916990742,
+            "error": null,
+            "speed_m_s": 84.95702463946682,
+            "slant_m": 510.7583010719171,
+            "f0_hz": 289.574567959583,
+            "cpa_s": 30.9999977413228,
+            "speed_error_pct": 115.94310563961817,
+            "slant_error_pct": 76.54700020872357,
+            "z": 18.182758247289605,
+            "score": 0.41776476805726753,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2365980829927139,
+            "error": null,
+            "speed_m_s": 61.21455228087754,
+            "slant_m": 1264.7380662062142,
+            "f0_hz": 162.96290690940526,
+            "cpa_s": 39.39055458812979,
+            "speed_error_pct": 55.594673730259615,
+            "slant_error_pct": 337.1651154173791,
+            "z": null,
+            "score": 1.3102235022133895,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.6889859579969198,
+            "error": null,
+            "speed_m_s": 40.030458302176356,
+            "slant_m": 300.00043696034925,
+            "f0_hz": 85.48616157806515,
+            "cpa_s": 26.999998322878568,
+            "speed_error_pct": 1.7491081241736988,
+            "slant_error_pct": 3.697144217727243,
+            "z": 15.909683447565648,
+            "score": 0.4565892943045053,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.23331158299697563,
+            "error": null,
+            "speed_m_s": 68.16969639712059,
+            "slant_m": 1804.5910768203933,
+            "f0_hz": 82.04048151903478,
+            "cpa_s": 38.42383480224215,
+            "speed_error_pct": 73.27320504660854,
+            "slant_error_pct": 523.7688952826456,
+            "z": null,
+            "score": 1.3020514803048588,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.7385631669894792,
+            "error": null,
+            "speed_m_s": 40.030458302176356,
+            "slant_m": 300.00043696034925,
+            "f0_hz": 85.48616157806515,
+            "cpa_s": 26.999998322878568,
+            "speed_error_pct": 1.7491081241736988,
+            "slant_error_pct": 3.697144217727243,
+            "z": 15.909683447565648,
+            "score": 0.4565892943045053,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N60RS_R11",
+      "category": "V_varying_H_constant",
+      "truth": {
+        "speed_m_s": 80.0069213888889,
+        "slant_m": 2816.9906030524517,
+        "horizontal_m": 2468.734479,
+        "height_m": 1356.755737
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.23728699999628589,
+            "error": null,
+            "speed_m_s": 77.88077755353262,
+            "slant_m": 2709.257090979281,
+            "f0_hz": 126.6180134578438,
+            "cpa_s": 50.44325911890964,
+            "speed_error_pct": 2.6574498786445564,
+            "slant_error_pct": 3.8244185818877754,
+            "z": null,
+            "score": 3.130737891822616,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2485981669742614,
+            "error": null,
+            "speed_m_s": 77.69107130884402,
+            "slant_m": 2707.764900272536,
+            "f0_hz": 127.06906866830374,
+            "cpa_s": 50.00000001795593,
+            "speed_error_pct": 2.8945621701755666,
+            "slant_error_pct": 3.877389674696113,
+            "z": 33.66585683401186,
+            "score": 1.7214211377067117,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.25984462501946837,
+            "error": null,
+            "speed_m_s": 77.81930293492248,
+            "slant_m": 2681.1574842964537,
+            "f0_hz": 126.78565491400899,
+            "cpa_s": 50.26757560344386,
+            "speed_error_pct": 2.734286504205162,
+            "slant_error_pct": 4.821923034063765,
+            "z": null,
+            "score": 3.1441242510329213,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3577577500254847,
+            "error": null,
+            "speed_m_s": 77.69107130884402,
+            "slant_m": 2707.764900272536,
+            "f0_hz": 127.06906866830374,
+            "cpa_s": 50.00000001795593,
+            "speed_error_pct": 2.8945621701755666,
+            "slant_error_pct": 3.877389674696113,
+            "z": 33.66585683401186,
+            "score": 1.7214211377067117,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.26144933403702453,
+            "error": null,
+            "speed_m_s": 74.12168229835014,
+            "slant_m": 2350.895058198794,
+            "f0_hz": 254.07652979870056,
+            "cpa_s": 49.996219910100926,
+            "speed_error_pct": 7.355912449039795,
+            "slant_error_pct": 16.54586793255907,
+            "z": null,
+            "score": 2.316687184217502,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.4611553339636885,
+            "error": null,
+            "speed_m_s": 77.69107130884402,
+            "slant_m": 2707.764900272536,
+            "f0_hz": 127.06906866830374,
+            "cpa_s": 50.00000001795593,
+            "speed_error_pct": 2.8945621701755666,
+            "slant_error_pct": 3.877389674696113,
+            "z": 33.66585683401186,
+            "score": 1.7214211377067117,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N4040_R12",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 45.353679444444445,
+        "slant_m": 1023.5290685319841,
+        "horizontal_m": 586.600859,
+        "height_m": 838.755737
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2546245000557974,
+            "error": null,
+            "speed_m_s": 116.79770483427647,
+            "slant_m": 5677.584604255466,
+            "f0_hz": 128.02881960718202,
+            "cpa_s": 69.11778440000253,
+            "speed_error_pct": 157.52641519933726,
+            "slant_error_pct": 454.70672781171214,
+            "z": null,
+            "score": 0.8372244677479077,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1272017500014044,
+            "error": null,
+            "speed_m_s": 95.3144905177383,
+            "slant_m": 2504.3748558316966,
+            "f0_hz": 200.22010547050115,
+            "cpa_s": 54.50000013568081,
+            "speed_error_pct": 110.1582312290514,
+            "slant_error_pct": 144.6803840582313,
+            "z": 15.387973175982218,
+            "score": 0.45689062662910024,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.25956624996615574,
+            "error": null,
+            "speed_m_s": 89.85900275568724,
+            "slant_m": 3267.8175555397565,
+            "f0_hz": 139.04440546412144,
+            "cpa_s": 57.44058353352948,
+            "speed_error_pct": 98.12946569364712,
+            "slant_error_pct": 219.26963835298645,
+            "z": null,
+            "score": 0.8284917383387028,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.411364375031553,
+            "error": null,
+            "speed_m_s": 83.99793014977627,
+            "slant_m": 3284.692150448149,
+            "f0_hz": 143.19054782291477,
+            "cpa_s": 55.500000000595314,
+            "speed_error_pct": 85.20642906749985,
+            "slant_error_pct": 220.91830622449058,
+            "z": 13.043583559535715,
+            "score": 0.3734019913384865,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.25539487501373515,
+            "error": null,
+            "speed_m_s": 123.92240477391036,
+            "slant_m": 6648.287373190024,
+            "f0_hz": 188.58811961759392,
+            "cpa_s": 72.67631601006076,
+            "speed_error_pct": 173.23561460037197,
+            "slant_error_pct": 549.545535890393,
+            "z": null,
+            "score": 0.7328648512701705,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.4574361659470014,
+            "error": null,
+            "speed_m_s": 83.99793014977627,
+            "slant_m": 3284.692150448149,
+            "f0_hz": 143.19054782291477,
+            "cpa_s": 55.500000000595314,
+            "speed_error_pct": 85.20642906749985,
+            "slant_error_pct": 220.91830622449058,
+            "z": 13.043583559535715,
+            "score": 0.3734019913384865,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N795MM_R13",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 112.23386166666666,
+        "slant_m": 4929.652375051938,
+        "horizontal_m": 559.079537,
+        "height_m": 4897.846732
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2408655000035651,
+            "error": null,
+            "speed_m_s": 116.94957298047967,
+            "slant_m": 5492.197330133798,
+            "f0_hz": 111.20105502075975,
+            "cpa_s": 48.49068572878708,
+            "speed_error_pct": 4.201683203077008,
+            "slant_error_pct": 11.411452822288153,
+            "z": null,
+            "score": 3.2747405866420705,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2822843329631723,
+            "error": null,
+            "speed_m_s": 117.52375830711412,
+            "slant_m": 5607.84750952469,
+            "f0_hz": 111.49548991377694,
+            "cpa_s": 48.00000004997706,
+            "speed_error_pct": 4.713280432387154,
+            "slant_error_pct": 13.757463668330303,
+            "z": 46.20497267923622,
+            "score": 1.564931427166335,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.25903591699898243,
+            "error": null,
+            "speed_m_s": 120.11190900060124,
+            "slant_m": 5925.617009984588,
+            "f0_hz": 110.9081556431685,
+            "cpa_s": 48.740079723812656,
+            "speed_error_pct": 7.019314150779471,
+            "slant_error_pct": 20.20354700816315,
+            "z": null,
+            "score": 3.235115273865231,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2794503750046715,
+            "error": null,
+            "speed_m_s": 117.52375830711412,
+            "slant_m": 5607.84750952469,
+            "f0_hz": 111.49548991377694,
+            "cpa_s": 48.00000004997706,
+            "speed_error_pct": 4.713280432387154,
+            "slant_error_pct": 13.757463668330303,
+            "z": 46.20497267923622,
+            "score": 1.564931427166335,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.22639445803361014,
+            "error": null,
+            "speed_m_s": 110.1374618168226,
+            "slant_m": 4721.430755888936,
+            "f0_hz": 113.2237934849257,
+            "cpa_s": 45.481404090792665,
+            "speed_error_pct": 1.8678853411195513,
+            "slant_error_pct": 4.223860088325366,
+            "z": null,
+            "score": 3.2709414629935587,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3689903750200756,
+            "error": null,
+            "speed_m_s": 117.52375830711412,
+            "slant_m": 5607.84750952469,
+            "f0_hz": 111.49548991377694,
+            "cpa_s": 48.00000004997706,
+            "speed_error_pct": 4.713280432387154,
+            "slant_error_pct": 13.757463668330303,
+            "z": 46.20497267923622,
+            "score": 1.564931427166335,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N248LF_R14",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 80.68932527777777,
+        "slant_m": 3607.3707443643534,
+        "horizontal_m": 3202.633886,
+        "height_m": 1660.198747
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.26693887502187863,
+            "error": null,
+            "speed_m_s": 81.93257316563052,
+            "slant_m": 3899.954705683881,
+            "f0_hz": 122.5632467407192,
+            "cpa_s": 82.0405988457625,
+            "speed_error_pct": 1.540783596309415,
+            "slant_error_pct": 8.110726123080624,
+            "z": null,
+            "score": 1.9456880555968192,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3628900829935446,
+            "error": null,
+            "speed_m_s": 79.3451228431546,
+            "slant_m": 3662.702790485463,
+            "f0_hz": 122.06530211186751,
+            "cpa_s": 83.00000009909063,
+            "speed_error_pct": 1.6658987170802013,
+            "slant_error_pct": 1.533860810052658,
+            "z": 37.53611951426947,
+            "score": 1.6109197323191757,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.284945624996908,
+            "error": null,
+            "speed_m_s": 81.93161710333511,
+            "slant_m": 3899.8144657171356,
+            "f0_hz": 122.56314665437243,
+            "cpa_s": 82.04112509421445,
+            "speed_error_pct": 1.5395987279366656,
+            "slant_error_pct": 8.106838528023628,
+            "z": null,
+            "score": 1.9456881406197177,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.462331417016685,
+            "error": null,
+            "speed_m_s": 79.3451228431546,
+            "slant_m": 3662.702790485463,
+            "f0_hz": 122.06530211186751,
+            "cpa_s": 83.00000009909063,
+            "speed_error_pct": 1.6658987170802013,
+            "slant_error_pct": 1.533860810052658,
+            "z": 37.53611951426947,
+            "score": 1.6109197323191757,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.33770116697996855,
+            "error": null,
+            "speed_m_s": 135.273232365524,
+            "slant_m": 11028.184590765843,
+            "f0_hz": 103.66898352301169,
+            "cpa_s": 114.58384721747295,
+            "speed_error_pct": 67.64699902972036,
+            "slant_error_pct": 205.7125361454661,
+            "z": null,
+            "score": 1.5127019002414466,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.645716083003208,
+            "error": null,
+            "speed_m_s": 79.3451228431546,
+            "slant_m": 3662.702790485463,
+            "f0_hz": 122.06530211186751,
+            "cpa_s": 83.00000009909063,
+            "speed_error_pct": 1.6658987170802013,
+            "slant_error_pct": 1.533860810052658,
+            "z": 37.53611951426947,
+            "score": 1.6109197323191757,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N913TC_R15",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 85.40699083333334,
+        "slant_m": 1980.5040551361042,
+        "horizontal_m": 1705.117085,
+        "height_m": 1007.458207
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2722663750173524,
+            "error": null,
+            "speed_m_s": 97.33450351473067,
+            "slant_m": 2917.32767377881,
+            "f0_hz": 110.97198951752266,
+            "cpa_s": 69.4234552018672,
+            "speed_error_pct": 13.965499270045894,
+            "slant_error_pct": 47.30228227572731,
+            "z": null,
+            "score": 1.4938422184920974,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0363774580182508,
+            "error": null,
+            "speed_m_s": 112.8346096713669,
+            "slant_m": 3933.4059938380624,
+            "f0_hz": 105.09088544579609,
+            "cpa_s": 75.49999977600224,
+            "speed_error_pct": 32.114020843512606,
+            "slant_error_pct": 98.60630851208992,
+            "z": 22.7045155856142,
+            "score": 0.8771930213904462,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2526050829910673,
+            "error": null,
+            "speed_m_s": 99.19902740718587,
+            "slant_m": 2485.2596196989743,
+            "f0_hz": 72.00490412584851,
+            "cpa_s": 42.07669592456189,
+            "speed_error_pct": 16.148603807815764,
+            "slant_error_pct": 25.48621717051634,
+            "z": null,
+            "score": 1.228476620544606,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.116874374973122,
+            "error": null,
+            "speed_m_s": 112.8346096713669,
+            "slant_m": 3933.4059938380624,
+            "f0_hz": 105.09088544579609,
+            "cpa_s": 75.49999977600224,
+            "speed_error_pct": 32.114020843512606,
+            "slant_error_pct": 98.60630851208992,
+            "z": 22.7045155856142,
+            "score": 0.8771930213904462,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.27632699999958277,
+            "error": null,
+            "speed_m_s": 161.26036964418475,
+            "slant_m": 4197.581367217132,
+            "f0_hz": 133.50835239959878,
+            "cpa_s": 54.97336837274911,
+            "speed_error_pct": 88.81401635947432,
+            "slant_error_pct": 111.94510338574719,
+            "z": null,
+            "score": 1.1471812839088378,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1910492079914548,
+            "error": null,
+            "speed_m_s": 112.8346096713669,
+            "slant_m": 3933.4059938380624,
+            "f0_hz": 105.09088544579609,
+            "cpa_s": 75.49999977600224,
+            "speed_error_pct": 32.114020843512606,
+            "slant_error_pct": 98.60630851208992,
+            "z": 22.7045155856142,
+            "score": 0.8771930213904462,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N413AK_R16",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 94.27772416666667,
+        "slant_m": 1628.0139965155008,
+        "horizontal_m": 767.11691,
+        "height_m": 1435.95307
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.261457042011898,
+            "error": null,
+            "speed_m_s": 79.84518078524718,
+            "slant_m": 1023.271592964114,
+            "f0_hz": 120.88560296984599,
+            "cpa_s": 59.6671829995926,
+            "speed_error_pct": 15.30854028243751,
+            "slant_error_pct": 37.14601992647112,
+            "z": null,
+            "score": 1.1869332356614581,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1711422500084154,
+            "error": null,
+            "speed_m_s": 84.35320981290664,
+            "slant_m": 1269.1489304580657,
+            "f0_hz": 242.2999746572267,
+            "cpa_s": 60.264652689232136,
+            "speed_error_pct": 10.526892159822623,
+            "slant_error_pct": 22.043119213073563,
+            "z": 19.12320539029563,
+            "score": 0.8911082239925691,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.28070016601122916,
+            "error": null,
+            "speed_m_s": 140.98133371473685,
+            "slant_m": 2559.3834826694037,
+            "f0_hz": 134.48727101060564,
+            "cpa_s": 53.53829645624569,
+            "speed_error_pct": 49.53832939953694,
+            "slant_error_pct": 57.20893605014133,
+            "z": null,
+            "score": 0.9967927628327814,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.397088707948569,
+            "error": null,
+            "speed_m_s": 80.67925197931837,
+            "slant_m": 1007.6562437884222,
+            "f0_hz": 122.21158746520314,
+            "cpa_s": 58.49999998617962,
+            "speed_error_pct": 14.42384434663332,
+            "slant_error_pct": 38.10518546246245,
+            "z": 39.498803507986125,
+            "score": 0.7979437652749056,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2845204590121284,
+            "error": null,
+            "speed_m_s": 83.74663655431368,
+            "slant_m": 1176.6859229603178,
+            "f0_hz": 121.59236523277333,
+            "cpa_s": 59.610724160936556,
+            "speed_error_pct": 11.170281957311413,
+            "slant_error_pct": 27.72261629944075,
+            "z": null,
+            "score": 1.2224930276623631,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.5516474170144647,
+            "error": null,
+            "speed_m_s": 80.67925197931837,
+            "slant_m": 1007.6562437884222,
+            "f0_hz": 122.21158746520314,
+            "cpa_s": 58.49999998617962,
+            "speed_error_pct": 14.42384434663332,
+            "slant_error_pct": 38.10518546246245,
+            "z": 39.498803507986125,
+            "score": 0.7979437652749056,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N500MG_R17",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 130.7369686111111,
+        "slant_m": 5687.48438944078,
+        "horizontal_m": 36.050822,
+        "height_m": 5687.370132
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2427006249781698,
+            "error": null,
+            "speed_m_s": 119.57218334140697,
+            "slant_m": 4950.2365406785675,
+            "f0_hz": 107.74301686571079,
+            "cpa_s": 53.508042573651494,
+            "speed_error_pct": 8.539883850997645,
+            "slant_error_pct": 12.962635117398582,
+            "z": null,
+            "score": 3.4282066847369843,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2008518330403604,
+            "error": null,
+            "speed_m_s": 113.80654709666075,
+            "slant_m": 4395.811999642088,
+            "f0_hz": 108.97089776707605,
+            "cpa_s": 51.99999986751323,
+            "speed_error_pct": 12.949987822351474,
+            "slant_error_pct": 22.710785671724636,
+            "z": 61.20686076358921,
+            "score": 1.5700932883478107,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.22247987502487376,
+            "error": null,
+            "speed_m_s": 120.70161041329118,
+            "slant_m": 5070.234626319598,
+            "f0_hz": 107.61120488847905,
+            "cpa_s": 53.706239660963774,
+            "speed_error_pct": 7.675991193945309,
+            "slant_error_pct": 10.852772875599461,
+            "z": null,
+            "score": 3.4264682372757616,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3412302089855075,
+            "error": null,
+            "speed_m_s": 113.80654709666075,
+            "slant_m": 4395.811999642088,
+            "f0_hz": 108.97089776707605,
+            "cpa_s": 51.99999986751323,
+            "speed_error_pct": 12.949987822351474,
+            "slant_error_pct": 22.710785671724636,
+            "z": 61.20686076358921,
+            "score": 1.5700932883478107,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.229915208008606,
+            "error": null,
+            "speed_m_s": 121.47321651672084,
+            "slant_m": 5139.244593054299,
+            "f0_hz": 107.38183411749219,
+            "cpa_s": 53.94172293741056,
+            "speed_error_pct": 7.085793859842456,
+            "slant_error_pct": 9.639407492780599,
+            "z": null,
+            "score": 3.4242419277386507,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.369203499983996,
+            "error": null,
+            "speed_m_s": 113.80654709666075,
+            "slant_m": 4395.811999642088,
+            "f0_hz": 108.97089776707605,
+            "cpa_s": 51.99999986751323,
+            "speed_error_pct": 12.949987822351474,
+            "slant_error_pct": 22.710785671724636,
+            "z": 61.20686076358921,
+            "score": 1.5700932883478107,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N621KS_R18",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 91.31213416666667,
+        "slant_m": 3031.1548780272556,
+        "horizontal_m": 1210.141314,
+        "height_m": 2779.11099
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2303304999950342,
+            "error": null,
+            "speed_m_s": 94.18855701977981,
+            "slant_m": 3199.436897008009,
+            "f0_hz": 159.4686144235886,
+            "cpa_s": 40.254543354262665,
+            "speed_error_pct": 3.1500992495290663,
+            "slant_error_pct": 5.551745976446946,
+            "z": null,
+            "score": 2.477220220892063,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9886350419837981,
+            "error": null,
+            "speed_m_s": 87.47267934600394,
+            "slant_m": 2730.772346688338,
+            "f0_hz": 160.6011496850279,
+            "cpa_s": 39.49999996358517,
+            "speed_error_pct": 4.204758607059596,
+            "slant_error_pct": 9.909837782172755,
+            "z": 52.735642599333715,
+            "score": 1.02851387909866,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.24220154102658853,
+            "error": null,
+            "speed_m_s": 86.0562432737337,
+            "slant_m": 2555.7590727516854,
+            "f0_hz": 160.35753889422034,
+            "cpa_s": 39.71996578449283,
+            "speed_error_pct": 5.755961067933971,
+            "slant_error_pct": 15.683652746406958,
+            "z": null,
+            "score": 2.502970944323553,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9927823329926468,
+            "error": null,
+            "speed_m_s": 87.47267934600394,
+            "slant_m": 2730.772346688338,
+            "f0_hz": 160.6011496850279,
+            "cpa_s": 39.49999996358517,
+            "speed_error_pct": 4.204758607059596,
+            "slant_error_pct": 9.909837782172755,
+            "z": 50.642713576359384,
+            "score": 1.02851387909866,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.24654954200377688,
+            "error": null,
+            "speed_m_s": 109.51048885890243,
+            "slant_m": 4584.7040809964765,
+            "f0_hz": 155.5489896061464,
+            "cpa_s": 44.00113139026878,
+            "speed_error_pct": 19.929831734103793,
+            "slant_error_pct": 51.25271605983743,
+            "z": null,
+            "score": 2.3967127637971286,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0550876250490546,
+            "error": null,
+            "speed_m_s": 87.47267934600394,
+            "slant_m": 2730.772346688338,
+            "f0_hz": 160.6011496850279,
+            "cpa_s": 39.49999996358517,
+            "speed_error_pct": 4.204758607059596,
+            "slant_error_pct": 9.909837782172755,
+            "z": 50.642713576359384,
+            "score": 1.02851387909866,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N4004R_R19",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 81.93994888888888,
+        "slant_m": 1427.3845223653218,
+        "horizontal_m": 770.887901,
+        "height_m": 1201.315287
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.25022024998907,
+            "error": null,
+            "speed_m_s": 162.10990604451052,
+            "slant_m": 4466.075171652114,
+            "f0_hz": 115.63866911103355,
+            "cpa_s": 63.48238992161131,
+            "speed_error_pct": 97.83989158247175,
+            "slant_error_pct": 212.88521780041242,
+            "z": null,
+            "score": 0.9253062528706847,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9631999580306,
+            "error": null,
+            "speed_m_s": 79.38253814815734,
+            "slant_m": 1219.2654933883537,
+            "f0_hz": 120.84300387928948,
+            "cpa_s": 45.50000000520618,
+            "speed_error_pct": 3.121079248169177,
+            "slant_error_pct": 14.580445963649213,
+            "z": 33.48686174451585,
+            "score": 0.631378539652429,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2696894999826327,
+            "error": null,
+            "speed_m_s": 175.58196119892872,
+            "slant_m": 8794.379890890512,
+            "f0_hz": 100.00064339690135,
+            "cpa_s": 62.55482012310729,
+            "speed_error_pct": 114.28126765983103,
+            "slant_error_pct": 516.1184847596166,
+            "z": null,
+            "score": 0.9122169591220165,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.298779124976136,
+            "error": null,
+            "speed_m_s": 79.38253814815734,
+            "slant_m": 1219.2654933883537,
+            "f0_hz": 120.84300387928948,
+            "cpa_s": 45.50000000520618,
+            "speed_error_pct": 3.121079248169177,
+            "slant_error_pct": 14.580445963649213,
+            "z": 33.48686174451585,
+            "score": 0.631378539652429,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.25641841598553583,
+            "error": null,
+            "speed_m_s": 175.71316970575242,
+            "slant_m": 8822.077526198069,
+            "f0_hz": 99.97477643330485,
+            "cpa_s": 62.60804840206203,
+            "speed_error_pct": 114.44139530038109,
+            "slant_error_pct": 518.058931420875,
+            "z": null,
+            "score": 0.9127584016663403,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.260261834017001,
+            "error": null,
+            "speed_m_s": 79.38253814815734,
+            "slant_m": 1219.2654933883537,
+            "f0_hz": 120.84300387928948,
+            "cpa_s": 45.50000000520618,
+            "speed_error_pct": 3.121079248169177,
+            "slant_error_pct": 14.580445963649213,
+            "z": 33.48686174451585,
+            "score": 0.631378539652429,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N394FX_R20",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 135.0715661111111,
+        "slant_m": 1758.3057505424115,
+        "horizontal_m": 388.91114,
+        "height_m": 1714.755737
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.24688266700832173,
+            "error": null,
+            "speed_m_s": 89.99029279085357,
+            "slant_m": 7291.128541887073,
+            "f0_hz": 138.1629742183303,
+            "cpa_s": 33.55817273693662,
+            "speed_error_pct": 33.37584261307318,
+            "slant_error_pct": 314.6678437261476,
+            "z": null,
+            "score": 0.7549617488841375,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.003505834029056,
+            "error": null,
+            "speed_m_s": 103.84942930445922,
+            "slant_m": 943.7213982734227,
+            "f0_hz": 195.75697528797696,
+            "cpa_s": 58.00000149999707,
+            "speed_error_pct": 23.11525490195936,
+            "slant_error_pct": 46.327798906288145,
+            "z": 26.732752669227754,
+            "score": 0.2105519082881697,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.25870979100000113,
+            "error": null,
+            "speed_m_s": 105.09806458571082,
+            "slant_m": 10144.075078466203,
+            "f0_hz": 137.39415449011312,
+            "cpa_s": 35.31725905304861,
+            "speed_error_pct": 22.190829934365176,
+            "slant_error_pct": 476.9232726069914,
+            "z": null,
+            "score": 0.7516491876000082,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9724227500264533,
+            "error": null,
+            "speed_m_s": 140.80547658007356,
+            "slant_m": 1991.4794475264398,
+            "f0_hz": 179.84674260757407,
+            "cpa_s": 16.999999262189732,
+            "speed_error_pct": 4.245090683442347,
+            "slant_error_pct": 13.261271363760123,
+            "z": 15.985417368057586,
+            "score": 0.2519151396708332,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2711165419896133,
+            "error": null,
+            "speed_m_s": 108.38362029203176,
+            "slant_m": 2097.1367718874553,
+            "f0_hz": 330.4710758520825,
+            "cpa_s": 18.737712770923302,
+            "speed_error_pct": 19.758374458415325,
+            "slant_error_pct": 19.27031298399152,
+            "z": null,
+            "score": 0.8401044577938777,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.278777833969798,
+            "error": null,
+            "speed_m_s": 148.16688293795272,
+            "slant_m": 3797.570941612667,
+            "f0_hz": 353.7780285359027,
+            "cpa_s": 9.99999869281892,
+            "speed_error_pct": 9.695095129103104,
+            "slant_error_pct": 115.97898661488038,
+            "z": 13.765319671094318,
+            "score": 0.2310499096774201,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N563FX_R21",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 124.51372666666666,
+        "slant_m": 2100.234069967647,
+        "horizontal_m": 617.654597,
+        "height_m": 2007.357952
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2878903750097379,
+            "error": null,
+            "speed_m_s": 112.71314651721661,
+            "slant_m": 4975.526382102427,
+            "f0_hz": 81.54785830955136,
+            "cpa_s": 121.07617358384104,
+            "speed_error_pct": 9.477332712915382,
+            "slant_error_pct": 136.90342201615044,
+            "z": null,
+            "score": 0.7909369608553501,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.29097416595323,
+            "error": null,
+            "speed_m_s": 104.93270624035691,
+            "slant_m": 2916.4712280367175,
+            "f0_hz": 79.77952557052126,
+            "cpa_s": 122.99999979658135,
+            "speed_error_pct": 15.725993390857,
+            "slant_error_pct": 38.86410423204135,
+            "z": 17.201749395902638,
+            "score": 0.2825590826138421,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.270086667034775,
+            "error": null,
+            "speed_m_s": 140.38794723152353,
+            "slant_m": 8578.198003497557,
+            "f0_hz": 95.09631308030535,
+            "cpa_s": 89.63541600031176,
+            "speed_error_pct": 12.74897233407321,
+            "slant_error_pct": 308.44009370963585,
+            "z": null,
+            "score": 0.8634639819814596,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.446039332950022,
+            "error": null,
+            "speed_m_s": 169.55224698272212,
+            "slant_m": 2651.041359631337,
+            "f0_hz": 290.7500000314111,
+            "cpa_s": 120.00000000136556,
+            "speed_error_pct": 36.17153025756529,
+            "slant_error_pct": 26.225995356421148,
+            "z": 19.692562922902646,
+            "score": 0.35933664018435185,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.27356379199773073,
+            "error": null,
+            "speed_m_s": 111.13373733723148,
+            "slant_m": 5237.942786381518,
+            "f0_hz": 93.94418223442545,
+            "cpa_s": 91.25993705891634,
+            "speed_error_pct": 10.74579461046451,
+            "slant_error_pct": 149.3980485928507,
+            "z": null,
+            "score": 0.9171065959366289,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3810477500082925,
+            "error": null,
+            "speed_m_s": 47.76097200067987,
+            "slant_m": 875.8747504304586,
+            "f0_hz": 578.8724292359732,
+            "cpa_s": 79.50000002891059,
+            "speed_error_pct": 61.64200262952544,
+            "slant_error_pct": 58.29632692112499,
+            "z": 20.200660369596083,
+            "score": 0.8076051251912704,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N916KT_R22",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 44.84616916666667,
+        "slant_m": 1047.7307667945754,
+        "horizontal_m": 534.88127,
+        "height_m": 900.911642
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.26302062498871237,
+            "error": null,
+            "speed_m_s": 48.48862933614457,
+            "slant_m": 1149.2675055799943,
+            "f0_hz": 79.2193875400794,
+            "cpa_s": 44.22695373607257,
+            "speed_error_pct": 8.122121102342167,
+            "slant_error_pct": 9.691109777759047,
+            "z": null,
+            "score": 3.431083827451126,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9598979169968516,
+            "error": null,
+            "speed_m_s": 50.70265122634356,
+            "slant_m": 1300.329205636608,
+            "f0_hz": 79.02943496777104,
+            "cpa_s": 45.00000005167817,
+            "speed_error_pct": 13.059046443659021,
+            "slant_error_pct": 24.109098143107094,
+            "z": 47.8181924719692,
+            "score": 1.6329677513083125,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2437502919929102,
+            "error": null,
+            "speed_m_s": 160.10338065233543,
+            "slant_m": 10053.773035440203,
+            "f0_hz": 179.70519167285568,
+            "cpa_s": 23.52150495976043,
+            "speed_error_pct": 257.0057011053183,
+            "slant_error_pct": 859.5760050264332,
+            "z": null,
+            "score": 1.9455066064544677,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.027309041994158,
+            "error": null,
+            "speed_m_s": 50.70265122634356,
+            "slant_m": 1300.329205636608,
+            "f0_hz": 79.02943496777104,
+            "cpa_s": 45.00000005167817,
+            "speed_error_pct": 13.059046443659021,
+            "slant_error_pct": 24.109098143107094,
+            "z": 47.8181924719692,
+            "score": 1.6329677513083125,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2569791249698028,
+            "error": null,
+            "speed_m_s": 122.23542226147632,
+            "slant_m": 8183.73127857251,
+            "f0_hz": 67.00064926510929,
+            "cpa_s": 74.43053684740698,
+            "speed_error_pct": 172.5660285657836,
+            "slant_error_pct": 681.0910529629472,
+            "z": null,
+            "score": 2.131162080426419,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.8339789169840515,
+            "error": null,
+            "speed_m_s": 50.70265122634356,
+            "slant_m": 1300.329205636608,
+            "f0_hz": 79.02943496777104,
+            "cpa_s": 45.00000005167817,
+            "speed_error_pct": 13.059046443659021,
+            "slant_error_pct": 24.109098143107094,
+            "z": 47.8181924719692,
+            "score": 1.6329677513083125,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N310MG_R23",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 68.7587661111111,
+        "slant_m": 1684.916027140868,
+        "horizontal_m": 1476.282876,
+        "height_m": 812.115071
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.23186058399733156,
+            "error": null,
+            "speed_m_s": 79.3547373672842,
+            "slant_m": 2654.9008799898183,
+            "f0_hz": 123.09119997542658,
+            "cpa_s": 36.913239445012266,
+            "speed_error_pct": 15.410356897694303,
+            "slant_error_pct": 57.56873560606557,
+            "z": null,
+            "score": 1.8381848595767762,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3883644999586977,
+            "error": null,
+            "speed_m_s": 128.10664957322666,
+            "slant_m": 7603.213282301759,
+            "f0_hz": 108.8439048099277,
+            "cpa_s": 56.0000000074805,
+            "speed_error_pct": 86.31318858487371,
+            "slant_error_pct": 351.2517632824493,
+            "z": 28.579891659816035,
+            "score": 0.6338065497703192,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.24961283296579495,
+            "error": null,
+            "speed_m_s": 128.12761448291332,
+            "slant_m": 7145.896240294924,
+            "f0_hz": 244.8223523838921,
+            "cpa_s": 37.696834843743865,
+            "speed_error_pct": 86.34367911120569,
+            "slant_error_pct": 324.10993338467944,
+            "z": null,
+            "score": 1.5385237575176969,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.487397624994628,
+            "error": null,
+            "speed_m_s": 128.10664957322666,
+            "slant_m": 7603.213282301759,
+            "f0_hz": 108.8439048099277,
+            "cpa_s": 56.0000000074805,
+            "speed_error_pct": 86.31318858487371,
+            "slant_error_pct": 351.2517632824493,
+            "z": 28.579891659816035,
+            "score": 0.6338065497703192,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2586001669988036,
+            "error": null,
+            "speed_m_s": 150.8267108027884,
+            "slant_m": 9600.546729326796,
+            "f0_hz": 126.12506613610489,
+            "cpa_s": 32.995664262885825,
+            "speed_error_pct": 119.35633713824816,
+            "slant_error_pct": 469.7937805018065,
+            "z": null,
+            "score": 1.7098344768725267,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.4997969579999335,
+            "error": null,
+            "speed_m_s": 128.10664957322666,
+            "slant_m": 7603.213282301759,
+            "f0_hz": 108.8439048099277,
+            "cpa_s": 56.0000000074805,
+            "speed_error_pct": 86.31318858487371,
+            "slant_error_pct": 351.2517632824493,
+            "z": 28.579891659816035,
+            "score": 0.6338065497703192,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N9658K_R24",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 52.49480583333333,
+        "slant_m": 806.873882696572,
+        "horizontal_m": 501.01043,
+        "height_m": 632.48242
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.26660858298419043,
+            "error": null,
+            "speed_m_s": 55.001859637644216,
+            "slant_m": 8194.834319767499,
+            "f0_hz": 154.742124125265,
+            "cpa_s": 64.90333248612787,
+            "speed_error_pct": 4.775813081908663,
+            "slant_error_pct": 915.6276582382823,
+            "z": null,
+            "score": 1.3688097755961015,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.156690083036665,
+            "error": null,
+            "speed_m_s": 48.76663166072767,
+            "slant_m": 699.0300035903981,
+            "f0_hz": 85.49856018554546,
+            "cpa_s": 51.999999999242746,
+            "speed_error_pct": 7.101986784068327,
+            "slant_error_pct": 13.36564256433232,
+            "z": 44.557612967721866,
+            "score": 1.48008726174449,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2665133750415407,
+            "error": null,
+            "speed_m_s": 69.00831207105523,
+            "slant_m": 10271.40999721211,
+            "f0_hz": 80.69681518380833,
+            "cpa_s": 32.263642184833174,
+            "speed_error_pct": 31.45740988194321,
+            "slant_error_pct": 1172.9882844745282,
+            "z": null,
+            "score": 1.5921999273804812,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1314171249978244,
+            "error": null,
+            "speed_m_s": 48.76663166072767,
+            "slant_m": 699.0300035903981,
+            "f0_hz": 85.49856018554546,
+            "cpa_s": 51.999999999242746,
+            "speed_error_pct": 7.101986784068327,
+            "slant_error_pct": 13.36564256433232,
+            "z": 44.557612967721866,
+            "score": 1.48008726174449,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2527957910206169,
+            "error": null,
+            "speed_m_s": 136.08004891652797,
+            "slant_m": 1866.9469408385403,
+            "f0_hz": 103.36153936165266,
+            "cpa_s": 42.90305740090133,
+            "speed_error_pct": 159.22574006382817,
+            "slant_error_pct": 131.38026659125526,
+            "z": null,
+            "score": 1.831686860396434,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2023379579768516,
+            "error": null,
+            "speed_m_s": 48.76663166072767,
+            "slant_m": 699.0300035903981,
+            "f0_hz": 85.49856018554546,
+            "cpa_s": 51.999999999242746,
+            "speed_error_pct": 7.101986784068327,
+            "slant_error_pct": 13.36564256433232,
+            "z": 44.557612967721866,
+            "score": 1.48008726174449,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N8085W_R27",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 67.19639611111111,
+        "slant_m": 1489.9951804345667,
+        "horizontal_m": 18.935605,
+        "height_m": 1489.874854
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.24385683302534744,
+            "error": null,
+            "speed_m_s": 95.97268818340527,
+            "slant_m": 2797.005817792068,
+            "f0_hz": 144.77470022056005,
+            "cpa_s": 56.74129456117521,
+            "speed_error_pct": 42.82415983248827,
+            "slant_error_pct": 87.71911845891361,
+            "z": null,
+            "score": 0.979821127155007,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.166816957993433,
+            "error": null,
+            "speed_m_s": 140.58293738788512,
+            "slant_m": 5191.913982065751,
+            "f0_hz": 180.92589471976333,
+            "cpa_s": 70.9999999873838,
+            "speed_error_pct": 109.21201957829304,
+            "slant_error_pct": 248.4517299278442,
+            "z": 26.665323885256615,
+            "score": 0.364639943385303,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2536084169987589,
+            "error": null,
+            "speed_m_s": 94.63369081702824,
+            "slant_m": 2919.801589067868,
+            "f0_hz": 221.6169527278373,
+            "cpa_s": 54.81531275957107,
+            "speed_error_pct": 40.83149736266926,
+            "slant_error_pct": 95.96047204772093,
+            "z": null,
+            "score": 0.9003586688175065,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2319060409790836,
+            "error": null,
+            "speed_m_s": 140.89104796148627,
+            "slant_m": 5491.967560275256,
+            "f0_hz": 182.42104934850045,
+            "cpa_s": 70.999999990715,
+            "speed_error_pct": 109.67054204591417,
+            "slant_error_pct": 268.5896191069214,
+            "z": 18.297570980498794,
+            "score": 0.2731199771557707,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.25181099999463186,
+            "error": null,
+            "speed_m_s": 52.24576905469539,
+            "slant_m": 940.1501743035824,
+            "f0_hz": 332.7539482465654,
+            "cpa_s": 41.95520466843014,
+            "speed_error_pct": 22.249150135513887,
+            "slant_error_pct": 36.902468769772696,
+            "z": null,
+            "score": 0.8543776909051787,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2626443750341423,
+            "error": null,
+            "speed_m_s": 140.89104796148627,
+            "slant_m": 5491.967560275256,
+            "f0_hz": 182.42104934850045,
+            "cpa_s": 70.999999990715,
+            "speed_error_pct": 109.67054204591417,
+            "slant_error_pct": 268.5896191069214,
+            "z": 18.297570980498794,
+            "score": 0.2731199771557707,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N7RR_R30",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 67.01051111111111,
+        "slant_m": 3046.528585952956,
+        "horizontal_m": 2162.113636,
+        "height_m": 2146.299385
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2608942920342088,
+            "error": null,
+            "speed_m_s": 83.16110006280134,
+            "slant_m": 5220.906492342861,
+            "f0_hz": 123.401463798582,
+            "cpa_s": 67.19650270791165,
+            "speed_error_pct": 24.101575534785425,
+            "slant_error_pct": 71.37231261888058,
+            "z": null,
+            "score": 2.6607571349745873,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3102748329984024,
+            "error": null,
+            "speed_m_s": 82.72409739170789,
+            "slant_m": 5127.407240609414,
+            "f0_hz": 184.733264543546,
+            "cpa_s": 67.9999999982214,
+            "speed_error_pct": 23.449435051378497,
+            "slant_error_pct": 68.30327029429655,
+            "z": 47.44750224563693,
+            "score": 1.735446992816092,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.26431216701166704,
+            "error": null,
+            "speed_m_s": 90.89307283631526,
+            "slant_m": 6382.670093798792,
+            "f0_hz": 122.83952027591616,
+            "cpa_s": 68.544694820508,
+            "speed_error_pct": 35.64002322800391,
+            "slant_error_pct": 109.50632543637495,
+            "z": null,
+            "score": 2.591212581203816,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.50717729103053,
+            "error": null,
+            "speed_m_s": 84.63843747299399,
+            "slant_m": 5437.977467929228,
+            "f0_hz": 123.2840640010611,
+            "cpa_s": 67.50000000598794,
+            "speed_error_pct": 26.30621087586356,
+            "slant_error_pct": 78.49750345369647,
+            "z": 49.52298908019176,
+            "score": 1.902461539232333,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.31709625001531094,
+            "error": null,
+            "speed_m_s": 85.43071278653207,
+            "slant_m": 5537.165200852089,
+            "f0_hz": 245.22577803626794,
+            "cpa_s": 69.11715398438949,
+            "speed_error_pct": 27.488525859589622,
+            "slant_error_pct": 81.75326587720366,
+            "z": null,
+            "score": 2.4380505785129456,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.542519042035565,
+            "error": null,
+            "speed_m_s": 84.63843747299399,
+            "slant_m": 5437.977467929228,
+            "f0_hz": 123.2840640010611,
+            "cpa_s": 67.50000000598794,
+            "speed_error_pct": 26.30621087586356,
+            "slant_error_pct": 78.49750345369647,
+            "z": 49.52298908019176,
+            "score": 1.902461539232333,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N172EL_R35",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 64.7146861111111,
+        "slant_m": 1373.3444604109056,
+        "horizontal_m": 692.659075,
+        "height_m": 1185.874535
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.3034585419809446,
+            "error": null,
+            "speed_m_s": 129.20732083509756,
+            "slant_m": 3692.456042913366,
+            "f0_hz": 76.28650989098739,
+            "cpa_s": 71.51726776653348,
+            "speed_error_pct": 99.65687635918778,
+            "slant_error_pct": 168.8659800476117,
+            "z": null,
+            "score": 1.2396937395855294,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.281926875002682,
+            "error": null,
+            "speed_m_s": 59.49800588177344,
+            "slant_m": 1066.0731245665088,
+            "f0_hz": 67.93241748552292,
+            "cpa_s": 82.99999952149514,
+            "speed_error_pct": 8.061045402246025,
+            "slant_error_pct": 22.373945117342306,
+            "z": 41.966899600772415,
+            "score": 1.108048751294132,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.26570975000504404,
+            "error": null,
+            "speed_m_s": 117.94132805402813,
+            "slant_m": 4679.601466077869,
+            "f0_hz": 69.5625777935461,
+            "cpa_s": 80.01389325666509,
+            "speed_error_pct": 82.24816520245525,
+            "slant_error_pct": 240.74491877134227,
+            "z": null,
+            "score": 1.2159643743600255,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2938772920169868,
+            "error": null,
+            "speed_m_s": 59.49800588177344,
+            "slant_m": 1066.0731245665088,
+            "f0_hz": 67.93241748552292,
+            "cpa_s": 82.99999952149514,
+            "speed_error_pct": 8.061045402246025,
+            "slant_error_pct": 22.373945117342306,
+            "z": 41.966899600772415,
+            "score": 1.108048751294132,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2689909579930827,
+            "error": null,
+            "speed_m_s": 175.35806865846797,
+            "slant_m": 5341.510138579979,
+            "f0_hz": 82.15504739486458,
+            "cpa_s": 66.86145193437662,
+            "speed_error_pct": 170.97105648845925,
+            "slant_error_pct": 288.94176170352745,
+            "z": null,
+            "score": 1.1912245660786485,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3455141250160523,
+            "error": null,
+            "speed_m_s": 59.49800588177344,
+            "slant_m": 1066.0731245665088,
+            "f0_hz": 67.93241748552292,
+            "cpa_s": 82.99999952149514,
+            "speed_error_pct": 8.061045402246025,
+            "slant_error_pct": 22.373945117342306,
+            "z": 41.966899600772415,
+            "score": 1.108048751294132,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N748SP_R36",
+      "category": "V_varying_H_constant",
+      "truth": {
+        "speed_m_s": 50.07136361111111,
+        "slant_m": 1357.4514118970926,
+        "horizontal_m": 664.649356,
+        "height_m": 1183.602792
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.23119762499118224,
+            "error": null,
+            "speed_m_s": 93.52737315826681,
+            "slant_m": 3995.8029165987846,
+            "f0_hz": 70.78754637431578,
+            "cpa_s": 37.670637144194714,
+            "speed_error_pct": 86.78814878033913,
+            "slant_error_pct": 194.3606586267784,
+            "z": null,
+            "score": 2.098476230391203,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.5743778330506757,
+            "error": null,
+            "speed_m_s": 131.95964054045817,
+            "slant_m": 5876.177757211124,
+            "f0_hz": 79.08405884563707,
+            "cpa_s": 21.999999963225545,
+            "speed_error_pct": 163.5431332874178,
+            "slant_error_pct": 332.88310032393207,
+            "z": 25.802569727089818,
+            "score": 0.6654905077725914,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2578322500339709,
+            "error": null,
+            "speed_m_s": 93.15527332771299,
+            "slant_m": 3960.306943146944,
+            "f0_hz": 70.78514805654142,
+            "cpa_s": 37.667493350896166,
+            "speed_error_pct": 86.04500978088268,
+            "slant_error_pct": 191.7457603592792,
+            "z": null,
+            "score": 2.0981870015141038,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.480633833038155,
+            "error": null,
+            "speed_m_s": 131.95964054045817,
+            "slant_m": 5876.177757211124,
+            "f0_hz": 79.08405884563707,
+            "cpa_s": 21.999999963225545,
+            "speed_error_pct": 163.5431332874178,
+            "slant_error_pct": 332.88310032393207,
+            "z": 25.802569727089818,
+            "score": 0.6654905077725914,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2456815000041388,
+            "error": null,
+            "speed_m_s": 93.41628973350339,
+            "slant_m": 3983.513900117092,
+            "f0_hz": 70.79405606536176,
+            "cpa_s": 37.64846741565242,
+            "speed_error_pct": 86.56629857145293,
+            "slant_error_pct": 193.45535797483694,
+            "z": null,
+            "score": 2.098471390226263,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.4834262499934994,
+            "error": null,
+            "speed_m_s": 131.95964054045817,
+            "slant_m": 5876.177757211124,
+            "f0_hz": 79.08405884563707,
+            "cpa_s": 21.999999963225545,
+            "speed_error_pct": 163.5431332874178,
+            "slant_error_pct": 332.88310032393207,
+            "z": 25.802569727089818,
+            "score": 0.6654905077725914,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N61NG_R37",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 102.16478277777779,
+        "slant_m": 2785.7119415059688,
+        "horizontal_m": 1426.381926,
+        "height_m": 2392.827955
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2363237909739837,
+            "error": null,
+            "speed_m_s": 130.8345953272235,
+            "slant_m": 4488.04115400839,
+            "f0_hz": 146.62074077915486,
+            "cpa_s": 36.63679099291207,
+            "speed_error_pct": 28.06232418837167,
+            "slant_error_pct": 61.10930520627104,
+            "z": null,
+            "score": 2.44806454734779,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9049208340002224,
+            "error": null,
+            "speed_m_s": 179.2350984020041,
+            "slant_m": 7624.212373249492,
+            "f0_hz": 155.89929518355808,
+            "cpa_s": 30.500000084923716,
+            "speed_error_pct": 75.43726275214098,
+            "slant_error_pct": 173.68990525013893,
+            "z": 37.69188957971763,
+            "score": 0.913449132973947,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2538639589911327,
+            "error": null,
+            "speed_m_s": 133.8147470858991,
+            "slant_m": 4676.350170048281,
+            "f0_hz": 147.0131216161891,
+            "cpa_s": 36.37077544564936,
+            "speed_error_pct": 30.979329126519335,
+            "slant_error_pct": 67.86912172693005,
+            "z": null,
+            "score": 2.4473193478877606,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1461234159651212,
+            "error": null,
+            "speed_m_s": 133.19935063843926,
+            "slant_m": 4641.021790238992,
+            "f0_hz": 146.851690244366,
+            "cpa_s": 36.500000000424635,
+            "speed_error_pct": 30.376972393868687,
+            "slant_error_pct": 66.60092241016257,
+            "z": 40.388611288639886,
+            "score": 1.1096924045201457,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.254964750027284,
+            "error": null,
+            "speed_m_s": 133.81021567466965,
+            "slant_m": 4675.954344897285,
+            "f0_hz": 147.0136238867184,
+            "cpa_s": 36.370369333971524,
+            "speed_error_pct": 30.974893731947688,
+            "slant_error_pct": 67.85491260698846,
+            "z": null,
+            "score": 2.4473167008057315,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2231818750151433,
+            "error": null,
+            "speed_m_s": 133.19935063843926,
+            "slant_m": 4641.021790238992,
+            "f0_hz": 146.851690244366,
+            "cpa_s": 36.500000000424635,
+            "speed_error_pct": 30.376972393868687,
+            "slant_error_pct": 66.60092241016257,
+            "z": 40.388611288639886,
+            "score": 1.1096924045201457,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N456CS_R38",
+      "category": "V_varying_H_constant",
+      "truth": {
+        "speed_m_s": 68.4451425,
+        "slant_m": 2511.004005206017,
+        "horizontal_m": 2092.671768,
+        "height_m": 1387.755737
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.27557262498885393,
+            "error": null,
+            "speed_m_s": 106.61506444287517,
+            "slant_m": 4625.805053785709,
+            "f0_hz": 130.49430141832397,
+            "cpa_s": 46.23046722278761,
+            "speed_error_pct": 55.76717433655012,
+            "slant_error_pct": 84.22133314782114,
+            "z": null,
+            "score": 1.379907864174939,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.5058059169678017,
+            "error": null,
+            "speed_m_s": 93.99996493557755,
+            "slant_m": 3536.732939376464,
+            "f0_hz": 128.3337034882459,
+            "cpa_s": 49.0000004745115,
+            "speed_error_pct": 37.33621043389244,
+            "slant_error_pct": 40.849354761833204,
+            "z": 23.148345074337936,
+            "score": 0.8122690145506322,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.28587308299029246,
+            "error": null,
+            "speed_m_s": 101.13493566899375,
+            "slant_m": 3942.676782954472,
+            "f0_hz": 130.00175844410865,
+            "cpa_s": 46.77921246634013,
+            "speed_error_pct": 47.76057434462021,
+            "slant_error_pct": 57.015949587503435,
+            "z": null,
+            "score": 1.368276738378542,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.6096060419804417,
+            "error": null,
+            "speed_m_s": 93.99996493557755,
+            "slant_m": 3536.732939376464,
+            "f0_hz": 128.3337034882459,
+            "cpa_s": 49.0000004745115,
+            "speed_error_pct": 37.33621043389244,
+            "slant_error_pct": 40.849354761833204,
+            "z": 23.148345074337936,
+            "score": 0.8122690145506322,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2684418329736218,
+            "error": null,
+            "speed_m_s": 118.64173157473121,
+            "slant_m": 5576.396977442877,
+            "f0_hz": 132.88941025748088,
+            "cpa_s": 43.00419059826478,
+            "speed_error_pct": 73.33842438085539,
+            "slant_error_pct": 122.07837844469537,
+            "z": null,
+            "score": 1.355165154577668,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.693099958996754,
+            "error": null,
+            "speed_m_s": 93.99996493557755,
+            "slant_m": 3536.732939376464,
+            "f0_hz": 128.3337034882459,
+            "cpa_s": 49.0000004745115,
+            "speed_error_pct": 37.33621043389244,
+            "slant_error_pct": 40.849354761833204,
+            "z": 23.148345074337936,
+            "score": 0.8122690145506322,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N3012N_R40",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 60.68852,
+        "slant_m": 2157.932879171428,
+        "horizontal_m": 1983.913102,
+        "height_m": 848.977688
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.23439791600685567,
+            "error": null,
+            "speed_m_s": 163.96913768565744,
+            "slant_m": 7205.971778149012,
+            "f0_hz": 78.52600454125155,
+            "cpa_s": 74.10424403000752,
+            "speed_error_pct": 170.18147367188632,
+            "slant_error_pct": 233.9293750839858,
+            "z": null,
+            "score": 1.4755115938334054,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.909458290960174,
+            "error": null,
+            "speed_m_s": 159.9859216072099,
+            "slant_m": 7371.014923611887,
+            "f0_hz": 80.56585452609553,
+            "cpa_s": 74.50000004730947,
+            "speed_error_pct": 163.61809714128782,
+            "slant_error_pct": 241.57758078379638,
+            "z": 32.80087551765759,
+            "score": 0.7157237169572994,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2540361660066992,
+            "error": null,
+            "speed_m_s": 161.84996090573705,
+            "slant_m": 7690.894845239326,
+            "f0_hz": 80.26178935510794,
+            "cpa_s": 75.34421837282612,
+            "speed_error_pct": 166.68958298165296,
+            "slant_error_pct": 256.40102245406104,
+            "z": null,
+            "score": 1.4635379009897955,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9316306249820627,
+            "error": null,
+            "speed_m_s": 160.10976210784645,
+            "slant_m": 7409.593874270466,
+            "f0_hz": 80.5859049254277,
+            "cpa_s": 74.50000008477136,
+            "speed_error_pct": 163.82215632848923,
+            "slant_error_pct": 243.36535421414476,
+            "z": 36.10143122740579,
+            "score": 0.7147815945827062,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.25238454196369275,
+            "error": null,
+            "speed_m_s": 164.2736507718105,
+            "slant_m": 8195.394423002293,
+            "f0_hz": 79.61554221923323,
+            "cpa_s": 76.96799678323057,
+            "speed_error_pct": 170.68323757410877,
+            "slant_error_pct": 279.7798579420618,
+            "z": null,
+            "score": 1.4557662462005632,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9594414590392262,
+            "error": null,
+            "speed_m_s": 160.10976210784645,
+            "slant_m": 7409.593874270466,
+            "f0_hz": 80.5859049254277,
+            "cpa_s": 74.50000008477136,
+            "speed_error_pct": 163.82215632848923,
+            "slant_error_pct": 243.36535421414476,
+            "z": 36.10143122740579,
+            "score": 0.7147815945827062,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N757AH_R41",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 52.20820138888889,
+        "slant_m": 615.8295110461794,
+        "horizontal_m": 136.471645,
+        "height_m": 600.517674
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.19678737496724352,
+            "error": null,
+            "speed_m_s": 108.33771729180195,
+            "slant_m": 3398.1384745396726,
+            "f0_hz": 90.19867273276971,
+            "cpa_s": 20.21347667794577,
+            "speed_error_pct": 107.5109166945152,
+            "slant_error_pct": 451.7985763246177,
+            "z": null,
+            "score": 1.6497930838158406,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2064167499775067,
+            "error": null,
+            "speed_m_s": 69.91733770471598,
+            "slant_m": 1519.9049147081255,
+            "f0_hz": 85.363652739954,
+            "cpa_s": 26.499999966068664,
+            "speed_error_pct": 33.92021913169375,
+            "slant_error_pct": 146.8061188113721,
+            "z": 22.186999932754855,
+            "score": 0.527658220403043,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.21947199996793643,
+            "error": null,
+            "speed_m_s": 72.81518674194537,
+            "slant_m": 1469.5655697459695,
+            "f0_hz": 89.1205321855081,
+            "cpa_s": 21.20834479037891,
+            "speed_error_pct": 39.4707819937312,
+            "slant_error_pct": 138.63188486200536,
+            "z": null,
+            "score": 1.648164905620513,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2455687089823186,
+            "error": null,
+            "speed_m_s": 179.82503204385793,
+            "slant_m": 5957.678929723836,
+            "f0_hz": 102.95978849035541,
+            "cpa_s": 10.000000002691436,
+            "speed_error_pct": 244.43828222385164,
+            "slant_error_pct": 867.4234220446583,
+            "z": 23.81872377303185,
+            "score": 0.4711722214213397,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.24358079204102978,
+            "error": null,
+            "speed_m_s": 141.67058991828776,
+            "slant_m": 5337.4133037329275,
+            "f0_hz": 93.72185211659016,
+            "cpa_s": 16.481320906423964,
+            "speed_error_pct": 171.35696336866826,
+            "slant_error_pct": 766.7030741455794,
+            "z": null,
+            "score": 1.609312640020874,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3415242090122774,
+            "error": null,
+            "speed_m_s": 179.82503204385793,
+            "slant_m": 5957.678929723836,
+            "f0_hz": 102.95978849035541,
+            "cpa_s": 10.000000002691436,
+            "speed_error_pct": 244.43828222385164,
+            "slant_error_pct": 867.4234220446583,
+            "z": 23.81872377303185,
+            "score": 0.4711722214213397,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N1387U_R44",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 33.24244861111111,
+        "slant_m": 420.9553127354543,
+        "horizontal_m": 333.155006,
+        "height_m": 257.31521
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.23850729200057685,
+            "error": null,
+            "speed_m_s": 55.067614709804474,
+            "slant_m": 2770.32253706782,
+            "f0_hz": 66.33818411367632,
+            "cpa_s": 38.01661373206442,
+            "speed_error_pct": 65.65450804787714,
+            "slant_error_pct": 558.1037115473597,
+            "z": null,
+            "score": 0.5736155215226906,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0644726249738596,
+            "error": null,
+            "speed_m_s": 57.57238424851127,
+            "slant_m": 1177.5117101374362,
+            "f0_hz": 241.99170258834212,
+            "cpa_s": 25.00000076794447,
+            "speed_error_pct": 73.18936075385257,
+            "slant_error_pct": 179.72368432309898,
+            "z": 8.999859698764965,
+            "score": 0.12297806362733131,
+            "passes_min_z": false
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.22577625000849366,
+            "error": null,
+            "speed_m_s": 56.84002315889997,
+            "slant_m": 5309.298593056392,
+            "f0_hz": 146.88929086988435,
+            "cpa_s": 2.000000116671064,
+            "speed_error_pct": 70.98627066810445,
+            "slant_error_pct": 1161.2499313895048,
+            "z": null,
+            "score": 0.523231108860395,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0831917909672484,
+            "error": null,
+            "speed_m_s": 80.65370990199823,
+            "slant_m": 2322.2681468216683,
+            "f0_hz": 232.12859118630166,
+            "cpa_s": 30.000000179263957,
+            "speed_error_pct": 142.62265047178312,
+            "slant_error_pct": 451.66619272033694,
+            "z": 8.597158115020807,
+            "score": 0.10262343301842519,
+            "passes_min_z": false
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2493317080079578,
+            "error": null,
+            "speed_m_s": 100.10723540437411,
+            "slant_m": 11950.661955136957,
+            "f0_hz": 67.64792621208179,
+            "cpa_s": 35.16997785601956,
+            "speed_error_pct": 201.14278456284896,
+            "slant_error_pct": 2738.9383845708217,
+            "z": null,
+            "score": 0.5415392572565924,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.7491601659567095,
+            "error": null,
+            "speed_m_s": 157.7996397792401,
+            "slant_m": 1009.0751168579845,
+            "f0_hz": 455.4917609688815,
+            "cpa_s": 38.500000227785875,
+            "speed_error_pct": 374.69319009940926,
+            "slant_error_pct": 139.71074513843445,
+            "z": 19.628978395126786,
+            "score": 0.1214560291560814,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N451EE_R45",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 64.47645111111112,
+        "slant_m": 694.8503369101307,
+        "horizontal_m": 437.443042,
+        "height_m": 539.870888
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2169020000146702,
+            "error": null,
+            "speed_m_s": 103.02165974761863,
+            "slant_m": 1840.6648429319341,
+            "f0_hz": 122.95124891018816,
+            "cpa_s": 25.281653901886376,
+            "speed_error_pct": 59.78183968296152,
+            "slant_error_pct": 164.90090673583407,
+            "z": null,
+            "score": 0.7041997667009922,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.95020200003637,
+            "error": null,
+            "speed_m_s": 176.00635640009975,
+            "slant_m": 6824.960019356822,
+            "f0_hz": 238.43380196803597,
+            "cpa_s": 28.00000000191429,
+            "speed_error_pct": 172.97773585086304,
+            "slant_error_pct": 882.2201496952769,
+            "z": 12.70978647101707,
+            "score": 0.14126303762291192,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.22792104200925678,
+            "error": null,
+            "speed_m_s": 121.96774028585571,
+            "slant_m": 2836.071898152961,
+            "f0_hz": 245.6438127092424,
+            "cpa_s": 25.302615182667033,
+            "speed_error_pct": 89.16633621113992,
+            "slant_error_pct": 308.15579233428036,
+            "z": null,
+            "score": 0.7643330259701595,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.8496371660148725,
+            "error": null,
+            "speed_m_s": 161.19625439014615,
+            "slant_m": 2885.8493853022337,
+            "f0_hz": 277.29673758199215,
+            "cpa_s": 32.49999935125837,
+            "speed_error_pct": 150.0079511391834,
+            "slant_error_pct": 315.3195633659854,
+            "z": 16.520096130665923,
+            "score": 0.18931257364394619,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2507287079934031,
+            "error": null,
+            "speed_m_s": 141.4092459239712,
+            "slant_m": 4309.714343760528,
+            "f0_hz": 354.6197125365356,
+            "cpa_s": 29.017315485901634,
+            "speed_error_pct": 119.31921420470736,
+            "slant_error_pct": 520.2363465670925,
+            "z": null,
+            "score": 0.817532294102295,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.9339064579689875,
+            "error": null,
+            "speed_m_s": 159.63769360108273,
+            "slant_m": 3187.7321211165026,
+            "f0_hz": 566.8145906795708,
+            "cpa_s": 33.50000106092625,
+            "speed_error_pct": 147.59069528498387,
+            "slant_error_pct": 358.7652839447053,
+            "z": 13.990000812862467,
+            "score": 0.256079936824697,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N759NC_R46",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 62.44284111111111,
+        "slant_m": 1529.1016668079856,
+        "horizontal_m": 1457.476504,
+        "height_m": 462.508538
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2513494580052793,
+            "error": null,
+            "speed_m_s": 147.14798515905596,
+            "slant_m": 7571.290978056595,
+            "f0_hz": 127.88097995868054,
+            "cpa_s": 44.17831848616868,
+            "speed_error_pct": 135.65229022366245,
+            "slant_error_pct": 395.14634261446713,
+            "z": null,
+            "score": 1.4568717077536117,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0176651250221767,
+            "error": null,
+            "speed_m_s": 69.27446444493759,
+            "slant_m": 1696.0564941876187,
+            "f0_hz": 80.19819338494347,
+            "cpa_s": 52.49999999881048,
+            "speed_error_pct": 10.940602977481854,
+            "slant_error_pct": 10.918490967847347,
+            "z": 23.522438993850567,
+            "score": 0.8786214378960115,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2882628749939613,
+            "error": null,
+            "speed_m_s": 68.46706052163533,
+            "slant_m": 1642.8254500407622,
+            "f0_hz": 120.13587925227584,
+            "cpa_s": 52.742326540159056,
+            "speed_error_pct": 9.64757417075994,
+            "slant_error_pct": 7.437293785061144,
+            "z": null,
+            "score": 1.775132522837513,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1507957500289194,
+            "error": null,
+            "speed_m_s": 69.27446444493759,
+            "slant_m": 1696.0564941876187,
+            "f0_hz": 80.19819338494347,
+            "cpa_s": 52.49999999881048,
+            "speed_error_pct": 10.940602977481854,
+            "slant_error_pct": 10.918490967847347,
+            "z": 23.522438993850567,
+            "score": 0.8786214378960115,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2620572500163689,
+            "error": null,
+            "speed_m_s": 107.8328120212162,
+            "slant_m": 3998.6542707536237,
+            "f0_hz": 125.35976899166536,
+            "cpa_s": 46.87914924815814,
+            "speed_error_pct": 72.69043192531542,
+            "slant_error_pct": 161.50349303462946,
+            "z": null,
+            "score": 1.4847845573305907,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.225877750024665,
+            "error": null,
+            "speed_m_s": 69.27446444493759,
+            "slant_m": 1696.0564941876187,
+            "f0_hz": 80.19819338494347,
+            "cpa_s": 52.49999999881048,
+            "speed_error_pct": 10.940602977481854,
+            "slant_error_pct": 10.918490967847347,
+            "z": 23.522438993850567,
+            "score": 0.8786214378960115,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N662EZ_R48",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 74.54695527777777,
+        "slant_m": 2384.421465796698,
+        "horizontal_m": 2172.024488,
+        "height_m": 983.755737
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.24533837498165667,
+            "error": null,
+            "speed_m_s": 71.64034023627879,
+            "slant_m": 1486.1048852641889,
+            "f0_hz": 158.09403054060613,
+            "cpa_s": 61.03055343003918,
+            "speed_error_pct": 3.899039244015153,
+            "slant_error_pct": 37.67440418644101,
+            "z": null,
+            "score": 0.7686162041035951,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2607700410299003,
+            "error": null,
+            "speed_m_s": 85.61969184839624,
+            "slant_m": 2270.05417393298,
+            "f0_hz": 238.3714977790054,
+            "cpa_s": 60.50000264788261,
+            "speed_error_pct": 14.853371984622456,
+            "slant_error_pct": 4.796437773449791,
+            "z": 11.037449108387053,
+            "score": 0.3198054903720796,
+            "passes_min_z": false
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2831174579914659,
+            "error": null,
+            "speed_m_s": 135.73142415570123,
+            "slant_m": 3392.4122488766097,
+            "f0_hz": 239.55528802934822,
+            "cpa_s": 77.22721489111983,
+            "speed_error_pct": 82.07507422662287,
+            "slant_error_pct": 42.274018982760474,
+            "z": null,
+            "score": 0.7305855836414703,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.207533917040564,
+            "error": null,
+            "speed_m_s": 178.9627002201534,
+            "slant_m": 11268.038592423618,
+            "f0_hz": 174.0636733461818,
+            "cpa_s": 93.50000004468119,
+            "speed_error_pct": 140.06708195297907,
+            "slant_error_pct": 372.56908034329695,
+            "z": 12.230260145004065,
+            "score": 0.20041565065078348,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2955818750197068,
+            "error": null,
+            "speed_m_s": 107.83432858206407,
+            "slant_m": 3033.534645060583,
+            "f0_hz": 329.10452779698335,
+            "cpa_s": 57.607400293909706,
+            "speed_error_pct": 44.65289451494094,
+            "slant_error_pct": 27.223089062696346,
+            "z": null,
+            "score": 0.7355898765279671,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.686072290991433,
+            "error": null,
+            "speed_m_s": 81.24859976333329,
+            "slant_m": 1969.7618257073213,
+            "f0_hz": 160.42591226920314,
+            "cpa_s": 59.00000021444042,
+            "speed_error_pct": 8.989829914023678,
+            "slant_error_pct": 17.390366847365552,
+            "z": 9.6716209026864,
+            "score": 0.2255685095586734,
+            "passes_min_z": false
+          }
+        }
+      }
+    },
+    {
+      "case": "N413AK_R49",
+      "category": "V_constant_H_constant",
+      "truth": {
+        "speed_m_s": 87.38831527777778,
+        "slant_m": 3935.821618038208,
+        "horizontal_m": 3732.148642,
+        "height_m": 1249.703294
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2818244170048274,
+            "error": null,
+            "speed_m_s": 131.61504607169653,
+            "slant_m": 7893.369035938807,
+            "f0_hz": 126.12467888359117,
+            "cpa_s": 49.45109495450134,
+            "speed_error_pct": 50.609432912554716,
+            "slant_error_pct": 100.55200163957687,
+            "z": null,
+            "score": 1.2374797016346484,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.264271749998443,
+            "error": null,
+            "speed_m_s": 79.76807169964468,
+            "slant_m": 3245.9766047257526,
+            "f0_hz": 119.93256629657739,
+            "cpa_s": 58.00000004010276,
+            "speed_error_pct": 8.719979958317005,
+            "slant_error_pct": 17.52734448509649,
+            "z": 21.470930079754417,
+            "score": 0.8258151125486913,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2624475419870578,
+            "error": null,
+            "speed_m_s": 116.40212426236559,
+            "slant_m": 7571.196933605674,
+            "f0_hz": 113.63593653312367,
+            "cpa_s": 68.63231252964977,
+            "speed_error_pct": 33.20101651160429,
+            "slant_error_pct": 92.3663638338239,
+            "z": null,
+            "score": 1.3678246122043047,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.303087249980308,
+            "error": null,
+            "speed_m_s": 71.74365100479575,
+            "slant_m": 2438.674355970761,
+            "f0_hz": 180.37954205809223,
+            "cpa_s": 57.50000062800659,
+            "speed_error_pct": 17.902466963979055,
+            "slant_error_pct": 38.03900195084788,
+            "z": 22.480754847167866,
+            "score": 0.7143043385599271,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.28405666700564325,
+            "error": null,
+            "speed_m_s": 73.93700971758696,
+            "slant_m": 2591.3087856118036,
+            "f0_hz": 120.72545411988423,
+            "cpa_s": 57.27432529482358,
+            "speed_error_pct": 15.392567664720032,
+            "slant_error_pct": 34.16091893657951,
+            "z": null,
+            "score": 1.5670274627786225,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.457606250012759,
+            "error": null,
+            "speed_m_s": 71.74365100479575,
+            "slant_m": 2438.674355970761,
+            "f0_hz": 180.37954205809223,
+            "cpa_s": 57.50000062800659,
+            "speed_error_pct": 17.902466963979055,
+            "slant_error_pct": 38.03900195084788,
+            "z": 22.480754847167866,
+            "score": 0.7143043385599271,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N958JX_R50",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 215.48139805555553,
+        "slant_m": 5067.9054898572695,
+        "horizontal_m": 50.264303,
+        "height_m": 5067.656219
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2295888329972513,
+            "error": null,
+            "speed_m_s": 77.62616233401053,
+            "slant_m": 4679.6380708515335,
+            "f0_hz": 70.3114508917378,
+            "cpa_s": 28.25858097695371,
+            "speed_error_pct": 63.97546932844899,
+            "slant_error_pct": 7.661299520734966,
+            "z": null,
+            "score": 0.7388041072606809,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.133937957987655,
+            "error": null,
+            "speed_m_s": 75.02852553470807,
+            "slant_m": 1543.1434991397828,
+            "f0_hz": 61.582799159606395,
+            "cpa_s": 37.000000215011,
+            "speed_error_pct": 65.18097329433319,
+            "slant_error_pct": 69.55066541339066,
+            "z": 10.476721859426952,
+            "score": 0.13819393812550662,
+            "passes_min_z": false
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.24901083298027515,
+            "error": null,
+            "speed_m_s": 120.2824892758803,
+            "slant_m": 10020.407062474938,
+            "f0_hz": 74.46452138224765,
+            "cpa_s": 12.635174828778016,
+            "speed_error_pct": 44.17964132343851,
+            "slant_error_pct": 97.72284788122893,
+            "z": null,
+            "score": 0.7270724177994315,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.104515500017442,
+            "error": null,
+            "speed_m_s": 75.02852553470807,
+            "slant_m": 1543.1434991397828,
+            "f0_hz": 61.582799159606395,
+            "cpa_s": 37.000000215011,
+            "speed_error_pct": 65.18097329433319,
+            "slant_error_pct": 69.55066541339066,
+            "z": 10.476721859426952,
+            "score": 0.13819393812550662,
+            "passes_min_z": false
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2348396250163205,
+            "error": null,
+            "speed_m_s": 78.43069775332341,
+            "slant_m": 4441.599261197231,
+            "f0_hz": 72.53244814759208,
+            "cpa_s": 19.185906336841718,
+            "speed_error_pct": 63.60210279817176,
+            "slant_error_pct": 12.358285487239383,
+            "z": null,
+            "score": 0.731430325667687,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1064442499773577,
+            "error": null,
+            "speed_m_s": 75.02852553470807,
+            "slant_m": 1543.1434991397828,
+            "f0_hz": 61.582799159606395,
+            "cpa_s": 37.000000215011,
+            "speed_error_pct": 65.18097329433319,
+            "slant_error_pct": 69.55066541339066,
+            "z": 10.476721859426952,
+            "score": 0.13819393812550662,
+            "passes_min_z": false
+          }
+        }
+      }
+    },
+    {
+      "case": "N451EE_R51",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 84.688575,
+        "slant_m": 703.5333994661707,
+        "horizontal_m": 386.655451,
+        "height_m": 587.755737
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.25964562501758337,
+            "error": null,
+            "speed_m_s": 155.35156069957463,
+            "slant_m": 8009.610856275063,
+            "f0_hz": 124.54416286854587,
+            "cpa_s": 39.77143576920374,
+            "speed_error_pct": 83.4386287637673,
+            "slant_error_pct": 1038.4833843499996,
+            "z": null,
+            "score": 0.5888089066622592,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.0365145840332843,
+            "error": null,
+            "speed_m_s": 170.33171404084283,
+            "slant_m": 1367.2405458469561,
+            "f0_hz": 179.78690892366672,
+            "cpa_s": 23.999995346041832,
+            "speed_error_pct": 101.12714618334626,
+            "slant_error_pct": 94.33910982540348,
+            "z": 12.97443086832723,
+            "score": 0.13237018659022773,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.23193104198435321,
+            "error": null,
+            "speed_m_s": 178.10735695053222,
+            "slant_m": 1392.5513319583301,
+            "f0_hz": 173.02381782154396,
+            "cpa_s": 23.423746884537017,
+            "speed_error_pct": 110.30860059994188,
+            "slant_error_pct": 97.93677642240931,
+            "z": null,
+            "score": 0.7091994709392372,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.6708538749953732,
+            "error": null,
+            "speed_m_s": 159.94183285321697,
+            "slant_m": 817.7988946285373,
+            "f0_hz": 185.04321954820318,
+            "cpa_s": 21.500003246621887,
+            "speed_error_pct": 88.85880752299465,
+            "slant_error_pct": 16.24165892466075,
+            "z": 13.278341983652782,
+            "score": 0.10687242323386399,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2572805000236258,
+            "error": null,
+            "speed_m_s": 145.27084542157928,
+            "slant_m": 2394.255688714763,
+            "f0_hz": 453.45794848775034,
+            "cpa_s": 14.790002888708852,
+            "speed_error_pct": 71.53535222617606,
+            "slant_error_pct": 240.31869567691936,
+            "z": null,
+            "score": 0.5599732272165024,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 1.7239484580350108,
+            "error": null,
+            "speed_m_s": 159.94183285321697,
+            "slant_m": 817.7988946285373,
+            "f0_hz": 185.04321954820318,
+            "cpa_s": 21.500003246621887,
+            "speed_error_pct": 88.85880752299465,
+            "slant_error_pct": 16.24165892466075,
+            "z": 13.278341983652782,
+            "score": 0.10687242323386399,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N231DT_R57",
+      "category": "V_varying_H_varying",
+      "truth": {
+        "speed_m_s": 51.98083777777777,
+        "slant_m": 2483.7588235894973,
+        "horizontal_m": 2323.221794,
+        "height_m": 878.463653
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.25319716602098197,
+            "error": null,
+            "speed_m_s": 69.86755433850664,
+            "slant_m": 3319.1145547435235,
+            "f0_hz": 124.22818629317686,
+            "cpa_s": 42.68351588539035,
+            "speed_error_pct": 34.410212157787846,
+            "slant_error_pct": 33.63272324270118,
+            "z": null,
+            "score": 1.5555087183466685,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3294213750050403,
+            "error": null,
+            "speed_m_s": 45.40875475221573,
+            "slant_m": 1392.297685527907,
+            "f0_hz": 121.68421678528178,
+            "cpa_s": 47.99999998985369,
+            "speed_error_pct": 12.643280305827743,
+            "slant_error_pct": 43.94392594383315,
+            "z": 23.72055540558731,
+            "score": 0.9016505510833293,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.25913958298042417,
+            "error": null,
+            "speed_m_s": 88.61392252703466,
+            "slant_m": 5090.569930541089,
+            "f0_hz": 126.96761364761612,
+            "cpa_s": 37.46680336280677,
+            "speed_error_pct": 70.4742099499555,
+            "slant_error_pct": 104.9542766468872,
+            "z": null,
+            "score": 1.4867782620344774,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.287083083007019,
+            "error": null,
+            "speed_m_s": 131.9444246353977,
+            "slant_m": 3730.2351056781054,
+            "f0_hz": 85.6204508331512,
+            "cpa_s": 74.49999977221594,
+            "speed_error_pct": 153.8328166226767,
+            "slant_error_pct": 50.18507716007692,
+            "z": 26.331361715104553,
+            "score": 0.526030164482982,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2486031249864027,
+            "error": null,
+            "speed_m_s": 69.39056611908586,
+            "slant_m": 3084.405324529078,
+            "f0_hz": 189.17714675862152,
+            "cpa_s": 38.99235148053809,
+            "speed_error_pct": 33.49258897237491,
+            "slant_error_pct": 24.182963951046332,
+            "z": null,
+            "score": 1.4387931374932594,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.329070874955505,
+            "error": null,
+            "speed_m_s": 131.9444246353977,
+            "slant_m": 3730.2351056781054,
+            "f0_hz": 85.6204508331512,
+            "cpa_s": 74.49999977221594,
+            "speed_error_pct": 153.8328166226767,
+            "slant_error_pct": 50.18507716007692,
+            "z": 26.331361715104553,
+            "score": 0.526030164482982,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N67WL_R59",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 117.65806027777776,
+        "slant_m": 3948.4737658568947,
+        "horizontal_m": 242.250848,
+        "height_m": 3941.035347
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.2698910839972086,
+            "error": null,
+            "speed_m_s": 117.47450309356283,
+            "slant_m": 5130.3003441030705,
+            "f0_hz": 137.89015246862033,
+            "cpa_s": 67.73922965239748,
+            "speed_error_pct": 0.15600901781108334,
+            "slant_error_pct": 29.931225286732953,
+            "z": null,
+            "score": 1.6452913398689326,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.327365999983158,
+            "error": null,
+            "speed_m_s": 116.69873336799725,
+            "slant_m": 5095.072770499076,
+            "f0_hz": 137.70308040124198,
+            "cpa_s": 68.07611576893855,
+            "speed_error_pct": 0.815351627857581,
+            "slant_error_pct": 29.03904325152195,
+            "z": 62.526593068933366,
+            "score": 1.715163344191275,
+            "passes_min_z": true
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.30103633302496746,
+            "error": null,
+            "speed_m_s": 111.33264437239318,
+            "slant_m": 4482.356652431217,
+            "f0_hz": 138.20506814902126,
+            "cpa_s": 67.7582006176842,
+            "speed_error_pct": 5.376100787698672,
+            "slant_error_pct": 13.521246897748092,
+            "z": null,
+            "score": 1.655899508156002,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.406222500023432,
+            "error": null,
+            "speed_m_s": 116.69873336799725,
+            "slant_m": 5095.072770499076,
+            "f0_hz": 137.70308040124198,
+            "cpa_s": 68.07611576893855,
+            "speed_error_pct": 0.815351627857581,
+            "slant_error_pct": 29.03904325152195,
+            "z": 63.02684797496891,
+            "score": 1.715163344191275,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2773854160332121,
+            "error": null,
+            "speed_m_s": 113.61452081055755,
+            "slant_m": 4731.091688402501,
+            "f0_hz": 138.57151150505356,
+            "cpa_s": 67.04849392707095,
+            "speed_error_pct": 3.4366871744051033,
+            "slant_error_pct": 19.820770478786837,
+            "z": null,
+            "score": 1.6628379614443956,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.604455708002206,
+            "error": null,
+            "speed_m_s": 116.69873336799725,
+            "slant_m": 5095.072770499076,
+            "f0_hz": 137.70308040124198,
+            "cpa_s": 68.07611576893855,
+            "speed_error_pct": 0.815351627857581,
+            "slant_error_pct": 29.03904325152195,
+            "z": 63.02684797496891,
+            "score": 1.715163344191275,
+            "passes_min_z": true
+          }
+        }
+      }
+    },
+    {
+      "case": "N7PG_R60",
+      "category": "V_constant_H_varying",
+      "truth": {
+        "speed_m_s": 108.63231444444443,
+        "slant_m": 4759.356053956657,
+        "horizontal_m": 4373.963727,
+        "height_m": 1876.142682
+      },
+      "fits": {
+        "default-band": {
+          "video": {
+            "seconds": 0.28123033297015354,
+            "error": null,
+            "speed_m_s": 116.13213793197252,
+            "slant_m": 10810.56012570031,
+            "f0_hz": 99.75976690897319,
+            "cpa_s": 92.59469178599578,
+            "speed_error_pct": 6.903860537154963,
+            "slant_error_pct": 127.14333626527117,
+            "z": null,
+            "score": 0.7724545622419201,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.1378430839977227,
+            "error": null,
+            "speed_m_s": 89.02825477491206,
+            "slant_m": 2998.6170152521877,
+            "f0_hz": 96.49778520746206,
+            "cpa_s": 79.49999933583126,
+            "speed_error_pct": 18.046250574508445,
+            "slant_error_pct": 36.995320769092096,
+            "z": 10.21554270668479,
+            "score": 0.3195848745131359,
+            "passes_min_z": false
+          }
+        },
+        "wide-band": {
+          "video": {
+            "seconds": 0.2745114999706857,
+            "error": null,
+            "speed_m_s": 171.1692435396038,
+            "slant_m": 1011.0652300346204,
+            "f0_hz": 62.919249171432554,
+            "cpa_s": 55.00467821677903,
+            "speed_error_pct": 57.56751977068603,
+            "slant_error_pct": 78.75625991053813,
+            "z": null,
+            "score": 0.7331893889614997,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.3128602909855545,
+            "error": null,
+            "speed_m_s": 155.63576778029753,
+            "slant_m": 10775.998723347911,
+            "f0_hz": 273.21731046694583,
+            "cpa_s": 84.99999999392588,
+            "speed_error_pct": 43.26838986744694,
+            "slant_error_pct": 126.41715814452171,
+            "z": 12.936239555986717,
+            "score": 0.3334825133225764,
+            "passes_min_z": true
+          }
+        },
+        "wide-band-wide-f0": {
+          "video": {
+            "seconds": 0.2859498750185594,
+            "error": null,
+            "speed_m_s": 110.15468067776499,
+            "slant_m": 9022.69016514369,
+            "f0_hz": 100.16199549720443,
+            "cpa_s": 88.76447093023293,
+            "speed_error_pct": 1.4013935366341717,
+            "slant_error_pct": 89.57796102778944,
+            "z": null,
+            "score": 0.7975308092793284,
+            "passes_min_z": null
+          },
+          "new": {
+            "seconds": 2.2675068749813363,
+            "error": null,
+            "speed_m_s": 152.48539668765835,
+            "slant_m": 10648.358841688849,
+            "f0_hz": 599.5678381716948,
+            "cpa_s": 73.49999998719763,
+            "speed_error_pct": 40.36835859337305,
+            "slant_error_pct": 123.7352852144023,
+            "z": 31.93692776209791,
+            "score": 0.9195483146440876,
+            "passes_min_z": true
+          }
+        }
+      }
+    }
+  ],
+  "runtime_s": 307.632630792039,
+  "peak_rss_mb": 274.26816,
+  "plan": {
+    "benchmark": "livermore",
+    "credit": {
+      "dataset": "Aeroplane data full analysis and raw files",
+      "author": "Praveen Pathak",
+      "record": "https://zenodo.org/records/23424278",
+      "doi_note": "Zenodo record 23424278",
+      "license": "CC BY 4.0"
+    },
+    "definitions": {
+      "video_method": "Legacy detector detection.detect / detection.fit_event (automated straight-pass brightness curve fit, as the video does by hand; harmonics=2, band (60, 300) Hz, window 120 s, stride 60 s, library defaults otherwise) for event measurement, then refine_spectral(method='brightness') (spectrogram brightness scoring) for location.",
+      "new_method": "Calibrated detector detection.detect_flyovers(spec, FlyoverOptions()) / fit_flyover for event measurement, then fit_projected with ModelOptions(degree=1, smoothing='spline') ('spline-linear') and, where reported velocities exist, ModelOptions(degree=1, velocity='fused') ('fused')."
+    },
+    "protocol": "Per pass: decode audio.wav with dopplertracker.signal.decode (2048 Hz resample, 4 s window, 0.5 s hop), whiten, then fit one pass over the whole clip. Video method: fit_event(spec, whole clip, band, harmonics=2, seed=0, iterations=60). New method: fit_flyover(spec, whole clip, FlyoverOptions(band=...)); it never abstains, so z is reported and the fraction with z >= min_z (12) is given separately. Reported measurement is the fitted event's speed and slant distance. No refinement or location is attempted.",
+    "configurations": {
+      "default-band": {
+        "spectrogram_band_hz": [
+          40,
+          450
+        ],
+        "video_band_hz": [
+          60,
+          300
+        ],
+        "new_band_hz": [
+          60.0,
+          300.0
+        ],
+        "note": "Default 2048 Hz resample, 40-450 Hz band, default detector options."
+      },
+      "wide-band": {
+        "spectrogram_band_hz": [
+          40,
+          1000
+        ],
+        "video_band_hz": [
+          60,
+          300
+        ],
+        "new_band_hz": [
+          60.0,
+          300.0
+        ],
+        "note": "Pre-registered wider spectrogram band; detector source-frequency bands unchanged."
+      },
+      "wide-band-wide-f0": {
+        "spectrogram_band_hz": [
+          40,
+          1000
+        ],
+        "video_band_hz": [
+          60,
+          600
+        ],
+        "new_band_hz": [
+          60.0,
+          600.0
+        ],
+        "note": "Additional pre-registered configuration: wide spectrogram band and source-frequency search band widened to 60-600 Hz for both detectors, because the dataset's source frequencies reach about 340 Hz (above the default 300 Hz upper limit)."
+      }
+    },
+    "new_default_options": {
+      "band": [
+        60.0,
+        300.0
+      ],
+      "harmonics": 2,
+      "span": 120.0,
+      "sidebands": [
+        0.03,
+        0.06
+      ],
+      "clip": [
+        -1.0,
+        4.0
+      ],
+      "slope_scale": 0.002,
+      "min_sweep": 0.08,
+      "tone_seconds": 60.0,
+      "speeds": [
+        45.0,
+        60.0,
+        75.0,
+        90.0,
+        105.0,
+        120.0,
+        140.0,
+        160.0
+      ],
+      "time_scales": [
+        5.0,
+        7.0,
+        10.0,
+        14.0,
+        20.0,
+        28.0,
+        40.0,
+        56.0,
+        80.0
+      ],
+      "speed_bounds": [
+        30.0,
+        180.0
+      ],
+      "distance_bounds": [
+        300.0,
+        12000.0
+      ],
+      "log_step": 0.002,
+      "time_step": 1.0,
+      "candidates": 24,
+      "starts": 3,
+      "patience": 8,
+      "overlap": 0.5,
+      "shared": 0.5,
+      "min_z": 12.0,
+      "max_fragment": 0.7,
+      "range_sigma": 2.0,
+      "speed_margin": 0.15,
+      "distance_margin": 0.3
+    },
+    "data_preparation": "Four zips and final_results_40_cases.csv downloaded from the Zenodo API with md5 checked against the record; unpacked with zipfile after verifying no member escapes the target directory; the HTML tool was not downloaded.",
+    "truth_columns": {
+      "file": "final_results_40_cases.csv",
+      "speed": "V_ADSB_at_closest_kmh / 3.6 (ADS-B ground speed at closest approach)",
+      "horizontal_closest_approach_m": "L_ADSB_m",
+      "height_above_recorder_m": "H_ADSB_above_recorder_m (dataset's own definition: ADS-B geometric altitude, EGM96 MSL per altitude_basis column, minus recorder altitude)",
+      "slant_range": "sqrt(L_ADSB_m^2 + H_ADSB_above_recorder_m^2), cross-checked against R_ADSB_m",
+      "assumption": "Heights are taken as the dataset states; no independent check of the recorder altitude reference. ADS-B ground speed differs from airspeed by the wind, which is not modelled.",
+      "closest_approach_time": "The results CSV gives no absolute closest-approach time (only timing_difference_s, whose definition is not documented in the files used), so no closest-approach time error is reported; fitted CPA relative to clip start is stored per pass for reference only."
+    },
+    "privacy": "Recorder coordinates are not reconstructed, estimated, stored or printed; KML files are not read.",
+    "passes": 40,
+    "source_hashes": {
+      "geo.py": "eb34c3bd77db460e422793330fbb74dd704351e0b93b47855a71174a3acdc6c7",
+      "advanced.py": "4d07cc34e56dfa2e2ac26d46cf446b1e7636dad6cecb88e150d69b098c72d701",
+      "detection.py": "6f417e5829305a1d9e830698b4a4d46ee5bc3d83bc8ab9bb7f543da6022aaa38",
+      "discovery_benchmark.py": "34ddf9bb9ee7cff71a77ee4b43f16a2eb7b85415414b2ce368dc2633c8df22c9",
+      "signal.py": "99cdd632aa09752540a3d454475cd77c8de63a036a30ef03825794efca4256b2",
+      "benchmark.py": "a03ec844d67b20f051877db7065a541f4a41d3174fe9bf113c24e3b56716e79b",
+      "stress_benchmark.py": "e5d322b9f9ff4a12aea2afa95f275c7695fd16ecc91ce4d7ea24d16eaee36e65",
+      "audio_benchmark.py": "58146d6e9ad3907e0e88920919844e8926329fe14d6b4d3af551ae07ea31ba41",
+      "discovery.py": "ad273b4e175e6f8f0fe6c48d2bd7ca7b12857c5c31b9c06c031402ea97168321",
+      "scoring.py": "a25ddddaf66dbaf1177c09b9f9ad1cb98dc80e664049a0e5bc8c983b55499be2",
+      "download.py": "4c014b33ea98721318d370d235fbbd7014cb6c4e88b578ad0e5b633bb5dfb91e",
+      "demod.py": "50a464b7f53c99b1e98650c025ea106b13d6a7043d0145716f1a0bd411d96f10",
+      "terrain.py": "93130d81e03ac7d5649a5fbc0081663f4f8762c8b8783640ae8950d325ea9c20",
+      "refine.py": "5dec596ef23dd182a0144fbdf7fa71539111d1d7574fe12361da3f54c6c2cbab",
+      "__init__.py": "3daa9057b0628eb5915aa00a80e975258472096a170b0eed441638227c84ecb0",
+      "evidence_controls.py": "ec021baf7daa049cdbbe71ebf9e53f3e36a2747e2bf475b5e3a9dd248e193ea2",
+      "uncertainty.py": "251598c0b5221e921dd7826645337b3a3bc62f2eee3bd67a152f620121cd0dea",
+      "physics.py": "d8cd9c7b51056c9477f7345580f5fe37c547daec1223737138ea2248976b73b0",
+      "cli.py": "774da11f5431cde98f5360e6c4f4862d37d93cc50505e94dbc0bbe696ce0b812",
+      "stress_scenes.py": "a256b11ed2949b7f08bb9aa3aa7744de1102c2cfc83e088b0329a496be0ef284",
+      "search.py": "02ea93b4400e4d6f50f6331a6cb8e5cde2c4f7f799c7f3446a4a4989869bbeef",
+      "detection_benchmark.py": "b88a64f25d577c518fdffff5e88fa11b08cc9043820a731000acf086a71cc95e",
+      "identification.py": "72f27f947df247013b92e5063ffc9c9fcbb6f6a1ef8eeefa2421f79eea8939c7",
+      "atmosphere.py": "2b1985cdf2ebe5249b021620e91bfe278895a72ef3b75bcda1ed81e5c3851e3d",
+      "evidence.py": "c311c13fe4f02ecdf875f3ae552044a455b8613f4beb0d854d4f53ab790493bd",
+      "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "data.py": "b4b09d95e022867955542e146eb7541530fdff008b4cf14c3ad10a6fdd23db0c"
+    },
+    "commit": "2ec6e3f6cf9178a14b518d635f4cd1b292c146c7"
+  }
+}
