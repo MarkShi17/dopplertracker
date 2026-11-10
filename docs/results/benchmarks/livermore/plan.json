@@ -1,0 +1,164 @@
+{
+  "benchmark": "livermore",
+  "credit": {
+    "dataset": "Aeroplane data full analysis and raw files",
+    "author": "Praveen Pathak",
+    "record": "https://zenodo.org/records/23424278",
+    "doi_note": "Zenodo record 23424278",
+    "license": "CC BY 4.0"
+  },
+  "definitions": {
+    "video_method": "Legacy detector detection.detect / detection.fit_event (automated straight-pass brightness curve fit, as the video does by hand; harmonics=2, band (60, 300) Hz, window 120 s, stride 60 s, library defaults otherwise) for event measurement, then refine_spectral(method='brightness') (spectrogram brightness scoring) for location.",
+    "new_method": "Calibrated detector detection.detect_flyovers(spec, FlyoverOptions()) / fit_flyover for event measurement, then fit_projected with ModelOptions(degree=1, smoothing='spline') ('spline-linear') and, where reported velocities exist, ModelOptions(degree=1, velocity='fused') ('fused')."
+  },
+  "protocol": "Per pass: decode audio.wav with dopplertracker.signal.decode (2048 Hz resample, 4 s window, 0.5 s hop), whiten, then fit one pass over the whole clip. Video method: fit_event(spec, whole clip, band, harmonics=2, seed=0, iterations=60). New method: fit_flyover(spec, whole clip, FlyoverOptions(band=...)); it never abstains, so z is reported and the fraction with z >= min_z (12) is given separately. Reported measurement is the fitted event's speed and slant distance. No refinement or location is attempted.",
+  "configurations": {
+    "default-band": {
+      "spectrogram_band_hz": [
+        40,
+        450
+      ],
+      "video_band_hz": [
+        60,
+        300
+      ],
+      "new_band_hz": [
+        60.0,
+        300.0
+      ],
+      "note": "Default 2048 Hz resample, 40-450 Hz band, default detector options."
+    },
+    "wide-band": {
+      "spectrogram_band_hz": [
+        40,
+        1000
+      ],
+      "video_band_hz": [
+        60,
+        300
+      ],
+      "new_band_hz": [
+        60.0,
+        300.0
+      ],
+      "note": "Pre-registered wider spectrogram band; detector source-frequency bands unchanged."
+    },
+    "wide-band-wide-f0": {
+      "spectrogram_band_hz": [
+        40,
+        1000
+      ],
+      "video_band_hz": [
+        60,
+        600
+      ],
+      "new_band_hz": [
+        60.0,
+        600.0
+      ],
+      "note": "Additional pre-registered configuration: wide spectrogram band and source-frequency search band widened to 60-600 Hz for both detectors, because the dataset's source frequencies reach about 340 Hz (above the default 300 Hz upper limit)."
+    }
+  },
+  "new_default_options": {
+    "band": [
+      60.0,
+      300.0
+    ],
+    "harmonics": 2,
+    "span": 120.0,
+    "sidebands": [
+      0.03,
+      0.06
+    ],
+    "clip": [
+      -1.0,
+      4.0
+    ],
+    "slope_scale": 0.002,
+    "min_sweep": 0.08,
+    "tone_seconds": 60.0,
+    "speeds": [
+      45.0,
+      60.0,
+      75.0,
+      90.0,
+      105.0,
+      120.0,
+      140.0,
+      160.0
+    ],
+    "time_scales": [
+      5.0,
+      7.0,
+      10.0,
+      14.0,
+      20.0,
+      28.0,
+      40.0,
+      56.0,
+      80.0
+    ],
+    "speed_bounds": [
+      30.0,
+      180.0
+    ],
+    "distance_bounds": [
+      300.0,
+      12000.0
+    ],
+    "log_step": 0.002,
+    "time_step": 1.0,
+    "candidates": 24,
+    "starts": 3,
+    "patience": 8,
+    "overlap": 0.5,
+    "shared": 0.5,
+    "min_z": 12.0,
+    "max_fragment": 0.7,
+    "range_sigma": 2.0,
+    "speed_margin": 0.15,
+    "distance_margin": 0.3
+  },
+  "data_preparation": "Four zips and final_results_40_cases.csv downloaded from the Zenodo API with md5 checked against the record; unpacked with zipfile after verifying no member escapes the target directory; the HTML tool was not downloaded.",
+  "truth_columns": {
+    "file": "final_results_40_cases.csv",
+    "speed": "V_ADSB_at_closest_kmh / 3.6 (ADS-B ground speed at closest approach)",
+    "horizontal_closest_approach_m": "L_ADSB_m",
+    "height_above_recorder_m": "H_ADSB_above_recorder_m (dataset's own definition: ADS-B geometric altitude, EGM96 MSL per altitude_basis column, minus recorder altitude)",
+    "slant_range": "sqrt(L_ADSB_m^2 + H_ADSB_above_recorder_m^2), cross-checked against R_ADSB_m",
+    "assumption": "Heights are taken as the dataset states; no independent check of the recorder altitude reference. ADS-B ground speed differs from airspeed by the wind, which is not modelled.",
+    "closest_approach_time": "The results CSV gives no absolute closest-approach time (only timing_difference_s, whose definition is not documented in the files used), so no closest-approach time error is reported; fitted CPA relative to clip start is stored per pass for reference only."
+  },
+  "privacy": "Recorder coordinates are not reconstructed, estimated, stored or printed; KML files are not read.",
+  "passes": 40,
+  "source_hashes": {
+    "geo.py": "eb34c3bd77db460e422793330fbb74dd704351e0b93b47855a71174a3acdc6c7",
+    "advanced.py": "4d07cc34e56dfa2e2ac26d46cf446b1e7636dad6cecb88e150d69b098c72d701",
+    "detection.py": "6f417e5829305a1d9e830698b4a4d46ee5bc3d83bc8ab9bb7f543da6022aaa38",
+    "discovery_benchmark.py": "34ddf9bb9ee7cff71a77ee4b43f16a2eb7b85415414b2ce368dc2633c8df22c9",
+    "signal.py": "99cdd632aa09752540a3d454475cd77c8de63a036a30ef03825794efca4256b2",
+    "benchmark.py": "a03ec844d67b20f051877db7065a541f4a41d3174fe9bf113c24e3b56716e79b",
+    "stress_benchmark.py": "e5d322b9f9ff4a12aea2afa95f275c7695fd16ecc91ce4d7ea24d16eaee36e65",
+    "audio_benchmark.py": "58146d6e9ad3907e0e88920919844e8926329fe14d6b4d3af551ae07ea31ba41",
+    "discovery.py": "ad273b4e175e6f8f0fe6c48d2bd7ca7b12857c5c31b9c06c031402ea97168321",
+    "scoring.py": "a25ddddaf66dbaf1177c09b9f9ad1cb98dc80e664049a0e5bc8c983b55499be2",
+    "download.py": "4c014b33ea98721318d370d235fbbd7014cb6c4e88b578ad0e5b633bb5dfb91e",
+    "demod.py": "50a464b7f53c99b1e98650c025ea106b13d6a7043d0145716f1a0bd411d96f10",
+    "terrain.py": "93130d81e03ac7d5649a5fbc0081663f4f8762c8b8783640ae8950d325ea9c20",
+    "refine.py": "5dec596ef23dd182a0144fbdf7fa71539111d1d7574fe12361da3f54c6c2cbab",
+    "__init__.py": "3daa9057b0628eb5915aa00a80e975258472096a170b0eed441638227c84ecb0",
+    "evidence_controls.py": "ec021baf7daa049cdbbe71ebf9e53f3e36a2747e2bf475b5e3a9dd248e193ea2",
+    "uncertainty.py": "251598c0b5221e921dd7826645337b3a3bc62f2eee3bd67a152f620121cd0dea",
+    "physics.py": "d8cd9c7b51056c9477f7345580f5fe37c547daec1223737138ea2248976b73b0",
+    "cli.py": "774da11f5431cde98f5360e6c4f4862d37d93cc50505e94dbc0bbe696ce0b812",
+    "stress_scenes.py": "a256b11ed2949b7f08bb9aa3aa7744de1102c2cfc83e088b0329a496be0ef284",
+    "search.py": "02ea93b4400e4d6f50f6331a6cb8e5cde2c4f7f799c7f3446a4a4989869bbeef",
+    "detection_benchmark.py": "b88a64f25d577c518fdffff5e88fa11b08cc9043820a731000acf086a71cc95e",
+    "identification.py": "72f27f947df247013b92e5063ffc9c9fcbb6f6a1ef8eeefa2421f79eea8939c7",
+    "atmosphere.py": "2b1985cdf2ebe5249b021620e91bfe278895a72ef3b75bcda1ed81e5c3851e3d",
+    "evidence.py": "c311c13fe4f02ecdf875f3ae552044a455b8613f4beb0d854d4f53ab790493bd",
+    "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "data.py": "b4b09d95e022867955542e146eb7541530fdff008b4cf14c3ad10a6fdd23db0c"
+  },
+  "commit": "2ec6e3f6cf9178a14b518d635f4cd1b292c146c7"
+}

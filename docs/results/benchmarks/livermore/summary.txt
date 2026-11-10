@@ -1,0 +1,24 @@
+Benchmark 1: Livermore per-flyover measurement (Pathak, Zenodo 23424278, CC BY 4.0)
+40 passes; clip length min/median/max = 40/82/181 s
+Absolute percent error versus ADS-B ground speed and slant range (median / 90th percentile).
+
+config               method fitted speed med speed p90 slant med slant p90
+default-band         video      40      19.8     100.4      66.2     465.0
+default-band         new        40      15.3     110.7      33.0     256.9
+wide-band            video      40      40.2      99.3      96.8     480.8
+wide-band            new        40      22.1     150.4      33.5     334.7
+wide-band-wide-f0    video      40      59.6     171.0     100.8     526.3
+wide-band-wide-f0    new        40      15.9     154.8      38.1     275.0
+new method, default-band: z >= 12 on 88% of passes
+new method, wide-band: z >= 12 on 92% of passes
+new method, wide-band-wide-f0: z >= 12 on 92% of passes
+runtime 308 s, peak RSS 274 MB
+
+Notes
+- Truth columns (final_results_40_cases.csv): speed = V_ADSB_at_closest_kmh/3.6; slant = sqrt(L_ADSB_m^2 + H_ADSB_above_recorder_m^2)
+  (matches R_ADSB_m; H is the dataset's own height above the recorder, from EGM96 geometric altitude). ADS-B ground speed, no wind correction.
+- No closest-approach time error: the results CSV has no absolute closest-approach time (only timing_difference_s, undocumented here).
+- Recorder coordinates were never reconstructed, stored or printed; the KML files were not read.
+- Paired, default-band: new has the smaller error on 15/40 passes for speed and 24/40 for slant; passes within 10%: speed video 16 vs new 13,
+  slant video 9 vs new 9. wide-band: new smaller on 21/40 (speed), 26/40 (slant). wide-band-wide-f0: 22/40 and 25/40.
+- Credit: P. Pathak, "Aeroplane data full analysis and raw files", https://zenodo.org/records/23424278, CC BY 4.0.

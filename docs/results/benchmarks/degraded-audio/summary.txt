@@ -1,0 +1,67 @@
+Benchmark 2: degraded audio (Oyster Bay), whole hour, no hints; references from events.json times only
+
+Detection (rank among detections, score for video / z for new, f0 Hz, CPA s):
+  control    video            MISSED | MISSED
+  control    video-full-list  #18/37 score=1.37 f0=106.7 cpa=2162.0 | #23/37 score=1.14 f0=80.4 cpa=3062.0
+  control    video-hinted     #None/None score=2.42 f0=112.7 cpa=2155.9 | #None/None score=1.43 f0=231.2 cpa=3016.4
+  control    new              #1/3 z=46.48 f0=112.3 cpa=2156.5 | #3/3 z=28.40 f0=129.1 cpa=3077.0
+  telephone  video            #1/10 score=2.16 f0=112.7 cpa=2155.9 | MISSED
+  telephone  video-full-list  #1/40 score=2.16 f0=112.7 cpa=2155.9 | MISSED
+  telephone  video-hinted     #None/None score=2.25 f0=112.7 cpa=2155.8 | #None/None score=0.84 f0=157.2 cpa=3133.5
+  telephone  new              #1/3 z=54.39 f0=113.2 cpa=2155.0 | #3/3 z=23.83 f0=128.8 cpa=3077.5
+  opus16     video            #1/10 score=2.30 f0=112.7 cpa=2156.0 | MISSED
+  opus16     video-full-list  #1/39 score=2.30 f0=112.7 cpa=2156.0 | MISSED
+  opus16     video-hinted     #None/None score=2.35 f0=112.6 cpa=2155.9 | #None/None score=1.33 f0=239.4 cpa=3014.0
+  opus16     new              #1/3 z=41.34 f0=110.2 cpa=2159.0 | #3/3 z=25.63 f0=129.1 cpa=3077.0
+  mp3-64     video            MISSED | MISSED
+  mp3-64     video-full-list  #13/37 score=1.41 f0=105.5 cpa=2164.6 | #11/37 score=1.45 f0=89.5 cpa=3062.0
+  mp3-64     video-hinted     #None/None score=1.31 f0=155.8 cpa=2118.7 | #None/None score=1.43 f0=214.7 cpa=3015.3
+  mp3-64     new              #1/4 z=52.77 f0=112.6 cpa=2156.0 | #3/4 z=23.65 f0=130.7 cpa=3075.5
+
+Location error (m) and evidence decision:
+  control    video            skipped: a known flyover was not detected
+  control    video-full-list / brightness                             error    280.4 m  accepted=False
+  control    video-hinted / brightness                                error    182.2 m  accepted=False
+  control    new / spline-linear                                      error     27.9 m  accepted=True
+  control    new / fused                                              error     27.4 m  accepted=True
+  control    new / brightness (diagnostic, new events)                error     44.1 m  accepted=True
+  telephone  video            skipped: a known flyover was not detected
+  telephone  video-full-list  skipped: a known flyover was not detected
+  telephone  video-hinted / brightness                                error    177.9 m  accepted=False
+  telephone  new / spline-linear                                      error     75.3 m  accepted=True
+  telephone  new / fused                                              error     33.9 m  accepted=True
+  telephone  new / brightness (diagnostic, new events)                error    140.8 m  accepted=True
+  opus16     video            skipped: a known flyover was not detected
+  opus16     video-full-list  skipped: a known flyover was not detected
+  opus16     video-hinted / brightness                                error    222.0 m  accepted=False
+  opus16     new / spline-linear                                      error     51.5 m  accepted=True
+  opus16     new / fused                                              error     69.1 m  accepted=True
+  opus16     new / brightness (diagnostic, new events)                error    103.0 m  accepted=True
+  mp3-64     video            skipped: a known flyover was not detected
+  mp3-64     video-full-list / brightness                             error    136.1 m  accepted=False
+  mp3-64     video-hinted / brightness                                error    116.8 m  accepted=False
+  mp3-64     new / spline-linear                                      error     60.6 m  accepted=True
+  mp3-64     new / fused                                              error     22.9 m  accepted=True
+  mp3-64     new / brightness (diagnostic, new events)                error     58.8 m  accepted=True
+
+Harmonic ridge level along control curves (raw dB / whitened contrast / in-band fraction), per flyover:
+  control    flyover 1  h1: -64dB/2.70/1.00  h2: -82dB/1.03/1.00  h3: -90dB/0.19/0.70  h4: -95dB/-0.04/0.44
+  control    flyover 2  h1: -73dB/1.33/1.00  h2: -90dB/0.01/1.00  h3: -93dB/-0.12/0.57  h4: -96dB/-0.03/0.24
+  telephone  flyover 1  h1: -98dB/2.52/1.00  h2: -96dB/1.03/1.00  h3: -98dB/0.25/0.70  h4: -101dB/-0.01/0.44
+  telephone  flyover 2  h1: -108dB/1.05/1.00  h2: -102dB/0.01/1.00  h3: -99dB/-0.12/0.57  h4: -100dB/-0.05/0.24
+  opus16     flyover 1  h1: -64dB/2.64/1.00  h2: -82dB/0.93/1.00  h3: -90dB/0.25/0.70  h4: -96dB/-0.03/0.44
+  opus16     flyover 2  h1: -73dB/1.23/1.00  h2: -90dB/-0.02/1.00  h3: -92dB/-0.10/0.57  h4: -95dB/0.00/0.24
+  mp3-64     flyover 1  h1: -65dB/2.70/1.00  h2: -83dB/1.02/1.00  h3: -90dB/0.19/0.70  h4: -96dB/-0.02/0.44
+  mp3-64     flyover 2  h1: -74dB/1.33/1.00  h2: -91dB/0.02/1.00  h3: -93dB/-0.09/0.57  h4: -97dB/-0.04/0.24
+
+Published baselines: coarse 123.17071293963771 m, refined 43.29136950720495 m
+runtime 146 s, peak RSS 1087 MB
+
+Notes
+- Run 1 (pre-registered, unhinted video method only; kept locally, not in docs) gave identical new-method numbers. Its legacy top-10 list
+  missed a known flyover in all four conditions (flyover 1 found in telephone and opus16 only, flyover 2 never), so the video method had no
+  location. The video-full-list and video-hinted rows are post-hoc supplements added before the rerun reported here.
+- Both detectors score harmonics 1-2. In the telephone condition the fundamentals (110-130 Hz) are attenuated by the 300 Hz high-pass
+  (raw -64 to -98 dB, -73 to -108 dB) but remain detectable after per-frequency whitening (contrast 2.52 and 1.05 vs control 2.70 and 1.33).
+  Harmonic 2 has a ridge for flyover 1 only (1.03; none for flyover 2 in any condition, control included); harmonics 3-4 show no
+  measurable ridge anywhere. So the telephone fits rest on the attenuated fundamentals (and flyover 1's second harmonic).

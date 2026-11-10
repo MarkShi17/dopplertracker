@@ -1,0 +1,3693 @@
+{
+  "plan": {
+    "benchmark": "degraded-audio",
+    "definitions": {
+      "video_method": "Legacy detector detection.detect / detection.fit_event (automated straight-pass brightness curve fit, as the video does by hand; harmonics=2, band (60, 300) Hz, window 120 s, stride 60 s, library defaults otherwise) for event measurement, then refine_spectral(method='brightness') (spectrogram brightness scoring) for location.",
+      "new_method": "Calibrated detector detection.detect_flyovers(spec, FlyoverOptions()) / fit_flyover for event measurement, then fit_projected with ModelOptions(degree=1, smoothing='spline') ('spline-linear') and, where reported velocities exist, ModelOptions(degree=1, velocity='fused') ('fused')."
+    },
+    "conditions": {
+      "control": {
+        "file": null,
+        "description": "Original recording.webm, no re-encoding."
+      },
+      "telephone": {
+        "file": "telephone.wav",
+        "description": "Telephone narrowband: mono, 300-3400 Hz band-pass (two cascaded 2-pole high-pass at 300 Hz and one 2-pole low-pass at 3400 Hz, applied at the source rate), resampled to 8 kHz, G.711 mu-law.",
+        "ffmpeg_options": [
+          "-af",
+          "highpass=f=300:poles=2,highpass=f=300:poles=2,lowpass=f=3400:poles=2,aresample=8000",
+          "-ar",
+          "8000",
+          "-c:a",
+          "pcm_mulaw"
+        ]
+      },
+      "opus16": {
+        "file": "opus16.opus",
+        "description": "Opus 16 kbit/s mono (libopus, default application and VBR).",
+        "ffmpeg_options": [
+          "-c:a",
+          "libopus",
+          "-b:a",
+          "16k"
+        ]
+      },
+      "mp3-64": {
+        "file": "mp3_64.mp3",
+        "description": "MP3 64 kbit/s mono (libmp3lame, CBR).",
+        "ffmpeg_options": [
+          "-c:a",
+          "libmp3lame",
+          "-b:a",
+          "64k"
+        ]
+      }
+    },
+    "ffmpeg_common": [
+      "ffmpeg",
+      "-nostdin",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "{src}",
+      "-vn",
+      "-ac",
+      "1"
+    ],
+    "detection": {
+      "spectrogram": "signal.decode defaults (2048 Hz, 4 s window, 0.5 s hop, 40-450 Hz), whitened",
+      "video": "detect(spec, band=(60, 300), window=120, stride=60, top=10, harmonics=2)",
+      "new": "detect_flyovers(spec, FlyoverOptions(), top=15)",
+      "new_options": {
+        "band": [
+          60.0,
+          300.0
+        ],
+        "harmonics": 2,
+        "span": 120.0,
+        "sidebands": [
+          0.03,
+          0.06
+        ],
+        "clip": [
+          -1.0,
+          4.0
+        ],
+        "slope_scale": 0.002,
+        "min_sweep": 0.08,
+        "tone_seconds": 60.0,
+        "speeds": [
+          45.0,
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0,
+          140.0,
+          160.0
+        ],
+        "time_scales": [
+          5.0,
+          7.0,
+          10.0,
+          14.0,
+          20.0,
+          28.0,
+          40.0,
+          56.0,
+          80.0
+        ],
+        "speed_bounds": [
+          30.0,
+          180.0
+        ],
+        "distance_bounds": [
+          300.0,
+          12000.0
+        ],
+        "log_step": 0.002,
+        "time_step": 1.0,
+        "candidates": 24,
+        "starts": 3,
+        "patience": 8,
+        "overlap": 0.5,
+        "shared": 0.5,
+        "min_z": 12.0,
+        "max_fragment": 0.7,
+        "range_sigma": 2.0,
+        "speed_margin": 0.15,
+        "distance_margin": 0.3
+      },
+      "matching": "events.json closest-approach times [2155.9586554881744, 3073.936599073351] within 20.0 s; the highest z (new) or score (video) wins; locations never used"
+    },
+    "refinement": {
+      "protocol": "conditional refinement as scripts/compare_oyster_bay_autodetect.py: published flight pair and coarse start, shared clock shift +/-4 s and per-event f0 +/-12 Hz calibration",
+      "primary_condition": {
+        "height_m": -30.0,
+        "sound_speed_m_s": 343.0
+      },
+      "video": "refine_spectral brightness on legacy events",
+      "video-full-list": "SUPPLEMENT added after run 1 (kept separately) showed the top-10 legacy list missing flyovers: the same detect() call with top=100, matched the same way",
+      "video-hinted": "SUPPLEMENT added after run 1: fit_event(spec, (t-60, t+60), band, harmonics, seed=0, iterations=60) around each known closest-approach time t, as if hand-fitting at known times",
+      "new": "fit_projected ModelOptions(degree=1, smoothing='spline') and ModelOptions(degree=1, velocity='fused') on calibrated events; velocities from traces-velocity.npz for fused, traces.npz otherwise",
+      "extra_diagnostic": "brightness on the calibrated events, to separate detector from refiner effects",
+      "only_primary_height_and_sound_speed": "-30 m / 343 m/s only (the other autodetect conditions are not run)"
+    },
+    "post_hoc_note": "Run 1 of this benchmark used only the pre-registered unhinted video method; its legacy top-10 list missed a known flyover in every condition, leaving the video method without a location. The 'video-full-list' and 'video-hinted' variants were added afterwards and the benchmark was rerun in full; they are supplements, not part of the pre-registered comparison.",
+    "truth": "provenance.json evaluation_truth, read after every fit has finished",
+    "harmonic_analysis": "Ridge level of harmonics 1-4 along the control's detected curves for every condition.",
+    "source_hashes": {
+      "geo.py": "eb34c3bd77db460e422793330fbb74dd704351e0b93b47855a71174a3acdc6c7",
+      "advanced.py": "4d07cc34e56dfa2e2ac26d46cf446b1e7636dad6cecb88e150d69b098c72d701",
+      "detection.py": "6f417e5829305a1d9e830698b4a4d46ee5bc3d83bc8ab9bb7f543da6022aaa38",
+      "discovery_benchmark.py": "34ddf9bb9ee7cff71a77ee4b43f16a2eb7b85415414b2ce368dc2633c8df22c9",
+      "signal.py": "99cdd632aa09752540a3d454475cd77c8de63a036a30ef03825794efca4256b2",
+      "benchmark.py": "a03ec844d67b20f051877db7065a541f4a41d3174fe9bf113c24e3b56716e79b",
+      "stress_benchmark.py": "e5d322b9f9ff4a12aea2afa95f275c7695fd16ecc91ce4d7ea24d16eaee36e65",
+      "audio_benchmark.py": "58146d6e9ad3907e0e88920919844e8926329fe14d6b4d3af551ae07ea31ba41",
+      "discovery.py": "ad273b4e175e6f8f0fe6c48d2bd7ca7b12857c5c31b9c06c031402ea97168321",
+      "scoring.py": "a25ddddaf66dbaf1177c09b9f9ad1cb98dc80e664049a0e5bc8c983b55499be2",
+      "download.py": "4c014b33ea98721318d370d235fbbd7014cb6c4e88b578ad0e5b633bb5dfb91e",
+      "demod.py": "50a464b7f53c99b1e98650c025ea106b13d6a7043d0145716f1a0bd411d96f10",
+      "terrain.py": "93130d81e03ac7d5649a5fbc0081663f4f8762c8b8783640ae8950d325ea9c20",
+      "refine.py": "5dec596ef23dd182a0144fbdf7fa71539111d1d7574fe12361da3f54c6c2cbab",
+      "__init__.py": "3daa9057b0628eb5915aa00a80e975258472096a170b0eed441638227c84ecb0",
+      "evidence_controls.py": "ec021baf7daa049cdbbe71ebf9e53f3e36a2747e2bf475b5e3a9dd248e193ea2",
+      "uncertainty.py": "251598c0b5221e921dd7826645337b3a3bc62f2eee3bd67a152f620121cd0dea",
+      "physics.py": "d8cd9c7b51056c9477f7345580f5fe37c547daec1223737138ea2248976b73b0",
+      "cli.py": "774da11f5431cde98f5360e6c4f4862d37d93cc50505e94dbc0bbe696ce0b812",
+      "stress_scenes.py": "a256b11ed2949b7f08bb9aa3aa7744de1102c2cfc83e088b0329a496be0ef284",
+      "search.py": "02ea93b4400e4d6f50f6331a6cb8e5cde2c4f7f799c7f3446a4a4989869bbeef",
+      "detection_benchmark.py": "b88a64f25d577c518fdffff5e88fa11b08cc9043820a731000acf086a71cc95e",
+      "identification.py": "72f27f947df247013b92e5063ffc9c9fcbb6f6a1ef8eeefa2421f79eea8939c7",
+      "atmosphere.py": "2b1985cdf2ebe5249b021620e91bfe278895a72ef3b75bcda1ed81e5c3851e3d",
+      "evidence.py": "c311c13fe4f02ecdf875f3ae552044a455b8613f4beb0d854d4f53ab790493bd",
+      "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "data.py": "b4b09d95e022867955542e146eb7541530fdff008b4cf14c3ad10a6fdd23db0c"
+    },
+    "commit": "2ec6e3f6cf9178a14b518d635f4cd1b292c146c7"
+  },
+  "conditions": {
+    "control": {
+      "audio_bytes": 45780657,
+      "spectrogram_shape": [
+        1641,
+        7193
+      ],
+      "video_detect_s": 9.484212709008716,
+      "new_detect_s": 15.612927625013981,
+      "detections": {
+        "video": [
+          {
+            "rank": 1,
+            "cpa": 182.03929416716636,
+            "f0": 94.41271107311499,
+            "score": 2.274166014198169
+          },
+          {
+            "rank": 2,
+            "cpa": 3302.010571714471,
+            "f0": 74.34348733724259,
+            "score": 2.150842566909133
+          },
+          {
+            "rank": 3,
+            "cpa": 3429.7325966401604,
+            "f0": 62.841291622395545,
+            "score": 2.1076267945219413
+          },
+          {
+            "rank": 4,
+            "cpa": 602.0,
+            "f0": 64.97726898270514,
+            "score": 2.084209796318905
+          },
+          {
+            "rank": 5,
+            "cpa": 3002.0,
+            "f0": 88.8945312312728,
+            "score": 2.051315837025456
+          },
+          {
+            "rank": 6,
+            "cpa": 661.9997362404729,
+            "f0": 64.65969930529513,
+            "score": 1.9812609715993015
+          },
+          {
+            "rank": 7,
+            "cpa": 3242.0,
+            "f0": 75.59072062835695,
+            "score": 1.8739584357647812
+          },
+          {
+            "rank": 8,
+            "cpa": 3363.830512667631,
+            "f0": 62.8372376457783,
+            "score": 1.8238537256906073
+          },
+          {
+            "rank": 9,
+            "cpa": 122.0,
+            "f0": 70.43475716317388,
+            "score": 1.7232371860946667
+          },
+          {
+            "rank": 10,
+            "cpa": 1682.0,
+            "f0": 139.18489326101815,
+            "score": 1.5208286867778493
+          }
+        ],
+        "video_full_list": [
+          {
+            "rank": 1,
+            "cpa": 182.03929416716636,
+            "f0": 94.41271107311499,
+            "score": 2.274166014198169
+          },
+          {
+            "rank": 2,
+            "cpa": 3302.010571714471,
+            "f0": 74.34348733724259,
+            "score": 2.150842566909133
+          },
+          {
+            "rank": 3,
+            "cpa": 3429.7325966401604,
+            "f0": 62.841291622395545,
+            "score": 2.1076267945219413
+          },
+          {
+            "rank": 4,
+            "cpa": 602.0,
+            "f0": 64.97726898270514,
+            "score": 2.084209796318905
+          },
+          {
+            "rank": 5,
+            "cpa": 3002.0,
+            "f0": 88.8945312312728,
+            "score": 2.051315837025456
+          },
+          {
+            "rank": 6,
+            "cpa": 661.9997362404729,
+            "f0": 64.65969930529513,
+            "score": 1.9812609715993015
+          },
+          {
+            "rank": 7,
+            "cpa": 3242.0,
+            "f0": 75.59072062835695,
+            "score": 1.8739584357647812
+          },
+          {
+            "rank": 8,
+            "cpa": 3363.830512667631,
+            "f0": 62.8372376457783,
+            "score": 1.8238537256906073
+          },
+          {
+            "rank": 9,
+            "cpa": 122.0,
+            "f0": 70.43475716317388,
+            "score": 1.7232371860946667
+          },
+          {
+            "rank": 10,
+            "cpa": 1682.0,
+            "f0": 139.18489326101815,
+            "score": 1.5208286867778493
+          },
+          {
+            "rank": 11,
+            "cpa": 962.0,
+            "f0": 67.6397990680154,
+            "score": 1.5017425827808124
+          },
+          {
+            "rank": 12,
+            "cpa": 766.8428255326527,
+            "f0": 97.44688952674258,
+            "score": 1.4896322486686577
+          },
+          {
+            "rank": 13,
+            "cpa": 344.02244498288275,
+            "f0": 135.96030567530528,
+            "score": 1.460111352476475
+          },
+          {
+            "rank": 14,
+            "cpa": 1907.7263562975127,
+            "f0": 121.28787407695486,
+            "score": 1.414971750046959
+          },
+          {
+            "rank": 15,
+            "cpa": 422.0339236540312,
+            "f0": 84.0253768221078,
+            "score": 1.3991086661571852
+          },
+          {
+            "rank": 16,
+            "cpa": 902.0062202404188,
+            "f0": 68.58834276411513,
+            "score": 1.3881583788549325
+          },
+          {
+            "rank": 17,
+            "cpa": 1742.0,
+            "f0": 124.32073028466743,
+            "score": 1.3831600613255979
+          },
+          {
+            "rank": 18,
+            "cpa": 2162.000035818291,
+            "f0": 106.6895487387971,
+            "score": 1.371627362670022
+          },
+          {
+            "rank": 19,
+            "cpa": 1981.1837154875484,
+            "f0": 95.64498301086783,
+            "score": 1.3677980955175515
+          },
+          {
+            "rank": 20,
+            "cpa": 21.81766528880215,
+            "f0": 97.46752259444719,
+            "score": 1.332880602619892
+          },
+          {
+            "rank": 21,
+            "cpa": 3184.246262241204,
+            "f0": 70.25747808254964,
+            "score": 1.2875465564584534
+          },
+          {
+            "rank": 22,
+            "cpa": 2112.041327834543,
+            "f0": 107.26577929328141,
+            "score": 1.148205889539594
+          },
+          {
+            "rank": 23,
+            "cpa": 3062.0002615573894,
+            "f0": 80.42081362476009,
+            "score": 1.1389228014910473
+          },
+          {
+            "rank": 24,
+            "cpa": 2041.9991467506552,
+            "f0": 121.25104199001717,
+            "score": 1.0700539611111963
+          },
+          {
+            "rank": 25,
+            "cpa": 1022.0,
+            "f0": 73.37370502323046,
+            "score": 1.032633033021295
+          },
+          {
+            "rank": 26,
+            "cpa": 1399.2325994227406,
+            "f0": 277.36154403872285,
+            "score": 1.0301809838581226
+          },
+          {
+            "rank": 27,
+            "cpa": 1622.0007949350656,
+            "f0": 123.72828299769722,
+            "score": 1.0270907247785506
+          },
+          {
+            "rank": 28,
+            "cpa": 2534.918654532608,
+            "f0": 119.87109159080916,
+            "score": 1.0052157634798349
+          },
+          {
+            "rank": 29,
+            "cpa": 2438.3743021814066,
+            "f0": 79.29238456385329,
+            "score": 0.899972989624409
+          },
+          {
+            "rank": 30,
+            "cpa": 1143.0027725489126,
+            "f0": 194.0944662906769,
+            "score": 0.8457302404624109
+          },
+          {
+            "rank": 31,
+            "cpa": 1565.844484353014,
+            "f0": 142.55688704087527,
+            "score": 0.8340545264958938
+          },
+          {
+            "rank": 32,
+            "cpa": 2292.9236572412537,
+            "f0": 91.45229939528117,
+            "score": 0.8039327854322833
+          },
+          {
+            "rank": 33,
+            "cpa": 2760.1683315345317,
+            "f0": 110.12856298249233,
+            "score": 0.6822704944906249
+          },
+          {
+            "rank": 34,
+            "cpa": 2929.3127046529066,
+            "f0": 185.08694407855802,
+            "score": 0.6254879388994028
+          },
+          {
+            "rank": 35,
+            "cpa": 2652.081959064064,
+            "f0": 100.30114991662283,
+            "score": 0.622872517637334
+          },
+          {
+            "rank": 36,
+            "cpa": 1321.9996840423996,
+            "f0": 71.93220461026613,
+            "score": 0.5236809174277538
+          },
+          {
+            "rank": 37,
+            "cpa": 2827.949567293496,
+            "f0": 62.109212272363536,
+            "score": 0.4721963674930228
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "cpa": 2156.49999999995,
+            "f0": 112.29437186118493,
+            "z": 46.4780652963284
+          },
+          {
+            "rank": 2,
+            "cpa": 782.9999999991132,
+            "f0": 93.67999608575028,
+            "z": 44.6835117573595
+          },
+          {
+            "rank": 3,
+            "cpa": 3077.0000000007867,
+            "f0": 129.0885979571902,
+            "z": 28.39538073356248
+          }
+        ]
+      },
+      "found": {
+        "video": [
+          null,
+          null
+        ],
+        "video-full-list": [
+          {
+            "rank": 18,
+            "of": 37,
+            "score_or_z": 1.371627362670022,
+            "cpa": 2162.000035818291,
+            "f0": 106.6895487387971,
+            "speed": 112.10997117239282,
+            "distance": 5121.6033633134,
+            "cpa_minus_reference_s": 6.041380330116681,
+            "event": {
+              "window": [
+                2162.0,
+                2282.0
+              ],
+              "cpa": 2162.000035818291,
+              "f0": 106.6895487387971,
+              "speed": 112.10997117239282,
+              "distance": 5121.6033633134,
+              "harmonics": 2,
+              "score": 1.371627362670022,
+              "speed_range": [
+                72.87148126205534,
+                156.95395964134994
+              ],
+              "distance_range": [
+                2304.7215134910302,
+                9218.886053964121
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          {
+            "rank": 23,
+            "of": 37,
+            "score_or_z": 1.1389228014910473,
+            "cpa": 3062.0002615573894,
+            "f0": 80.42081362476009,
+            "speed": 32.58611753993844,
+            "distance": 1125.7046219093959,
+            "cpa_minus_reference_s": -11.93633751596144,
+            "event": {
+              "window": [
+                3062.0,
+                3182.0
+              ],
+              "cpa": 3062.0002615573894,
+              "f0": 80.42081362476009,
+              "speed": 32.58611753993844,
+              "distance": 1125.7046219093959,
+              "harmonics": 2,
+              "score": 1.1389228014910473,
+              "speed_range": [
+                21.180976400959988,
+                45.620564555913816
+              ],
+              "distance_range": [
+                506.56707985922816,
+                2026.2683194369126
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          }
+        ],
+        "video-hinted": [
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 2.4238771755767505,
+            "cpa": 2155.8523059148265,
+            "f0": 112.67174552032705,
+            "speed": 141.34946462254584,
+            "distance": 6550.582405225217,
+            "cpa_minus_reference_s": -0.10634957334787032,
+            "event": {
+              "window": [
+                2095.9586554881744,
+                2215.9586554881744
+              ],
+              "cpa": 2155.8523059148265,
+              "f0": 112.67174552032705,
+              "speed": 141.34946462254584,
+              "distance": 6550.582405225217,
+              "harmonics": 2,
+              "score": 2.4238771755767505,
+              "speed_range": [
+                91.8771520046548,
+                197.88925047156417
+              ],
+              "distance_range": [
+                2947.762082351348,
+                11791.048329405392
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 1.4313072443743144,
+            "cpa": 3016.397965882379,
+            "f0": 231.24475470609363,
+            "speed": 153.69109603778566,
+            "distance": 520.2561584351146,
+            "cpa_minus_reference_s": -57.53863319097172,
+            "event": {
+              "window": [
+                3013.936599073351,
+                3133.936599073351
+              ],
+              "cpa": 3016.397965882379,
+              "f0": 231.24475470609363,
+              "speed": 153.69109603778566,
+              "distance": 520.2561584351146,
+              "harmonics": 2,
+              "score": 1.4313072443743144,
+              "speed_range": [
+                99.89921242456067,
+                215.1675344528999
+              ],
+              "distance_range": [
+                234.11527129580156,
+                936.4610851832063
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "of": 3,
+            "score_or_z": 46.4780652963284,
+            "cpa": 2156.49999999995,
+            "f0": 112.29437186118493,
+            "speed": 142.3827082985084,
+            "distance": 6738.132107009248,
+            "cpa_minus_reference_s": 0.5413445117756055,
+            "event": {
+              "window": [
+                2096.49999999995,
+                2216.49999999995
+              ],
+              "cpa": 2156.49999999995,
+              "f0": 112.29437186118493,
+              "speed": 142.3827082985084,
+              "distance": 6738.132107009248,
+              "harmonics": 2,
+              "score": 2.012675806032938,
+              "speed_range": [
+                121.78596626321657,
+                166.8079167857494
+              ],
+              "distance_range": [
+                4589.766267943625,
+                9072.815874345815
+              ],
+              "z": 46.4780652963284,
+              "cpa_range": [
+                2154.6798198031042,
+                2156.9912738533008
+              ],
+              "f0_range": [
+                111.93323630032064,
+                113.42288342836252
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "of": 3,
+            "score_or_z": 28.39538073356248,
+            "cpa": 3077.0000000007867,
+            "f0": 129.0885979571902,
+            "speed": 119.14639348098629,
+            "distance": 4253.087858253666,
+            "cpa_minus_reference_s": 3.0634009274358505,
+            "event": {
+              "window": [
+                3017.0000000007867,
+                3137.0000000007867
+              ],
+              "cpa": 3077.0000000007867,
+              "f0": 129.0885979571902,
+              "speed": 119.14639348098629,
+              "distance": 4253.087858253666,
+              "harmonics": 2,
+              "score": 0.8301627541611534,
+              "speed_range": [
+                102.52817667573699,
+                138.54410892287171
+              ],
+              "distance_range": [
+                2834.670665283712,
+                6494.332701695095
+              ],
+              "z": 28.39538073356248,
+              "cpa_range": [
+                3076.2016579856067,
+                3077.8219747245944
+              ],
+              "f0_range": [
+                128.2502261491977,
+                130.2700304901465
+              ]
+            }
+          }
+        ]
+      },
+      "refinement": {
+        "video": "skipped: a known flyover was not detected",
+        "video-full-list": {
+          "brightness": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898646.6821556,
+              "f0": [
+                111.6895487387971,
+                91.02081362476008
+              ],
+              "score": 0.6702515630037861
+            },
+            "result": {
+              "position": [
+                -2195.1826269808344,
+                2674.4570743714,
+                -30.939300548458277
+              ],
+              "clock": 1788898647.4568777,
+              "f0": [
+                112.34365738920141,
+                90.94269418685761
+              ],
+              "score": 1.0289903363684774,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.8740802660773,
+                -73.52604176243861,
+                -30.000000000931323
+              ],
+              "accepted": false,
+              "coverage": 1.0,
+              "mean_frame_support": 0.5867768595041323,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 121,
+                  "valid_frames": 121,
+                  "coverage": 1.0,
+                  "frame_support": 0.8181818181818182,
+                  "center_score": 8.211571909066393,
+                  "null_median_score": -0.2590591582662983,
+                  "null_max_score": 0.031594703512204836,
+                  "support_over_null": 8.470631067332691,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 121,
+                  "valid_frames": 121,
+                  "coverage": 1.0,
+                  "frame_support": 0.35537190082644626,
+                  "center_score": 0.5526938728761285,
+                  "null_median_score": -0.27997654654463794,
+                  "null_max_score": 0.10269794213978574,
+                  "support_over_null": 0.8326704194207664,
+                  "accepted": false
+                }
+              ]
+            },
+            "error_m": 280.4485214592696
+          }
+        },
+        "video-hinted": {
+          "brightness": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.3298855,
+              "f0": [
+                112.27174552032704,
+                243.24475470609363
+              ],
+              "score": 1.1866026965964587
+            },
+            "result": {
+              "position": [
+                -1951.7655861998223,
+                2838.070631803378,
+                -30.931156487651606
+              ],
+              "clock": 1788898649.5860746,
+              "f0": [
+                112.37250555297003,
+                243.00384751003406
+              ],
+              "score": 1.2265165794322141,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.87555420121726,
+                -73.5231545849658,
+                -30.0
+              ],
+              "accepted": false,
+              "coverage": 1.0,
+              "mean_frame_support": 0.48333333333333334,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.8833333333333333,
+                  "center_score": 9.257893756358474,
+                  "null_median_score": -0.22446176756949793,
+                  "null_max_score": 0.0873579446032709,
+                  "support_over_null": 9.482355523927971,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.08333333333333333,
+                  "center_score": 0.0,
+                  "null_median_score": -0.15450035270449086,
+                  "null_max_score": 0.093535630293067,
+                  "support_over_null": 0.15450035270449086,
+                  "accepted": false
+                }
+              ]
+            },
+            "error_m": 182.17516483873547
+          }
+        },
+        "new": {
+          "spline-linear": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.09437186118492,
+                125.08859795719019
+              ],
+              "score": 1.557431793463607
+            },
+            "result": {
+              "position": [
+                -2118.870745509526,
+                2916.286373422381,
+                -31.019773451553874
+              ],
+              "clock": 1788898649.6009057,
+              "f0": [
+                112.60406043730003,
+                125.44906344814989
+              ],
+              "score": 1.4755511026669672,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.876258109279505,
+                -73.52513728747253,
+                -30.000000000931323
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.8333333333333333,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.9833333333333333,
+                  "center_score": 9.630175608802876,
+                  "null_median_score": -0.25922438799709663,
+                  "null_max_score": 0.06717753007522018,
+                  "support_over_null": 9.889399996799973,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.6833333333333333,
+                  "center_score": 5.383223244095081,
+                  "null_median_score": -0.17954052315989102,
+                  "null_max_score": 0.07145156092286244,
+                  "support_over_null": 5.562763767254972,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 27.92639656696915
+          },
+          "fused": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.09437186118492,
+                125.08859795719019
+              ],
+              "score": 1.557431793463607
+            },
+            "result": {
+              "position": [
+                -2130.501187790584,
+                2938.115965044572,
+                -31.033685027506635
+              ],
+              "clock": 1788898649.5939958,
+              "f0": [
+                112.57878899098569,
+                125.53774315204998
+              ],
+              "score": 1.5288251273794624,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.87645465183483,
+                -73.52527534034006,
+                -30.0
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.8791666666666667,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.9833333333333333,
+                  "center_score": 9.451444385571271,
+                  "null_median_score": -0.20121940049278347,
+                  "null_max_score": 0.1373786764236378,
+                  "support_over_null": 9.652663786064055,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.775,
+                  "center_score": 5.768303711626035,
+                  "null_median_score": -0.11493788693985303,
+                  "null_max_score": 0.0,
+                  "support_over_null": 5.883241598565888,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 27.358993346109767
+          },
+          "brightness (diagnostic, new events)": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.09437186118492,
+                125.08859795719019
+              ],
+              "score": 1.557431793463607
+            },
+            "result": {
+              "position": [
+                -2059.7891759824984,
+                2931.382817368052,
+                -31.00738455318151
+              ],
+              "clock": 1788898649.0898852,
+              "f0": [
+                112.12381392701496,
+                125.19390144565365
+              ],
+              "score": 1.6088834704492578,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.8763942013778,
+                -73.52443642147746,
+                -30.0
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.7375,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.7833333333333333,
+                  "center_score": 8.338904859556617,
+                  "null_median_score": -0.19319976369582004,
+                  "null_max_score": 0.206528801816514,
+                  "support_over_null": 8.532104623252437,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.6916666666666667,
+                  "center_score": 4.875463881864686,
+                  "null_median_score": -0.15565721072530508,
+                  "null_max_score": 0.08559829234336903,
+                  "support_over_null": 5.031121092589991,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 44.113687700531734
+          }
+        }
+      },
+      "harmonics": [
+        {
+          "1": {
+            "raw_db": -64.15092468261719,
+            "contrast": 2.7007848927888025,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -82.20751953125,
+            "contrast": 1.031088774331042,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -89.50918579101562,
+            "contrast": 0.19042280306604584,
+            "valid": 0.7
+          },
+          "4": {
+            "raw_db": -95.42942810058594,
+            "contrast": -0.03604169428709053,
+            "valid": 0.44166666666666665
+          }
+        },
+        {
+          "1": {
+            "raw_db": -73.2403793334961,
+            "contrast": 1.325952846193792,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -90.4573974609375,
+            "contrast": 0.010776489909141831,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -93.05677795410156,
+            "contrast": -0.11909041572443876,
+            "valid": 0.575
+          },
+          "4": {
+            "raw_db": -95.90498352050781,
+            "contrast": -0.03414401838038834,
+            "valid": 0.2375
+          }
+        }
+      ],
+      "seconds": 32.78883325000061,
+      "peak_rss_mb_so_far": 1030.47168
+    },
+    "telephone": {
+      "audio_bytes": 28801568,
+      "spectrogram_shape": [
+        1641,
+        7193
+      ],
+      "video_detect_s": 9.725124374963343,
+      "new_detect_s": 15.972023040987551,
+      "detections": {
+        "video": [
+          {
+            "rank": 1,
+            "cpa": 2155.905234657211,
+            "f0": 112.73761082852221,
+            "score": 2.160506011322087
+          },
+          {
+            "rank": 2,
+            "cpa": 1682.327778779234,
+            "f0": 161.78739817791805,
+            "score": 1.7382547845271052
+          },
+          {
+            "rank": 3,
+            "cpa": 1973.7873376367384,
+            "f0": 78.75101533539018,
+            "score": 1.350892976541074
+          },
+          {
+            "rank": 4,
+            "cpa": 1742.0,
+            "f0": 124.28123160964736,
+            "score": 1.3464287766664909
+          },
+          {
+            "rank": 5,
+            "cpa": 1802.716799671858,
+            "f0": 164.69784387772967,
+            "score": 1.3416725651546542
+          },
+          {
+            "rank": 6,
+            "cpa": 3422.0,
+            "f0": 97.09014328002503,
+            "score": 1.3125223218916255
+          },
+          {
+            "rank": 7,
+            "cpa": 274.5309934854801,
+            "f0": 203.5235219452116,
+            "score": 1.3068334323807755
+          },
+          {
+            "rank": 8,
+            "cpa": 3026.2480682610285,
+            "f0": 92.00130588106835,
+            "score": 1.3042144679344676
+          },
+          {
+            "rank": 9,
+            "cpa": 348.23833245402705,
+            "f0": 165.2536052970459,
+            "score": 1.296413442287678
+          },
+          {
+            "rank": 10,
+            "cpa": 572.3452054966328,
+            "f0": 131.40899410632932,
+            "score": 1.2746463890350044
+          }
+        ],
+        "video_full_list": [
+          {
+            "rank": 1,
+            "cpa": 2155.905234657211,
+            "f0": 112.73761082852221,
+            "score": 2.160506011322087
+          },
+          {
+            "rank": 2,
+            "cpa": 1682.327778779234,
+            "f0": 161.78739817791805,
+            "score": 1.7382547845271052
+          },
+          {
+            "rank": 3,
+            "cpa": 1973.7873376367384,
+            "f0": 78.75101533539018,
+            "score": 1.350892976541074
+          },
+          {
+            "rank": 4,
+            "cpa": 1742.0,
+            "f0": 124.28123160964736,
+            "score": 1.3464287766664909
+          },
+          {
+            "rank": 5,
+            "cpa": 1802.716799671858,
+            "f0": 164.69784387772967,
+            "score": 1.3416725651546542
+          },
+          {
+            "rank": 6,
+            "cpa": 3422.0,
+            "f0": 97.09014328002503,
+            "score": 1.3125223218916255
+          },
+          {
+            "rank": 7,
+            "cpa": 274.5309934854801,
+            "f0": 203.5235219452116,
+            "score": 1.3068334323807755
+          },
+          {
+            "rank": 8,
+            "cpa": 3026.2480682610285,
+            "f0": 92.00130588106835,
+            "score": 1.3042144679344676
+          },
+          {
+            "rank": 9,
+            "cpa": 348.23833245402705,
+            "f0": 165.2536052970459,
+            "score": 1.296413442287678
+          },
+          {
+            "rank": 10,
+            "cpa": 572.3452054966328,
+            "f0": 131.40899410632932,
+            "score": 1.2746463890350044
+          },
+          {
+            "rank": 11,
+            "cpa": 3365.6512311218885,
+            "f0": 204.63681585925042,
+            "score": 1.2249330565517538
+          },
+          {
+            "rank": 12,
+            "cpa": 639.8690356671112,
+            "f0": 185.70218549038805,
+            "score": 1.222148997266642
+          },
+          {
+            "rank": 13,
+            "cpa": 195.36900334976949,
+            "f0": 178.26146186067538,
+            "score": 1.2011798823064124
+          },
+          {
+            "rank": 14,
+            "cpa": 508.43019977344943,
+            "f0": 172.85798972469385,
+            "score": 1.1977248014635191
+          },
+          {
+            "rank": 15,
+            "cpa": 3242.0,
+            "f0": 77.67240259761482,
+            "score": 1.1637490373791752
+          },
+          {
+            "rank": 16,
+            "cpa": 62.00001528155933,
+            "f0": 139.28576956389412,
+            "score": 1.1440604549980449
+          },
+          {
+            "rank": 17,
+            "cpa": 443.23109271392457,
+            "f0": 132.78700840519292,
+            "score": 1.1322734470649394
+          },
+          {
+            "rank": 18,
+            "cpa": 2040.5261518799766,
+            "f0": 91.88450213131114,
+            "score": 1.1252052538267265
+          },
+          {
+            "rank": 19,
+            "cpa": 3182.0,
+            "f0": 73.47587955037199,
+            "score": 1.0621469839776383
+          },
+          {
+            "rank": 20,
+            "cpa": 1622.000189768984,
+            "f0": 124.87520389145295,
+            "score": 1.039102912241946
+          },
+          {
+            "rank": 21,
+            "cpa": 962.0,
+            "f0": 74.12534724591434,
+            "score": 1.0133368104258829
+          },
+          {
+            "rank": 22,
+            "cpa": 3299.8622434808294,
+            "f0": 175.9814096519728,
+            "score": 0.986746059665809
+          },
+          {
+            "rank": 23,
+            "cpa": 910.0515040142207,
+            "f0": 74.99882752569931,
+            "score": 0.871549922283408
+          },
+          {
+            "rank": 24,
+            "cpa": 1565.0228655084804,
+            "f0": 174.58855017408234,
+            "score": 0.8252908663240944
+          },
+          {
+            "rank": 25,
+            "cpa": 723.6978774693633,
+            "f0": 155.01361632681045,
+            "score": 0.7820728883580595
+          },
+          {
+            "rank": 26,
+            "cpa": 845.5137258103745,
+            "f0": 68.74942179289633,
+            "score": 0.7725609891100228
+          },
+          {
+            "rank": 27,
+            "cpa": 1030.5675216958919,
+            "f0": 133.5709871793345,
+            "score": 0.7632079361076832
+          },
+          {
+            "rank": 28,
+            "cpa": 2896.3381524545803,
+            "f0": 206.3275202479303,
+            "score": 0.7618261594786488
+          },
+          {
+            "rank": 29,
+            "cpa": 2264.501829996623,
+            "f0": 78.09833942373841,
+            "score": 0.6852109962982356
+          },
+          {
+            "rank": 30,
+            "cpa": 1090.6357535452,
+            "f0": 171.4628165499028,
+            "score": 0.6538953548121961
+          },
+          {
+            "rank": 31,
+            "cpa": 1142.1016794977368,
+            "f0": 151.28012123649387,
+            "score": 0.6479414946009255
+          },
+          {
+            "rank": 32,
+            "cpa": 2447.1768527840877,
+            "f0": 76.39154857403565,
+            "score": 0.6221142618734614
+          },
+          {
+            "rank": 33,
+            "cpa": 1503.405895170752,
+            "f0": 87.58416530998943,
+            "score": 0.5842955663446241
+          },
+          {
+            "rank": 34,
+            "cpa": 2645.3566135800065,
+            "f0": 123.8952375979274,
+            "score": 0.546488125780727
+          },
+          {
+            "rank": 35,
+            "cpa": 2804.0660046257904,
+            "f0": 96.66558206027125,
+            "score": 0.5280652538503317
+          },
+          {
+            "rank": 36,
+            "cpa": 2342.59186989708,
+            "f0": 61.727990446587256,
+            "score": 0.4640163605307179
+          },
+          {
+            "rank": 37,
+            "cpa": 1398.112668297928,
+            "f0": 150.21465259400026,
+            "score": 0.4563572689058238
+          },
+          {
+            "rank": 38,
+            "cpa": 1455.3231452206396,
+            "f0": 81.7355973569226,
+            "score": 0.44456765889219174
+          },
+          {
+            "rank": 39,
+            "cpa": 1252.3099421411375,
+            "f0": 69.87362516783853,
+            "score": 0.43572368144728146
+          },
+          {
+            "rank": 40,
+            "cpa": 2586.882609095861,
+            "f0": 162.88530058465392,
+            "score": 0.39477889425755613
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "cpa": 2154.999999957131,
+            "f0": 113.18757806604637,
+            "z": 54.39331158217579
+          },
+          {
+            "rank": 2,
+            "cpa": 782.4999999992602,
+            "f0": 93.75583846195241,
+            "z": 30.470673248637766
+          },
+          {
+            "rank": 3,
+            "cpa": 3077.499999978103,
+            "f0": 128.8094792263609,
+            "z": 23.829232991225563
+          }
+        ]
+      },
+      "found": {
+        "video": [
+          {
+            "rank": 1,
+            "of": 10,
+            "score_or_z": 2.160506011322087,
+            "cpa": 2155.905234657211,
+            "f0": 112.73761082852221,
+            "speed": 139.750660401411,
+            "distance": 6315.097770397762,
+            "cpa_minus_reference_s": -0.053420830963204935,
+            "event": {
+              "window": [
+                2102.0,
+                2222.0
+              ],
+              "cpa": 2155.905234657211,
+              "f0": 112.73761082852221,
+              "speed": 139.750660401411,
+              "distance": 6315.097770397762,
+              "harmonics": 2,
+              "score": 2.160506011322087,
+              "speed_range": [
+                90.83792926091716,
+                195.65092456197542
+              ],
+              "distance_range": [
+                2841.793996678993,
+                11367.175986715973
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          null
+        ],
+        "video-full-list": [
+          {
+            "rank": 1,
+            "of": 40,
+            "score_or_z": 2.160506011322087,
+            "cpa": 2155.905234657211,
+            "f0": 112.73761082852221,
+            "speed": 139.750660401411,
+            "distance": 6315.097770397762,
+            "cpa_minus_reference_s": -0.053420830963204935,
+            "event": {
+              "window": [
+                2102.0,
+                2222.0
+              ],
+              "cpa": 2155.905234657211,
+              "f0": 112.73761082852221,
+              "speed": 139.750660401411,
+              "distance": 6315.097770397762,
+              "harmonics": 2,
+              "score": 2.160506011322087,
+              "speed_range": [
+                90.83792926091716,
+                195.65092456197542
+              ],
+              "distance_range": [
+                2841.793996678993,
+                11367.175986715973
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          null
+        ],
+        "video-hinted": [
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 2.2460766317416416,
+            "cpa": 2155.7579678065736,
+            "f0": 112.73440537202521,
+            "speed": 141.1141151791138,
+            "distance": 6513.458859383694,
+            "cpa_minus_reference_s": -0.20068768160081163,
+            "event": {
+              "window": [
+                2095.9586554881744,
+                2215.9586554881744
+              ],
+              "cpa": 2155.7579678065736,
+              "f0": 112.73440537202521,
+              "speed": 141.1141151791138,
+              "distance": 6513.458859383694,
+              "harmonics": 2,
+              "score": 2.2460766317416416,
+              "speed_range": [
+                91.72417486642398,
+                197.55976125075932
+              ],
+              "distance_range": [
+                2931.0564867226626,
+                11724.22594689065
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 0.840337078777919,
+            "cpa": 3133.5,
+            "f0": 157.16089816380685,
+            "speed": 30.0,
+            "distance": 12000.0,
+            "cpa_minus_reference_s": 59.56340092664914,
+            "event": {
+              "window": [
+                3013.936599073351,
+                3133.936599073351
+              ],
+              "cpa": 3133.5,
+              "f0": 157.16089816380685,
+              "speed": 30.0,
+              "distance": 12000.0,
+              "harmonics": 2,
+              "score": 0.840337078777919,
+              "speed_range": [
+                19.5,
+                42.0
+              ],
+              "distance_range": [
+                5400.0,
+                21600.0
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "of": 3,
+            "score_or_z": 54.39331158217579,
+            "cpa": 2154.999999957131,
+            "f0": 113.18757806604637,
+            "speed": 139.01128469452522,
+            "distance": 6191.064104237679,
+            "cpa_minus_reference_s": -0.9586555310434051,
+            "event": {
+              "window": [
+                2094.999999957131,
+                2214.999999957131
+              ],
+              "cpa": 2154.999999957131,
+              "f0": 113.18757806604637,
+              "speed": 139.01128469452522,
+              "distance": 6191.064104237679,
+              "harmonics": 2,
+              "score": 1.8596411878804329,
+              "speed_range": [
+                119.30317450429843,
+                160.82758517371283
+              ],
+              "distance_range": [
+                4593.60155438659,
+                8958.799595898756
+              ],
+              "z": 54.39331158217579,
+              "cpa_range": [
+                2154.3668078653805,
+                2157.2706039257378
+              ],
+              "f0_range": [
+                111.89005419920633,
+                113.3199473482471
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "of": 3,
+            "score_or_z": 23.829232991225563,
+            "cpa": 3077.499999978103,
+            "f0": 128.8094792263609,
+            "speed": 119.8509264129721,
+            "distance": 4374.080862714618,
+            "cpa_minus_reference_s": 3.563400904752143,
+            "event": {
+              "window": [
+                3017.499999978103,
+                3137.499999978103
+              ],
+              "cpa": 3077.499999978103,
+              "f0": 128.8094792263609,
+              "speed": 119.8509264129721,
+              "distance": 4374.080862714618,
+              "harmonics": 2,
+              "score": 0.7409993698385287,
+              "speed_range": [
+                102.96043997662147,
+                140.39791556096114
+              ],
+              "distance_range": [
+                2893.111624642306,
+                6544.4708373305375
+              ],
+              "z": 23.829232991225563,
+              "cpa_range": [
+                3075.4205201737414,
+                3078.1966031708585
+              ],
+              "f0_range": [
+                128.01798695548723,
+                130.1498034387481
+              ]
+            }
+          }
+        ]
+      },
+      "refinement": {
+        "video": "skipped: a known flyover was not detected",
+        "video-full-list": "skipped: a known flyover was not detected",
+        "video-hinted": {
+          "brightness": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898651.4242237,
+              "f0": [
+                113.93440537202521,
+                155.36089816380684
+              ],
+              "score": 1.1345122168685693
+            },
+            "result": {
+              "position": [
+                -1950.7623307039385,
+                2847.5596551303393,
+                -30.935089609843317
+              ],
+              "clock": 1788898651.4842215,
+              "f0": [
+                114.0423071736344,
+                155.35165987608636
+              ],
+              "score": 1.1557298811648122,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.87563965106227,
+                -73.5231427126963,
+                -29.999999999068677
+              ],
+              "accepted": false,
+              "coverage": 1.0,
+              "mean_frame_support": 0.3958333333333333,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.725,
+                  "center_score": 6.863219426781353,
+                  "null_median_score": -0.2418078162387691,
+                  "null_max_score": 0.10629138474236831,
+                  "support_over_null": 7.105027243020122,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.06666666666666667,
+                  "center_score": -0.03328357692061542,
+                  "null_median_score": -0.12221598468934482,
+                  "null_max_score": 0.07160810269986906,
+                  "support_over_null": 0.0889324077687294,
+                  "accepted": false
+                }
+              ]
+            },
+            "error_m": 177.93240443367208
+          }
+        },
+        "new": {
+          "spline-linear": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.6821914,
+              "f0": [
+                112.38757806604637,
+                125.8094792263609
+              ],
+              "score": 1.442106091832776
+            },
+            "result": {
+              "position": [
+                -2081.306115969883,
+                2867.34879469425,
+                -30.98518070686964
+              ],
+              "clock": 1788898649.8330894,
+              "f0": [
+                112.79239753240599,
+                125.26775985732124
+              ],
+              "score": 1.3982542567515739,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.87581752880233,
+                -73.52469147462185,
+                -30.0
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.75,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.8833333333333333,
+                  "center_score": 7.753736989462054,
+                  "null_median_score": -0.1933912794024626,
+                  "null_max_score": 0.27553361363081535,
+                  "support_over_null": 7.947128268864516,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.6166666666666667,
+                  "center_score": 4.079536022570937,
+                  "null_median_score": -0.16222481571890662,
+                  "null_max_score": 0.20763376620877533,
+                  "support_over_null": 4.241760838289844,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 75.2788725253618
+          },
+          "fused": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.6821914,
+              "f0": [
+                112.38757806604637,
+                125.8094792263609
+              ],
+              "score": 1.442106091832776
+            },
+            "result": {
+              "position": [
+                -2119.178279463528,
+                2909.507577139418,
+                -31.016772108371015
+              ],
+              "clock": 1788898649.7762673,
+              "f0": [
+                112.74850555557308,
+                125.43861108507264
+              ],
+              "score": 1.429941230102082,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.87619706628644,
+                -73.52514091281755,
+                -29.999999999068677
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.7541666666666667,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.875,
+                  "center_score": 7.8942764009180415,
+                  "null_median_score": -0.1975212607805606,
+                  "null_max_score": 0.29880092957510085,
+                  "support_over_null": 8.091797661698601,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.6333333333333333,
+                  "center_score": 4.843377422328116,
+                  "null_median_score": -0.19494703540506864,
+                  "null_max_score": 0.06371230803110639,
+                  "support_over_null": 5.038324457733184,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 33.892629467534135
+          },
+          "brightness (diagnostic, new events)": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.6821914,
+              "f0": [
+                112.38757806604637,
+                125.8094792263609
+              ],
+              "score": 1.442106091832776
+            },
+            "result": {
+              "position": [
+                -1975.6421013124534,
+                2879.7417812208087,
+                -30.957220770799495
+              ],
+              "clock": 1788898649.6867647,
+              "f0": [
+                112.40273654845025,
+                125.77904621749899
+              ],
+              "score": 1.4475781552647662,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.875929387469995,
+                -73.52343797406468,
+                -30.0
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.625,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.7416666666666667,
+                  "center_score": 6.597531961943693,
+                  "null_median_score": -0.23022600855069042,
+                  "null_max_score": 0.310614687696662,
+                  "support_over_null": 6.827757970494384,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.5083333333333333,
+                  "center_score": 3.265836799619808,
+                  "null_median_score": -0.14196982227529384,
+                  "null_max_score": 0.42055212339665515,
+                  "support_over_null": 3.4078066218951015,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 140.78612023799047
+          }
+        }
+      },
+      "harmonics": [
+        {
+          "1": {
+            "raw_db": -97.77838134765625,
+            "contrast": 2.518581257883265,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -95.66288757324219,
+            "contrast": 1.0341167188215064,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -98.25910949707031,
+            "contrast": 0.2511312337833471,
+            "valid": 0.7
+          },
+          "4": {
+            "raw_db": -100.59955596923828,
+            "contrast": -0.011545450609750547,
+            "valid": 0.44166666666666665
+          }
+        },
+        {
+          "1": {
+            "raw_db": -107.55265808105469,
+            "contrast": 1.0466464107673,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -101.74662780761719,
+            "contrast": 0.008288382585153338,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -99.10160064697266,
+            "contrast": -0.1207409328030627,
+            "valid": 0.575
+          },
+          "4": {
+            "raw_db": -100.2646484375,
+            "contrast": -0.05018097051545499,
+            "valid": 0.2375
+          }
+        }
+      ],
+      "seconds": 28.33378691697726,
+      "peak_rss_mb_so_far": 1087.40608
+    },
+    "opus16": {
+      "audio_bytes": 6578726,
+      "spectrogram_shape": [
+        1641,
+        7193
+      ],
+      "video_detect_s": 11.740025584003888,
+      "new_detect_s": 20.282209416967817,
+      "detections": {
+        "video": [
+          {
+            "rank": 1,
+            "cpa": 2156.0023911070075,
+            "f0": 112.67406938230134,
+            "score": 2.3031448433709008
+          },
+          {
+            "rank": 2,
+            "cpa": 182.0,
+            "f0": 76.4999964079274,
+            "score": 2.210541841355009
+          },
+          {
+            "rank": 3,
+            "cpa": 3261.8444692623434,
+            "f0": 106.08494611076094,
+            "score": 2.182331151580476
+          },
+          {
+            "rank": 4,
+            "cpa": 3002.0,
+            "f0": 102.46894856320006,
+            "score": 2.077278442321082
+          },
+          {
+            "rank": 5,
+            "cpa": 3424.6403972303942,
+            "f0": 61.0891058160618,
+            "score": 2.0691703339455443
+          },
+          {
+            "rank": 6,
+            "cpa": 542.0001367374639,
+            "f0": 66.32045239835736,
+            "score": 2.0344867994865243
+          },
+          {
+            "rank": 7,
+            "cpa": 3174.194243849837,
+            "f0": 63.474590946243225,
+            "score": 1.9004129583559073
+          },
+          {
+            "rank": 8,
+            "cpa": 247.0547686557181,
+            "f0": 92.28062805029158,
+            "score": 1.8612082193345376
+          },
+          {
+            "rank": 9,
+            "cpa": 62.00014745303264,
+            "f0": 75.08744033709661,
+            "score": 1.646237233522219
+          },
+          {
+            "rank": 10,
+            "cpa": 1682.0,
+            "f0": 167.0000000111049,
+            "score": 1.5177835927218681
+          }
+        ],
+        "video_full_list": [
+          {
+            "rank": 1,
+            "cpa": 2156.0023911070075,
+            "f0": 112.67406938230134,
+            "score": 2.3031448433709008
+          },
+          {
+            "rank": 2,
+            "cpa": 182.0,
+            "f0": 76.4999964079274,
+            "score": 2.210541841355009
+          },
+          {
+            "rank": 3,
+            "cpa": 3261.8444692623434,
+            "f0": 106.08494611076094,
+            "score": 2.182331151580476
+          },
+          {
+            "rank": 4,
+            "cpa": 3002.0,
+            "f0": 102.46894856320006,
+            "score": 2.077278442321082
+          },
+          {
+            "rank": 5,
+            "cpa": 3424.6403972303942,
+            "f0": 61.0891058160618,
+            "score": 2.0691703339455443
+          },
+          {
+            "rank": 6,
+            "cpa": 542.0001367374639,
+            "f0": 66.32045239835736,
+            "score": 2.0344867994865243
+          },
+          {
+            "rank": 7,
+            "cpa": 3174.194243849837,
+            "f0": 63.474590946243225,
+            "score": 1.9004129583559073
+          },
+          {
+            "rank": 8,
+            "cpa": 247.0547686557181,
+            "f0": 92.28062805029158,
+            "score": 1.8612082193345376
+          },
+          {
+            "rank": 9,
+            "cpa": 62.00014745303264,
+            "f0": 75.08744033709661,
+            "score": 1.646237233522219
+          },
+          {
+            "rank": 10,
+            "cpa": 1682.0,
+            "f0": 167.0000000111049,
+            "score": 1.5177835927218681
+          },
+          {
+            "rank": 11,
+            "cpa": 122.0,
+            "f0": 66.95039243084233,
+            "score": 1.4960499599995205
+          },
+          {
+            "rank": 12,
+            "cpa": 3123.745150005835,
+            "f0": 110.87472810147668,
+            "score": 1.424270535858043
+          },
+          {
+            "rank": 13,
+            "cpa": 1081.9998395802568,
+            "f0": 65.89374077452335,
+            "score": 1.4074196801238663
+          },
+          {
+            "rank": 14,
+            "cpa": 1982.0,
+            "f0": 77.87499470093518,
+            "score": 1.3845814622082993
+          },
+          {
+            "rank": 15,
+            "cpa": 1802.0,
+            "f0": 164.9999972930437,
+            "score": 1.3583807191527646
+          },
+          {
+            "rank": 16,
+            "cpa": 1742.0,
+            "f0": 124.31128090090391,
+            "score": 1.3486297322260097
+          },
+          {
+            "rank": 17,
+            "cpa": 908.4035121913507,
+            "f0": 68.39122254567486,
+            "score": 1.3442565145134047
+          },
+          {
+            "rank": 18,
+            "cpa": 408.2503266841807,
+            "f0": 202.97411737898994,
+            "score": 1.330040491303485
+          },
+          {
+            "rank": 19,
+            "cpa": 798.9685402515165,
+            "f0": 90.61761490843601,
+            "score": 1.2789476134120086
+          },
+          {
+            "rank": 20,
+            "cpa": 722.3697462026903,
+            "f0": 122.21832414989731,
+            "score": 1.2617909109972987
+          },
+          {
+            "rank": 21,
+            "cpa": 611.4167406639099,
+            "f0": 187.99680022551348,
+            "score": 1.2437649171880496
+          },
+          {
+            "rank": 22,
+            "cpa": 465.9383927928541,
+            "f0": 201.7811089659865,
+            "score": 1.2073450780671544
+          },
+          {
+            "rank": 23,
+            "cpa": 1624.7062455388418,
+            "f0": 184.5894817321515,
+            "score": 1.1794607692091523
+          },
+          {
+            "rank": 24,
+            "cpa": 2282.0,
+            "f0": 70.44948377436698,
+            "score": 1.0274291472138943
+          },
+          {
+            "rank": 25,
+            "cpa": 1027.8177273464987,
+            "f0": 82.36911122509534,
+            "score": 0.9757562266142848
+          },
+          {
+            "rank": 26,
+            "cpa": 2895.2706512344275,
+            "f0": 240.54168566032314,
+            "score": 0.9636872763118753
+          },
+          {
+            "rank": 27,
+            "cpa": 2428.982869022318,
+            "f0": 79.88906205281445,
+            "score": 0.8618928663229913
+          },
+          {
+            "rank": 28,
+            "cpa": 1562.9920844957583,
+            "f0": 148.92095949312943,
+            "score": 0.8023082566337855
+          },
+          {
+            "rank": 29,
+            "cpa": 1145.447350396798,
+            "f0": 201.42404018263878,
+            "score": 0.7592542810469572
+          },
+          {
+            "rank": 30,
+            "cpa": 2581.9999994538994,
+            "f0": 70.23947124696573,
+            "score": 0.7248799220395908
+          },
+          {
+            "rank": 31,
+            "cpa": 1502.0004860616432,
+            "f0": 183.6021563136261,
+            "score": 0.6927251319061314
+          },
+          {
+            "rank": 32,
+            "cpa": 2753.2591037250204,
+            "f0": 111.46480732378922,
+            "score": 0.6714594503046865
+          },
+          {
+            "rank": 33,
+            "cpa": 2822.436228466128,
+            "f0": 68.40157406034695,
+            "score": 0.5792750438505987
+          },
+          {
+            "rank": 34,
+            "cpa": 2342.0,
+            "f0": 65.77928616807344,
+            "score": 0.5668487083722769
+          },
+          {
+            "rank": 35,
+            "cpa": 2649.178513845308,
+            "f0": 70.82798289261909,
+            "score": 0.5093338929941799
+          },
+          {
+            "rank": 36,
+            "cpa": 1442.9519030908318,
+            "f0": 183.94762821337235,
+            "score": 0.5069080409944946
+          },
+          {
+            "rank": 37,
+            "cpa": 1321.998544178041,
+            "f0": 71.92990527708908,
+            "score": 0.4834350216694515
+          },
+          {
+            "rank": 38,
+            "cpa": 1382.0000756433683,
+            "f0": 216.50383335532885,
+            "score": 0.42416305103793617
+          },
+          {
+            "rank": 39,
+            "cpa": 2062.0188511133747,
+            "f0": 70.99908222097034,
+            "score": 0.40272986091872087
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "cpa": 2158.9999999385063,
+            "f0": 110.19825147906087,
+            "z": 41.34011536850778
+          },
+          {
+            "rank": 2,
+            "cpa": 783.0000000001332,
+            "f0": 93.66511848067287,
+            "z": 34.097405912338374
+          },
+          {
+            "rank": 3,
+            "cpa": 3077.000000265569,
+            "f0": 129.08873206274282,
+            "z": 25.626685995550545
+          }
+        ]
+      },
+      "found": {
+        "video": [
+          {
+            "rank": 1,
+            "of": 10,
+            "score_or_z": 2.3031448433709008,
+            "cpa": 2156.0023911070075,
+            "f0": 112.67406938230134,
+            "speed": 139.91052070803198,
+            "distance": 6336.791165711709,
+            "cpa_minus_reference_s": 0.043735618833125045,
+            "event": {
+              "window": [
+                2102.0,
+                2222.0
+              ],
+              "cpa": 2156.0023911070075,
+              "f0": 112.67406938230134,
+              "speed": 139.91052070803198,
+              "distance": 6336.791165711709,
+              "harmonics": 2,
+              "score": 2.3031448433709008,
+              "speed_range": [
+                90.9418384602208,
+                195.87472899124475
+              ],
+              "distance_range": [
+                2851.556024570269,
+                11406.224098281076
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          null
+        ],
+        "video-full-list": [
+          {
+            "rank": 1,
+            "of": 39,
+            "score_or_z": 2.3031448433709008,
+            "cpa": 2156.0023911070075,
+            "f0": 112.67406938230134,
+            "speed": 139.91052070803198,
+            "distance": 6336.791165711709,
+            "cpa_minus_reference_s": 0.043735618833125045,
+            "event": {
+              "window": [
+                2102.0,
+                2222.0
+              ],
+              "cpa": 2156.0023911070075,
+              "f0": 112.67406938230134,
+              "speed": 139.91052070803198,
+              "distance": 6336.791165711709,
+              "harmonics": 2,
+              "score": 2.3031448433709008,
+              "speed_range": [
+                90.9418384602208,
+                195.87472899124475
+              ],
+              "distance_range": [
+                2851.556024570269,
+                11406.224098281076
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          null
+        ],
+        "video-hinted": [
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 2.3471165171348116,
+            "cpa": 2155.9365120915,
+            "f0": 112.61994979205355,
+            "speed": 141.46519570070538,
+            "distance": 6578.819416246644,
+            "cpa_minus_reference_s": -0.0221433966744371,
+            "event": {
+              "window": [
+                2095.9586554881744,
+                2215.9586554881744
+              ],
+              "cpa": 2155.9365120915,
+              "f0": 112.61994979205355,
+              "speed": 141.46519570070538,
+              "distance": 6578.819416246644,
+              "harmonics": 2,
+              "score": 2.3471165171348116,
+              "speed_range": [
+                91.9523772054585,
+                198.05127398098753
+              ],
+              "distance_range": [
+                2960.46873731099,
+                11841.87494924396
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 1.3334012481835475,
+            "cpa": 3014.03064683123,
+            "f0": 239.43017070575127,
+            "speed": 170.67363780773223,
+            "distance": 400.8378686713313,
+            "cpa_minus_reference_s": -59.90595224212075,
+            "event": {
+              "window": [
+                3013.936599073351,
+                3133.936599073351
+              ],
+              "cpa": 3014.03064683123,
+              "f0": 239.43017070575127,
+              "speed": 170.67363780773223,
+              "distance": 400.8378686713313,
+              "harmonics": 2,
+              "score": 1.3334012481835475,
+              "speed_range": [
+                110.93786457502596,
+                238.94309293082512
+              ],
+              "distance_range": [
+                180.37704090209908,
+                721.5081636083963
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "of": 3,
+            "score_or_z": 41.34011536850778,
+            "cpa": 2158.9999999385063,
+            "f0": 110.19825147906087,
+            "speed": 149.2291979915359,
+            "distance": 7645.869306167906,
+            "cpa_minus_reference_s": 3.0413444503319624,
+            "event": {
+              "window": [
+                2098.9999999385063,
+                2218.9999999385063
+              ],
+              "cpa": 2158.9999999385063,
+              "f0": 110.19825147906087,
+              "speed": 149.2291979915359,
+              "distance": 7645.869306167906,
+              "harmonics": 2,
+              "score": 1.5707444235334782,
+              "speed_range": [
+                128.8763033749304,
+                176.77806651521595
+              ],
+              "distance_range": [
+                4955.583159760001,
+                10469.075785625344
+              ],
+              "z": 41.34011536850778,
+              "cpa_range": [
+                2156.5526953191843,
+                2159.973416247236
+              ],
+              "f0_range": [
+                109.4033892537191,
+                111.82767338240946
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "of": 3,
+            "score_or_z": 25.626685995550545,
+            "cpa": 3077.000000265569,
+            "f0": 129.08873206274282,
+            "speed": 116.99030994044053,
+            "distance": 4081.801795146159,
+            "cpa_minus_reference_s": 3.0634011922179525,
+            "event": {
+              "window": [
+                3017.000000265569,
+                3137.000000265569
+              ],
+              "cpa": 3077.000000265569,
+              "f0": 129.08873206274282,
+              "speed": 116.99030994044053,
+              "distance": 4081.801795146159,
+              "harmonics": 2,
+              "score": 0.8063964910118627,
+              "speed_range": [
+                100.60676347460817,
+                136.22639133415632
+              ],
+              "distance_range": [
+                2875.194686547921,
+                6058.6666245512715
+              ],
+              "z": 25.626685995550545,
+              "cpa_range": [
+                3076.348776010012,
+                3077.911072925322
+              ],
+              "f0_range": [
+                128.3354398349369,
+                129.93362162203826
+              ]
+            }
+          }
+        ]
+      },
+      "refinement": {
+        "video": "skipped: a known flyover was not detected",
+        "video-full-list": "skipped: a known flyover was not detected",
+        "video-hinted": {
+          "brightness": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.7456794,
+              "f0": [
+                112.41994979205354,
+                251.43017070575127
+              ],
+              "score": 1.170892238407268
+            },
+            "result": {
+              "position": [
+                -1922.9239644521804,
+                2809.778973174134,
+                -30.909851969365718
+              ],
+              "clock": 1788898649.8176336,
+              "f0": [
+                112.49013814006997,
+                251.58661043687718
+              ],
+              "score": 1.1956927918765932,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.875299506537246,
+                -73.522812337689,
+                -29.999999999068677
+              ],
+              "accepted": false,
+              "coverage": 1.0,
+              "mean_frame_support": 0.5041666666666667,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.8583333333333333,
+                  "center_score": 8.093644780970195,
+                  "null_median_score": -0.1720148445225699,
+                  "null_max_score": 0.07765465734353395,
+                  "support_over_null": 8.265659625492765,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.15,
+                  "center_score": 0.14669213979935852,
+                  "null_median_score": -0.1865088663984418,
+                  "null_max_score": 0.0,
+                  "support_over_null": 0.33320100619780035,
+                  "accepted": false
+                }
+              ]
+            },
+            "error_m": 222.00490520576915
+          }
+        },
+        "new": {
+          "spline-linear": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.19825147906087,
+                125.08873206274282
+              ],
+              "score": 1.5030570623137636
+            },
+            "result": {
+              "position": [
+                -2152.0666836850633,
+                2923.219508782743,
+                -31.034053414441132
+              ],
+              "clock": 1788898649.6517975,
+              "f0": [
+                112.6768462851594,
+                125.42628995612127
+              ],
+              "score": 1.4377845797434745,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.87632045482816,
+                -73.52553113247214,
+                -29.999999999068677
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.8208333333333333,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.9666666666666667,
+                  "center_score": 9.740775593056433,
+                  "null_median_score": -0.1847308707044205,
+                  "null_max_score": 0.11708535306509593,
+                  "support_over_null": 9.925506463760854,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.675,
+                  "center_score": 4.787263930715258,
+                  "null_median_score": -0.14689265165812226,
+                  "null_max_score": 0.11883144158656181,
+                  "support_over_null": 4.93415658237338,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 51.49728813939827
+          },
+          "fused": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.19825147906087,
+                125.08873206274282
+              ],
+              "score": 1.5030570623137636
+            },
+            "result": {
+              "position": [
+                -2172.1651428956975,
+                2942.582908105122,
+                -31.049782370215553
+              ],
+              "clock": 1788898649.5889108,
+              "f0": [
+                112.64693018578417,
+                125.44111465964237
+              ],
+              "score": 1.4714937074527052,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.876494766774684,
+                -73.52576963898831,
+                -30.000000000931323
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.8333333333333333,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.9666666666666667,
+                  "center_score": 9.611500145019104,
+                  "null_median_score": -0.20759545240997118,
+                  "null_max_score": 0.22657473564389013,
+                  "support_over_null": 9.819095597429074,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.7,
+                  "center_score": 5.143580203963749,
+                  "null_median_score": -0.1997053017323548,
+                  "null_max_score": 0.05849121061578498,
+                  "support_over_null": 5.3432855056961035,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 69.06783232901698
+          },
+          "brightness (diagnostic, new events)": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.19825147906087,
+                125.08873206274282
+              ],
+              "score": 1.5030570623137636
+            },
+            "result": {
+              "position": [
+                -2013.2386717098723,
+                2889.1195111234683,
+                -30.973211613390504
+              ],
+              "clock": 1788898649.3260343,
+              "f0": [
+                112.2937459046114,
+                124.97447936596656
+              ],
+              "score": 1.5366693745490432,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.87601374129232,
+                -73.5238840302542,
+                -30.0
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.7124999999999999,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.85,
+                  "center_score": 8.081835007253286,
+                  "null_median_score": -0.19043491489953812,
+                  "null_max_score": 0.17133642269925334,
+                  "support_over_null": 8.272269922152823,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.575,
+                  "center_score": 3.9771892195977747,
+                  "null_median_score": -0.2139508202246138,
+                  "null_max_score": 0.0566919787707913,
+                  "support_over_null": 4.191140039822389,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 103.02550607209115
+          }
+        }
+      },
+      "harmonics": [
+        {
+          "1": {
+            "raw_db": -64.18760681152344,
+            "contrast": 2.6429422720252926,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -82.04740142822266,
+            "contrast": 0.9299131873119929,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -89.57496643066406,
+            "contrast": 0.25472866911066205,
+            "valid": 0.7
+          },
+          "4": {
+            "raw_db": -95.51860046386719,
+            "contrast": -0.034764624280410134,
+            "valid": 0.44166666666666665
+          }
+        },
+        {
+          "1": {
+            "raw_db": -73.49703979492188,
+            "contrast": 1.2314603585594397,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -90.31285095214844,
+            "contrast": -0.02178290156619616,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -92.22856140136719,
+            "contrast": -0.09819243279710463,
+            "valid": 0.575
+          },
+          "4": {
+            "raw_db": -95.19707489013672,
+            "contrast": 0.0,
+            "valid": 0.2375
+          }
+        }
+      ],
+      "seconds": 37.4441857910133,
+      "peak_rss_mb_so_far": 1087.40608
+    },
+    "mp3-64": {
+      "audio_bytes": 28801965,
+      "spectrogram_shape": [
+        1641,
+        7193
+      ],
+      "video_detect_s": 13.000138750008773,
+      "new_detect_s": 28.932160625001416,
+      "detections": {
+        "video": [
+          {
+            "rank": 1,
+            "cpa": 3302.1054516098593,
+            "f0": 72.6084908579152,
+            "score": 2.16018959528768
+          },
+          {
+            "rank": 2,
+            "cpa": 3427.4253509712303,
+            "f0": 65.9774333059581,
+            "score": 2.0785611182453514
+          },
+          {
+            "rank": 3,
+            "cpa": 3242.0,
+            "f0": 75.59085623205041,
+            "score": 1.8734453953639079
+          },
+          {
+            "rank": 4,
+            "cpa": 3364.0605334193165,
+            "f0": 62.57127945591507,
+            "score": 1.8261572136298883
+          },
+          {
+            "rank": 5,
+            "cpa": 182.0,
+            "f0": 65.86469006027735,
+            "score": 1.702738630960609
+          },
+          {
+            "rank": 6,
+            "cpa": 122.16892795203722,
+            "f0": 70.57766099047726,
+            "score": 1.68001211905123
+          },
+          {
+            "rank": 7,
+            "cpa": 662.0,
+            "f0": 61.94810001847361,
+            "score": 1.506945888671957
+          },
+          {
+            "rank": 8,
+            "cpa": 962.0,
+            "f0": 67.63987661962521,
+            "score": 1.504857216591012
+          },
+          {
+            "rank": 9,
+            "cpa": 3122.000014701278,
+            "f0": 74.54983676994887,
+            "score": 1.4833211671227433
+          },
+          {
+            "rank": 10,
+            "cpa": 482.0027896162977,
+            "f0": 133.74944553491218,
+            "score": 1.4707134236904102
+          }
+        ],
+        "video_full_list": [
+          {
+            "rank": 1,
+            "cpa": 3302.1054516098593,
+            "f0": 72.6084908579152,
+            "score": 2.16018959528768
+          },
+          {
+            "rank": 2,
+            "cpa": 3427.4253509712303,
+            "f0": 65.9774333059581,
+            "score": 2.0785611182453514
+          },
+          {
+            "rank": 3,
+            "cpa": 3242.0,
+            "f0": 75.59085623205041,
+            "score": 1.8734453953639079
+          },
+          {
+            "rank": 4,
+            "cpa": 3364.0605334193165,
+            "f0": 62.57127945591507,
+            "score": 1.8261572136298883
+          },
+          {
+            "rank": 5,
+            "cpa": 182.0,
+            "f0": 65.86469006027735,
+            "score": 1.702738630960609
+          },
+          {
+            "rank": 6,
+            "cpa": 122.16892795203722,
+            "f0": 70.57766099047726,
+            "score": 1.68001211905123
+          },
+          {
+            "rank": 7,
+            "cpa": 662.0,
+            "f0": 61.94810001847361,
+            "score": 1.506945888671957
+          },
+          {
+            "rank": 8,
+            "cpa": 962.0,
+            "f0": 67.63987661962521,
+            "score": 1.504857216591012
+          },
+          {
+            "rank": 9,
+            "cpa": 3122.000014701278,
+            "f0": 74.54983676994887,
+            "score": 1.4833211671227433
+          },
+          {
+            "rank": 10,
+            "cpa": 482.0027896162977,
+            "f0": 133.74944553491218,
+            "score": 1.4707134236904102
+          },
+          {
+            "rank": 11,
+            "cpa": 3062.000073759252,
+            "f0": 89.4997243127367,
+            "score": 1.4530928378992567
+          },
+          {
+            "rank": 12,
+            "cpa": 1830.0395284023605,
+            "f0": 123.41442165102112,
+            "score": 1.4158755836286234
+          },
+          {
+            "rank": 13,
+            "cpa": 2164.577345884718,
+            "f0": 105.52091961393373,
+            "score": 1.4080516627718322
+          },
+          {
+            "rank": 14,
+            "cpa": 422.46687179493415,
+            "f0": 138.44803315359076,
+            "score": 1.4026660200638035
+          },
+          {
+            "rank": 15,
+            "cpa": 331.2450060056165,
+            "f0": 150.55684470300605,
+            "score": 1.402529049990709
+          },
+          {
+            "rank": 16,
+            "cpa": 1742.0,
+            "f0": 124.32074447880807,
+            "score": 1.383339920964311
+          },
+          {
+            "rank": 17,
+            "cpa": 1981.032225623228,
+            "f0": 66.1653498734921,
+            "score": 1.3612323822711505
+          },
+          {
+            "rank": 18,
+            "cpa": 242.0,
+            "f0": 143.0499713078653,
+            "score": 1.3606425597344818
+          },
+          {
+            "rank": 19,
+            "cpa": 771.4950010815501,
+            "f0": 96.11414155241836,
+            "score": 1.3181475886313183
+          },
+          {
+            "rank": 20,
+            "cpa": 1682.0,
+            "f0": 124.54832795872076,
+            "score": 1.3131861089194865
+          },
+          {
+            "rank": 21,
+            "cpa": 722.0,
+            "f0": 149.09846425908881,
+            "score": 1.2853229361811807
+          },
+          {
+            "rank": 22,
+            "cpa": 1922.437857012075,
+            "f0": 124.99667344724656,
+            "score": 1.0716624962237187
+          },
+          {
+            "rank": 23,
+            "cpa": 1622.0000965646288,
+            "f0": 124.54320595041281,
+            "score": 1.0314849035944487
+          },
+          {
+            "rank": 24,
+            "cpa": 895.0418040271877,
+            "f0": 67.25242778058919,
+            "score": 1.0048154462939867
+          },
+          {
+            "rank": 25,
+            "cpa": 1141.9986781171933,
+            "f0": 70.73714425563838,
+            "score": 0.9220702142763014
+          },
+          {
+            "rank": 26,
+            "cpa": 2442.4130170634544,
+            "f0": 77.9336119923689,
+            "score": 0.875057531401884
+          },
+          {
+            "rank": 27,
+            "cpa": 1562.0,
+            "f0": 154.2499835673035,
+            "score": 0.8329002168967282
+          },
+          {
+            "rank": 28,
+            "cpa": 2072.1074466924056,
+            "f0": 193.38072091047604,
+            "score": 0.8224756247377913
+          },
+          {
+            "rank": 29,
+            "cpa": 2294.0492470707427,
+            "f0": 73.73776445994466,
+            "score": 0.8109222665125556
+          },
+          {
+            "rank": 30,
+            "cpa": 2519.1185167244785,
+            "f0": 74.77722189806711,
+            "score": 0.7606578260490037
+          },
+          {
+            "rank": 31,
+            "cpa": 2734.8359996974377,
+            "f0": 108.43253153291064,
+            "score": 0.6446581152102374
+          },
+          {
+            "rank": 32,
+            "cpa": 2882.048672030545,
+            "f0": 186.64978656214686,
+            "score": 0.6444997833007968
+          },
+          {
+            "rank": 33,
+            "cpa": 2667.2129284004986,
+            "f0": 99.84465881673306,
+            "score": 0.6216590976159535
+          },
+          {
+            "rank": 34,
+            "cpa": 2797.0473396885654,
+            "f0": 106.12330586438672,
+            "score": 0.5801221057082412
+          },
+          {
+            "rank": 35,
+            "cpa": 1322.0,
+            "f0": 71.56806484745584,
+            "score": 0.5053557639606304
+          },
+          {
+            "rank": 36,
+            "cpa": 1397.4749354290639,
+            "f0": 95.93580389054631,
+            "score": 0.4928268994736082
+          },
+          {
+            "rank": 37,
+            "cpa": 1461.7887730911634,
+            "f0": 71.30324945847376,
+            "score": 0.3923954742478119
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "cpa": 2156.0000000043897,
+            "f0": 112.61791162381434,
+            "z": 52.77249383441706
+          },
+          {
+            "rank": 2,
+            "cpa": 783.4999999988745,
+            "f0": 93.54349738509538,
+            "z": 42.18643866166205
+          },
+          {
+            "rank": 3,
+            "cpa": 3075.5000000320824,
+            "f0": 130.73423792215488,
+            "z": 23.651433848295845
+          },
+          {
+            "rank": 4,
+            "cpa": 3331.0000012704995,
+            "f0": 251.348461232465,
+            "z": 12.01282401899938
+          }
+        ]
+      },
+      "found": {
+        "video": [
+          null,
+          null
+        ],
+        "video-full-list": [
+          {
+            "rank": 13,
+            "of": 37,
+            "score_or_z": 1.4080516627718322,
+            "cpa": 2164.577345884718,
+            "f0": 105.52091961393373,
+            "speed": 94.17376431755083,
+            "distance": 3355.1404165581557,
+            "cpa_minus_reference_s": 8.61869039654357,
+            "event": {
+              "window": [
+                2102.0,
+                2222.0
+              ],
+              "cpa": 2164.577345884718,
+              "f0": 105.52091961393373,
+              "speed": 94.17376431755083,
+              "distance": 3355.1404165581557,
+              "harmonics": 2,
+              "score": 1.4080516627718322,
+              "speed_range": [
+                61.21294680640804,
+                131.84327004457117
+              ],
+              "distance_range": [
+                1509.81318745117,
+                6039.25274980468
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          {
+            "rank": 11,
+            "of": 37,
+            "score_or_z": 1.4530928378992567,
+            "cpa": 3062.000073759252,
+            "f0": 89.4997243127367,
+            "speed": 70.12361419351156,
+            "distance": 300.0,
+            "cpa_minus_reference_s": -11.936525314099072,
+            "event": {
+              "window": [
+                3062.0,
+                3182.0
+              ],
+              "cpa": 3062.000073759252,
+              "f0": 89.4997243127367,
+              "speed": 70.12361419351156,
+              "distance": 300.0,
+              "harmonics": 2,
+              "score": 1.4530928378992567,
+              "speed_range": [
+                45.58034922578251,
+                98.17305987091618
+              ],
+              "distance_range": [
+                135.0,
+                540.0
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          }
+        ],
+        "video-hinted": [
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 1.308752214634021,
+            "cpa": 2118.673833832379,
+            "f0": 155.84873597758087,
+            "speed": 106.67825797800715,
+            "distance": 455.31143356095424,
+            "cpa_minus_reference_s": -37.28482165579544,
+            "event": {
+              "window": [
+                2095.9586554881744,
+                2215.9586554881744
+              ],
+              "cpa": 2118.673833832379,
+              "f0": 155.84873597758087,
+              "speed": 106.67825797800715,
+              "distance": 455.31143356095424,
+              "harmonics": 2,
+              "score": 1.308752214634021,
+              "speed_range": [
+                69.34086768570465,
+                149.34956116921
+              ],
+              "distance_range": [
+                204.89014510242941,
+                819.5605804097177
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          },
+          {
+            "rank": null,
+            "of": null,
+            "score_or_z": 1.4293580154022856,
+            "cpa": 3015.287254110385,
+            "f0": 214.69727019692704,
+            "speed": 118.18937173658048,
+            "distance": 514.6737908194295,
+            "cpa_minus_reference_s": -58.64934496296564,
+            "event": {
+              "window": [
+                3013.936599073351,
+                3133.936599073351
+              ],
+              "cpa": 3015.287254110385,
+              "f0": 214.69727019692704,
+              "speed": 118.18937173658048,
+              "distance": 514.6737908194295,
+              "harmonics": 2,
+              "score": 1.4293580154022856,
+              "speed_range": [
+                76.82309162877732,
+                165.46512043121265
+              ],
+              "distance_range": [
+                231.6032058687433,
+                926.4128234749732
+              ],
+              "z": null,
+              "cpa_range": null,
+              "f0_range": null
+            }
+          }
+        ],
+        "new": [
+          {
+            "rank": 1,
+            "of": 4,
+            "score_or_z": 52.77249383441706,
+            "cpa": 2156.0000000043897,
+            "f0": 112.61791162381434,
+            "speed": 141.1450336319057,
+            "distance": 6532.258706703544,
+            "cpa_minus_reference_s": 0.041344516215303884,
+            "event": {
+              "window": [
+                2096.0000000043897,
+                2216.0000000043897
+              ],
+              "cpa": 2156.0000000043897,
+              "f0": 112.61791162381434,
+              "speed": 141.1450336319057,
+              "distance": 6532.258706703544,
+              "harmonics": 2,
+              "score": 2.052414011955142,
+              "speed_range": [
+                121.12715725327527,
+                165.12062316266432
+              ],
+              "distance_range": [
+                4819.628240038245,
+                8800.619650230057
+              ],
+              "z": 52.77249383441706,
+              "cpa_range": [
+                2155.3922185187726,
+                2156.507375436961
+              ],
+              "f0_range": [
+                112.27327700648169,
+                112.79365562550942
+              ]
+            }
+          },
+          {
+            "rank": 3,
+            "of": 4,
+            "score_or_z": 23.651433848295845,
+            "cpa": 3075.5000000320824,
+            "f0": 130.73423792215488,
+            "speed": 131.7601807078196,
+            "distance": 5244.750734616382,
+            "cpa_minus_reference_s": 1.5634009587315632,
+            "event": {
+              "window": [
+                3015.5000000320824,
+                3135.5000000320824
+              ],
+              "cpa": 3075.5000000320824,
+              "f0": 130.73423792215488,
+              "speed": 131.7601807078196,
+              "distance": 5244.750734616382,
+              "harmonics": 2,
+              "score": 0.8215183546743532,
+              "speed_range": [
+                104.87422791931192,
+                153.55821884564875
+              ],
+              "distance_range": [
+                3646.3802584223567,
+                7772.552291469466
+              ],
+              "z": 23.651433848295845,
+              "cpa_range": [
+                3074.2699889473583,
+                3076.3094874789017
+              ],
+              "f0_range": [
+                129.3386883943291,
+                131.88150002213723
+              ]
+            }
+          }
+        ]
+      },
+      "refinement": {
+        "video": "skipped: a known flyover was not detected",
+        "video-full-list": {
+          "brightness": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898644.1048455,
+              "f0": [
+                106.72091961393373,
+                91.0997243127367
+              ],
+              "score": 0.9110794505085602
+            },
+            "result": {
+              "position": [
+                -2003.1773829040653,
+                2846.992639239063,
+                -30.95105923904657
+              ],
+              "clock": 1788898644.058638,
+              "f0": [
+                106.94725095997941,
+                91.02527304364412
+              ],
+              "score": 0.9329169967557672,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.875634418783285,
+                -73.5237645326349,
+                -29.999999999068677
+              ],
+              "accepted": false,
+              "coverage": 1.0,
+              "mean_frame_support": 0.33884297520661155,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 121,
+                  "valid_frames": 121,
+                  "coverage": 1.0,
+                  "frame_support": 0.36363636363636365,
+                  "center_score": -0.10326683846691583,
+                  "null_median_score": -0.22427164019057289,
+                  "null_max_score": 0.07968877176052355,
+                  "support_over_null": 0.12100480172365706,
+                  "accepted": false
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 121,
+                  "valid_frames": 121,
+                  "coverage": 1.0,
+                  "frame_support": 0.3140495867768595,
+                  "center_score": 1.2570370867681961,
+                  "null_median_score": -0.31556247725032255,
+                  "null_max_score": 0.23857828345375506,
+                  "support_over_null": 1.5725995640185186,
+                  "accepted": false
+                }
+              ]
+            },
+            "error_m": 136.14205442585103
+          }
+        },
+        "video-hinted": {
+          "brightness": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898684.5083575,
+              "f0": [
+                154.64873597758088,
+                209.89727019692702
+              ],
+              "score": 0.4786231673377852
+            },
+            "result": {
+              "position": [
+                -1988.512123943883,
+                2917.2430973957903,
+                -30.978297965055162
+              ],
+              "clock": 1788898684.4507842,
+              "f0": [
+                154.48599780259167,
+                209.93502447603936
+              ],
+              "score": 0.48626982509361705,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.87626705095132,
+                -73.52359077708851,
+                -30.000000000931323
+              ],
+              "accepted": false,
+              "coverage": 1.0,
+              "mean_frame_support": 0.14583333333333334,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.2,
+                  "center_score": 0.11849142541617522,
+                  "null_median_score": -0.21591352674372422,
+                  "null_max_score": 0.0,
+                  "support_over_null": 0.3344049521598994,
+                  "accepted": false
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.09166666666666666,
+                  "center_score": 0.11291364889262911,
+                  "null_median_score": -0.10654097673478968,
+                  "null_max_score": 0.13245894236307842,
+                  "support_over_null": 0.2194546256274188,
+                  "accepted": false
+                }
+              ]
+            },
+            "error_m": 116.77720579977863
+          }
+        },
+        "new": {
+          "spline-linear": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.01791162381434,
+                125.53423792215487
+              ],
+              "score": 1.558117772266876
+            },
+            "result": {
+              "position": [
+                -2075.5988941983196,
+                2885.435046985729,
+                -30.991499763628326
+              ],
+              "clock": 1788898649.7822917,
+              "f0": [
+                112.66545691445066,
+                125.4684994192448
+              ],
+              "score": 1.4640245936694436,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.87598040767941,
+                -73.52462382761945,
+                -30.0
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.8333333333333333,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.9833333333333333,
+                  "center_score": 9.902126645746879,
+                  "null_median_score": -0.17545708648121153,
+                  "null_max_score": 0.1371620747755257,
+                  "support_over_null": 10.07758373222809,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.6833333333333333,
+                  "center_score": 5.231771985539339,
+                  "null_median_score": -0.1630784450940781,
+                  "null_max_score": 0.08960691433181628,
+                  "support_over_null": 5.394850430633417,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 60.58502954246845
+          },
+          "fused": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.01791162381434,
+                125.53423792215487
+              ],
+              "score": 1.558117772266876
+            },
+            "result": {
+              "position": [
+                -2108.5762720773764,
+                2917.1353009585137,
+                -31.016755878362574
+              ],
+              "clock": 1788898649.7052817,
+              "f0": [
+                112.62727831638081,
+                125.51436823677943
+              ],
+              "score": 1.5175140128531635,
+              "success": true,
+              "at_bounds": false,
+              "lat_lon_height": [
+                40.876265780301004,
+                -73.52501516155395,
+                -29.999999998137355
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.8583333333333333,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.9833333333333333,
+                  "center_score": 9.97581128999094,
+                  "null_median_score": -0.2166164664884079,
+                  "null_max_score": 0.08422744973048454,
+                  "support_over_null": 10.192427756479347,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.7333333333333333,
+                  "center_score": 5.424247632709606,
+                  "null_median_score": -0.2192727094939523,
+                  "null_max_score": 0.18214811121853336,
+                  "support_over_null": 5.6435203422035585,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 22.89402612485514
+          },
+          "brightness (diagnostic, new events)": {
+            "error": null,
+            "calibration": {
+              "clock": 1788898649.1821914,
+              "f0": [
+                112.01791162381434,
+                125.53423792215487
+              ],
+              "score": 1.558117772266876
+            },
+            "result": {
+              "position": [
+                -2045.556041920621,
+                2927.719917275469,
+                -31.00112397635894
+              ],
+              "clock": 1788898649.1844332,
+              "f0": [
+                112.14896290995908,
+                125.30326378362278
+              ],
+              "score": 1.6068170705953184,
+              "success": true,
+              "at_bounds": null,
+              "lat_lon_height": [
+                40.87636125305956,
+                -73.52426755387144,
+                -30.000000000931323
+              ],
+              "accepted": true,
+              "coverage": 1.0,
+              "mean_frame_support": 0.7625,
+              "per_event": [
+                {
+                  "flight": "a1dfeb:1788899524.900",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.8166666666666667,
+                  "center_score": 8.404486202083781,
+                  "null_median_score": -0.2033278768671453,
+                  "null_max_score": 0.2860748444973454,
+                  "support_over_null": 8.607814078950927,
+                  "accepted": true
+                },
+                {
+                  "flight": "ace391:1788901235.390",
+                  "frames": 120,
+                  "valid_frames": 120,
+                  "coverage": 1.0,
+                  "frame_support": 0.7083333333333334,
+                  "center_score": 4.68496349521593,
+                  "null_median_score": -0.19050757317801875,
+                  "null_max_score": 0.1510093583174233,
+                  "support_over_null": 4.875471068393949,
+                  "accepted": true
+                }
+              ]
+            },
+            "error_m": 58.78393976917914
+          }
+        }
+      },
+      "harmonics": [
+        {
+          "1": {
+            "raw_db": -64.60313415527344,
+            "contrast": 2.701722951913067,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -82.82192993164062,
+            "contrast": 1.0186365263192179,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -89.9854736328125,
+            "contrast": 0.18826536749725656,
+            "valid": 0.7
+          },
+          "4": {
+            "raw_db": -96.0221176147461,
+            "contrast": -0.024789583740040595,
+            "valid": 0.44166666666666665
+          }
+        },
+        {
+          "1": {
+            "raw_db": -73.65721130371094,
+            "contrast": 1.325574906348056,
+            "valid": 1.0
+          },
+          "2": {
+            "raw_db": -90.89376831054688,
+            "contrast": 0.024208782890255798,
+            "valid": 1.0
+          },
+          "3": {
+            "raw_db": -93.30496215820312,
+            "contrast": -0.08898556843152026,
+            "valid": 0.575
+          },
+          "4": {
+            "raw_db": -96.58854675292969,
+            "contrast": -0.03630208024989094,
+            "valid": 0.2375
+          }
+        }
+      ],
+      "seconds": 47.81445100001292,
+      "peak_rss_mb_so_far": 1087.40608
+    }
+  },
+  "published_refined_error_m": 43.29136950720495,
+  "published_coarse_error_m": 123.17071293963771,
+  "runtime_s": 146.45886695804074,
+  "peak_rss_mb": 1087.40608
+}

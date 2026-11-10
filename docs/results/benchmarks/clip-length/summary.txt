@@ -1,0 +1,44 @@
+Benchmark 3: clip length
+
+Oyster Bay (location error m / evidence accepted), window half-width:
+method                                              full              60              30              15               8
+video-hinted (brightness)                      182 m   N       585 m   N       224 m   N       165 m   N       129 m   N
+new (spline-linear)                             28 m   Y        28 m   Y       103 m   Y        74 m   Y       549 m   Y
+new (fused)                                     27 m   Y        27 m   Y        40 m   Y        52 m   Y       216 m   Y
+diagnostic: brightness on new events            44 m   Y        44 m   Y        25 m   Y       173 m   Y       138 m   Y
+
+Synthetic dev seeds 0-4: median / p90 error (m) [accepted fraction], pooled over 4 scenarios x 5 seeds
+method                                      full                      60                      30                      15                       8
+video (brightness)          49.8/   130.8 [0.70]    78.8/   203.8 [0.60]    55.0/   125.7 [0.70]    44.3/   170.5 [0.65]    40.8/   216.5 [0.70]
+new (spline-linear)          4.6/    24.4 [1.00]     4.5/    35.4 [1.00]     5.9/    26.9 [1.00]    12.5/    60.0 [0.95]    31.4/   140.5 [0.95]
+new (fused)                  2.7/    19.7 [1.00]     2.7/    30.2 [1.00]     3.6/    14.3 [1.00]     6.9/    19.9 [1.00]     9.8/    43.1 [1.00]
+
+  scenario clean: median / p90 (m)
+  video (brightness)                0.3/     0.5            0.6/     0.8            0.7/     0.9            4.0/     7.1           11.1/    24.5
+  new (spline-linear)               0.2/     1.9            0.3/     1.5            0.4/     2.3            0.5/     7.2            1.6/    24.9
+  new (fused)                       0.2/     1.9            0.3/     1.5            0.4/     2.3            0.5/     7.2            1.6/    24.9
+
+  scenario adsb_noise: median / p90 (m)
+  video (brightness)              128.9/   253.8          199.0/   274.2          124.8/   257.6          145.3/   264.9          197.2/   287.3
+  new (spline-linear)              17.5/    40.8           14.2/    33.9           24.2/    42.1           58.1/   122.8          139.5/   167.6
+  new (fused)                      11.8/    17.1            9.0/    17.9           13.2/    17.8           13.0/    21.8           11.2/    18.9
+
+  scenario rpm_drift: median / p90 (m)
+  video (brightness)               62.9/    92.9            8.2/    86.3            6.9/    55.3           10.2/    26.4           21.4/    39.7
+  new (spline-linear)               0.4/     1.8            0.3/     1.7            0.2/     2.5            0.7/     8.9            6.8/    41.7
+  new (fused)                       0.4/     1.8            0.3/     1.7            0.2/     2.5            0.7/     8.9            6.8/    41.7
+
+  scenario realistic_combined: median / p90 (m)
+  video (brightness)               44.4/    94.8           91.9/   130.0           84.8/   109.3           67.3/   177.8          116.5/   235.1
+  new (spline-linear)              20.6/    25.9           26.8/    39.5           20.2/    25.7           29.6/    30.9           33.4/    75.1
+  new (fused)                      19.6/    23.4           29.9/    35.8            8.4/    19.2           13.5/    25.5           38.8/    53.8
+
+runtime 230 s, peak RSS 687 MB
+
+Notes
+- The unhinted video method (legacy top-10) missed a known Oyster Bay flyover, so its Oyster rows use the video-hinted supplement
+  (fit_event in +/-60 s windows at the known times).
+- Only the refinement window is cut; the other event parameters come from the whole-hour detection. 'full' is the events' own window
+  (120 s detector windows; +/-45 s synthetic scene events), so on synthetic scenes the +/-60 s cut is wider than 'full'.
+- Without reported velocities (clean, rpm_drift) the fused method reduces to spline-linear, so their numbers coincide there.
+- Evidence acceptance on the Oyster Bay rows: video-hinted always N; new always Y, including at +/-8 s where the error is 216-549 m.
